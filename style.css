@@ -981,21 +981,26 @@ code, pre, .font-mono {
 
 .landing-login-pass-row {
     display: flex;
+    align-items: center;
     gap: 8px;
 }
 
 .landing-login-input {
-    flex: 1;
+    width: 100%;
     min-width: 0;
-    height: 38px;
-    padding: 0 12px;
-    border-radius: 10px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 11px;
     border: 1.5px solid rgba(120, 149, 117, 0.45);
     background: rgba(255, 255, 255, 0.94);
     color: #111827;
-    font-size: 12.5px;
+    font-size: 13px;
     outline: none;
     transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.landing-login-pass-row .landing-login-input {
+    flex: 1;
 }
 
 .landing-login-input:focus {
@@ -1011,15 +1016,19 @@ code, pre, .font-mono {
 
 .landing-login-submit {
     width: 42px;
-    height: 38px;
-    border-radius: 10px;
+    height: 42px;
+    border-radius: 999px;
     border: none;
     background: #789575;
     color: #ffffff;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     cursor: pointer;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(30, 48, 30, 0.22);
     transition: background 150ms ease, transform 120ms ease;
 }
 
@@ -1052,7 +1061,7 @@ code, pre, .font-mono {
 
 .study-switch {
     position: relative;
-    width: 184px;
+    width: 100%;
     height: 62px;
     border: none;
     background: transparent;
@@ -1117,7 +1126,8 @@ code, pre, .font-mono {
 .study-switch.is-on .study-switch-text.on { opacity: 1; }
 
 .study-switch-thumb {
-    position: relative;
+    position: absolute;
+    left: 5px;
     z-index: 2;
     width: 48px;
     height: 48px;
@@ -1128,12 +1138,11 @@ code, pre, .font-mono {
     align-items: center;
     justify-content: center;
     box-shadow: 0 6px 14px rgba(30, 41, 30, 0.28);
-    transform: translateX(0);
-    transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), color 200ms ease;
+    transition: left 360ms cubic-bezier(0.34, 1.56, 0.64, 1), color 200ms ease;
 }
 
 .study-switch.is-on .study-switch-thumb {
-    transform: translateX(122px);
+    left: calc(100% - 53px);
     color: #4a6b47;
 }
 
