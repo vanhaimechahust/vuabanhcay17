@@ -704,14 +704,45 @@ code, pre, .font-mono {
 }
 
 .mac-terminal-bar {
-    height: 38px;
+    height: 44px;
     background: #27292e;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     padding: 0 14px;
     flex-shrink: 0;
+}
+
+.mac-search-bar {
+    flex: 1;
+    max-width: 460px;
+    height: 28px;
+    background: #1a1c20;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.mac-search-bar:focus-within {
+    border-color: #60a5fa;
+    background: #111317;
+}
+
+.mac-search-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: #e5e7eb;
 }
 
 .mac-dots {
@@ -814,20 +845,20 @@ code, pre, .font-mono {
 /* Fanned Playing-Card Art Deck */
 .art-fan-deck {
     position: relative;
-    width: 360px;
-    height: 250px;
-    margin-bottom: 6px;
+    width: 440px;
+    height: 295px;
+    margin-bottom: 8px;
 }
 
 .art-card {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 156px;
-    height: 206px;
+    width: 192px;
+    height: 252px;
     background: #ffffff;
-    padding: 6px;
-    border-radius: 12px;
+    padding: 7px;
+    border-radius: 14px;
     border: 1.5px solid rgba(120, 149, 117, 0.45);
     box-shadow: 0 14px 30px rgba(20, 30, 20, 0.24);
     transform-origin: bottom center;
@@ -840,41 +871,41 @@ code, pre, .font-mono {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 7px;
+    border-radius: 8px;
     display: block;
 }
 
 .art-card.card-1 {
-    transform: translate(-50%, -50%) translateX(-78px) translateY(10px) rotate(-16deg);
+    transform: translate(-50%, -50%) translateX(-96px) translateY(12px) rotate(-16deg);
     z-index: 1;
 }
 
 .art-card.card-2 {
-    transform: translate(-50%, -50%) translateX(-26px) translateY(0px) rotate(-6deg);
+    transform: translate(-50%, -50%) translateX(-32px) translateY(0px) rotate(-6deg);
     z-index: 2;
 }
 
 .art-card.card-3 {
-    transform: translate(-50%, -50%) translateX(26px) translateY(0px) rotate(6deg);
+    transform: translate(-50%, -50%) translateX(32px) translateY(0px) rotate(6deg);
     z-index: 3;
 }
 
 .art-card.card-4 {
-    transform: translate(-50%, -50%) translateX(78px) translateY(10px) rotate(16deg);
+    transform: translate(-50%, -50%) translateX(96px) translateY(12px) rotate(16deg);
     z-index: 4;
 }
 
 .art-fan-deck:hover .art-card.card-1 {
-    transform: translate(-50%, -50%) translateX(-98px) translateY(8px) rotate(-19deg);
+    transform: translate(-50%, -50%) translateX(-118px) translateY(10px) rotate(-19deg);
 }
 .art-fan-deck:hover .art-card.card-2 {
-    transform: translate(-50%, -50%) translateX(-34px) translateY(-4px) rotate(-7deg);
+    transform: translate(-50%, -50%) translateX(-40px) translateY(-4px) rotate(-7deg);
 }
 .art-fan-deck:hover .art-card.card-3 {
-    transform: translate(-50%, -50%) translateX(34px) translateY(-4px) rotate(7deg);
+    transform: translate(-50%, -50%) translateX(40px) translateY(-4px) rotate(7deg);
 }
 .art-fan-deck:hover .art-card.card-4 {
-    transform: translate(-50%, -50%) translateX(98px) translateY(8px) rotate(19deg);
+    transform: translate(-50%, -50%) translateX(118px) translateY(10px) rotate(19deg);
 }
 
 .art-card:hover {

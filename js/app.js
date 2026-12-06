@@ -278,31 +278,30 @@
             tick();
         }
 
-        // Google & GitHub OAuth Quick Connect (Client-side Session)
-        const authStatusEl = document.getElementById('landing-auth-status');
+        // Google Search / URL Bar in macOS Window Header
+        const macAddressForm = document.getElementById('mac-address-form');
+        const macSearchInput = document.getElementById('mac-search-input');
+        macAddressForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = macSearchInput?.value.trim();
+            if (!q) return;
+            const url = /^https?:\/\//i.test(q)
+                ? q
+                : `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // Google & GitHub OAuth Quick Connect (no status banner)
         const googleBtn = document.getElementById('btn-auth-google');
         const githubBtn = document.getElementById('btn-auth-github');
 
-        function renderAuthStatus() {
-            if (!authStatusEl) return;
-            const saved = localStorage.getItem('HUST_AUTH_PROVIDER');
-            if (saved) {
-                authStatusEl.textContent = `✓ Đã kết nối tài khoản ${saved} (${window.appStore?.data?.user?.name || 'HUSTer'})`;
-                authStatusEl.classList.remove('hidden');
-            } else {
-                authStatusEl.classList.add('hidden');
-            }
-        }
-
         function handleOAuthLogin(provider) {
             localStorage.setItem('HUST_AUTH_PROVIDER', provider);
-            renderAuthStatus();
             showToast(`Đã đăng nhập bằng ${provider}!`);
         }
 
         googleBtn?.addEventListener('click', () => handleOAuthLogin('Google'));
         githubBtn?.addEventListener('click', () => handleOAuthLogin('GitHub'));
-        renderAuthStatus();
 
         function showLanding() {
             studySwitch.classList.remove('is-on');
