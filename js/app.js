@@ -301,7 +301,10 @@
         }
 
         googleBtn?.addEventListener('click', () => handleOAuthLogin('Google'));
-        githubBtn?.addEventListener('click', () => handleOAuthLogin('GitHub'));
+        githubBtn?.addEventListener('click', () => {
+            handleOAuthLogin('GitHub');
+            window.open('https://github.com/vanhaimechahust', '_blank', 'noopener,noreferrer');
+        });
 
         document.getElementById('landing-login-form')?.addEventListener('submit', (e) => {
             e.preventDefault();
