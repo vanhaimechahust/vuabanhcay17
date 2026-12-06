@@ -104,14 +104,53 @@
                     wrap.style.height = `${hexH}px`;
                     wrap.style.left = `${c * stepX + offsetX}px`;
                     wrap.style.top = `${r * stepY}px`;
+                    wrap.style.setProperty('--hex-delay', `${-((r * 0.35 + c * 0.45) % 4.5).toFixed(2)}s`);
+                    wrap.style.setProperty('--hex-dur', `${(4.2 + ((r + c) % 3) * 0.5).toFixed(1)}s`);
 
                     const tile = document.createElement('div');
-                    tile.className = 'hex-tile';
+                    tile.className = `hex-tile ${(r + c) % 2 === 0 ? 'sage' : 'cream'}`;
                     wrap.appendChild(tile);
                     frag.appendChild(wrap);
                 }
             }
             hexGrid.appendChild(frag);
+        }
+
+        // Animated typing code inside macOS terminal card
+        const codeEl = document.getElementById('landing-terminal-code');
+        const codeLines = [
+            '$ hust-hub --init mechatronics --jlpt N3',
+            'const studySession = {',
+            '  student: "HUST K67 - Co dien tu",',
+            '  modules: ["C++ STM32", "JLPT N3", "Pomodoro"],',
+            '  focusMode: true,',
+            '};',
+            '✓ Ready! Gat cong tac ben duoi de bat dau hoc...'
+        ].join('\n');
+
+        let typeTimer = null;
+        function startTerminalTyping() {
+            if (!codeEl) return;
+            if (typeTimer) clearTimeout(typeTimer);
+            let idx = 0;
+
+            function tick() {
+                if (landing.classList.contains('hidden')) return;
+                idx++;
+                const slice = codeLines.slice(0, idx);
+                codeEl.innerHTML = `${slice}<span class="mac-cursor"></span>`;
+                if (idx < codeLines.length) {
+                    const ch = codeLines[idx - 1];
+                    const delay = ch === '\n' ? 180 : 24;
+                    typeTimer = setTimeout(tick, delay);
+                } else {
+                    typeTimer = setTimeout(() => {
+                        idx = 0;
+                        tick();
+                    }, 2800);
+                }
+            }
+            tick();
         }
 
         function showLanding() {
@@ -120,6 +159,7 @@
             landing.classList.remove('is-exiting', 'hidden');
             landing.setAttribute('aria-hidden', 'false');
             buildHexGrid();
+            startTerminalTyping();
         }
 
         const initialHash = window.location.hash.replace('#', '');

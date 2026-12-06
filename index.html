@@ -24,18 +24,39 @@
             </div>
         </div>
 
-        <!-- Minimalist Centerpiece: Only the Study Mode Switch -->
-        <div class="landing-center">
-            <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
-                <span class="study-switch-track">
-                    <span class="study-switch-text off">OFF</span>
-                    <span class="study-switch-text on">STUDY</span>
-                    <span class="study-switch-thumb">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+        <!-- Minimalist Centerpiece: macOS Terminal + Study Mode Switch -->
+        <div class="landing-stage">
+            <div class="mac-terminal" aria-label="HUST Study Hub Terminal">
+                <div class="mac-terminal-bar">
+                    <div class="mac-dots">
+                        <span class="mac-dot red"></span>
+                        <span class="mac-dot yellow"></span>
+                        <span class="mac-dot green"></span>
+                    </div>
+                    <span class="mac-title">hust-mechatronics — zsh</span>
+                    <span class="w-10"></span>
+                </div>
+                <div class="mac-terminal-body">
+                    <div class="mac-welcome-box">
+                        <span class="text-[#d97757]">✻</span>
+                        <span>Welcome to <strong>HUST Study Hub</strong> — Mechatronics K67</span>
+                    </div>
+                    <pre id="landing-terminal-code" class="mac-code"></pre>
+                </div>
+            </div>
+
+            <div class="landing-center">
+                <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
+                    <span class="study-switch-track">
+                        <span class="study-switch-text off">OFF</span>
+                        <span class="study-switch-text on">STUDY</span>
+                        <span class="study-switch-thumb">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                        </span>
                     </span>
-                </span>
-            </button>
-            <p class="landing-switch-caption">Bật công tắc để vào chế độ học</p>
+                </button>
+                <p class="landing-switch-caption">Bật công tắc để vào chế độ học</p>
+            </div>
         </div>
     </div>
 
