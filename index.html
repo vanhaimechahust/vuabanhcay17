@@ -6,6 +6,8 @@
     <title>HUST Mechatronics Study Hub</title>
     <!-- Tailwind CSS (Utility classes) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Identity Services (OAuth 2.0) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -52,7 +54,19 @@
                 <div class="art-fan-deck" aria-label="Bộ sưu tập thẻ">
                     <div class="art-card card-1"><img src="assets/art-1.webp" alt="Tranh nghệ thuật 1" /></div>
                     <div class="art-card card-2"><img src="assets/art-2.jpg" alt="Tranh nghệ thuật 2" /></div>
-                    <a href="https://www.facebook.com/nguyenvanhai.bka.ng" target="_blank" rel="noopener noreferrer" class="art-card card-center" title="Mở Facebook Nguyễn Văn Hải"><img src="assets/profile-card.png" alt="Nguyễn Văn Hải" /></a>
+                    <a href="https://www.facebook.com/nguyenvanhai.bka.ng" target="_blank" rel="noopener noreferrer" class="art-card card-center" title="Mở Facebook Nguyễn Văn Hải">
+                        <div class="mac-card-bar">
+                            <div class="mac-dots">
+                                <span class="mac-dot red"></span>
+                                <span class="mac-dot yellow"></span>
+                                <span class="mac-dot green"></span>
+                            </div>
+                            <div class="mac-card-url">fb.com/nguyenvanhai.bka.ng</div>
+                        </div>
+                        <div class="mac-card-body">
+                            <img src="assets/profile-card.png" alt="Nguyễn Văn Hải" />
+                        </div>
+                    </a>
                     <div class="art-card card-4"><img src="assets/art-3.jpg" alt="Tranh nghệ thuật 3" /></div>
                     <div class="art-card card-5"><img src="assets/art-4.avif" alt="Tranh nghệ thuật 4" /></div>
                 </div>
@@ -397,6 +411,34 @@
             <div class="ui-modal-footer">
                 <button type="button" class="btn-close-modal ui-button">Hủy</button>
                 <button id="btn-apply-csv" type="button" class="ui-button primary">Nhập Dữ Liệu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google OAuth Client ID Setup Modal -->
+    <div id="google-client-modal" class="ui-modal-overlay">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Kết nối Đăng nhập Google (OAuth 2.0)</h3>
+                <button type="button" class="btn-close-modal ui-button-icon border-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="ui-modal-body space-y-3 text-xs text-[var(--text-secondary)]">
+                <p>Để bật đăng nhập Google thật cho trang web tĩnh, bạn chỉ cần tạo một <strong>OAuth Client ID</strong> miễn phí (1 lần duy nhất):</p>
+                <ol class="list-decimal pl-4 space-y-1">
+                    <li>Mở <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent)] font-medium">Google Cloud Console → Credentials</a>.</li>
+                    <li>Chọn <strong>Create Credentials → OAuth client ID → Web application</strong>.</li>
+                    <li>Ở mục <strong>Authorized JavaScript origins</strong>, thêm:
+                        <code class="block mt-1 px-2 py-1 rounded bg-[var(--bg-subtle)] text-[var(--text-primary)] select-all">https://vanhaimechahust.github.io</code>
+                    </li>
+                    <li>Copy <strong>Client ID</strong> (dạng <code>...apps.googleusercontent.com</code>) và dán vào đây:</li>
+                </ol>
+                <input id="google-client-id-input" type="text" class="ui-input font-mono text-xs" placeholder="1234567890-abcdefg.apps.googleusercontent.com" />
+            </div>
+            <div class="ui-modal-footer">
+                <button type="button" class="btn-close-modal ui-button">Đóng</button>
+                <button id="btn-save-google-client" type="button" class="ui-button primary">Lưu & Đăng nhập Google</button>
             </div>
         </div>
     </div>

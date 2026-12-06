@@ -886,13 +886,72 @@ code, pre, .font-mono {
 }
 
 .art-card.card-center {
-    width: 200px;
-    height: 274px;
-    padding: 7px;
-    border: 2.5px solid #E5E8CE;
-    box-shadow: 0 22px 48px rgba(15, 28, 15, 0.45), 0 0 26px rgba(229, 232, 206, 0.55);
+    width: 206px;
+    height: 292px;
+    padding: 0;
+    background: #141518;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 28px 65px rgba(15, 23, 42, 0.45), 0 8px 20px rgba(0, 0, 0, 0.28);
     transform: translate(-50%, -50%) translateY(-8px) rotate(0deg);
     z-index: 8;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.mac-card-bar {
+    height: 26px;
+    background: #27292e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 9px;
+    flex-shrink: 0;
+}
+
+.mac-card-bar .mac-dots {
+    gap: 5px;
+}
+
+.mac-card-bar .mac-dot {
+    width: 8px;
+    height: 8px;
+}
+
+.mac-card-url {
+    flex: 1;
+    min-width: 0;
+    height: 16px;
+    background: #1a1c20;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 0 7px;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    line-height: 14px;
+    color: #9ca3af;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mac-card-body {
+    flex: 1;
+    min-height: 0;
+    padding: 6px;
+    background: #141518;
+    display: flex;
+}
+
+.art-card.card-center .mac-card-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 8px;
+    display: block;
 }
 
 .art-card.card-4 {
@@ -1194,6 +1253,11 @@ code, pre, .font-mono {
     .art-card {
         width: 130px;
         height: 174px;
+    }
+
+    .art-card.card-center {
+        width: 146px;
+        height: 206px;
     }
 }
 

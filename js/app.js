@@ -291,16 +291,108 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         });
 
-        // Google & GitHub OAuth Quick Connect (no status banner)
+        // Google & GitHub OAuth Quick Connect
+        // Dán Google OAuth Client ID của bạn vào đây nếu muốn dùng cố định cho mọi trình duyệt:
+        const DEFAULT_GOOGLE_CLIENT_ID = '1039922452408-l6q6m177r7vovtgcau6sh5685h8smdr1.apps.googleusercontent.com';
         const googleBtn = document.getElementById('btn-auth-google');
         const githubBtn = document.getElementById('btn-auth-github');
+        const googleModal = document.getElementById('google-client-modal');
+        const googleClientInput = document.getElementById('google-client-id-input');
+
+        function getGoogleClientId() {
+            return (localStorage.getItem('HUST_GOOGLE_CLIENT_ID') || DEFAULT_GOOGLE_CLIENT_ID).trim();
+        }
+
+        function updateAuthUI() {
+            let user = null;
+            try {
+                user = JSON.parse(localStorage.getItem('HUST_AUTH_USER') || 'null');
+            } catch {
+                user = null;
+            }
+            if (user && user.name) {
+                if (googleBtn) {
+                    const label = googleBtn.querySelector('span');
+                    if (label) label.textContent = user.name;
+                    googleBtn.title = `Đã đăng nhập: ${user.email || user.name} (Nhấn để đổi tài khoản)`;
+                }
+                const sidebarTitle = document.querySelector('#app-sidebar .user-meta h2');
+                const sidebarSub = document.querySelector('#app-sidebar .user-meta p');
+                if (sidebarTitle) sidebarTitle.textContent = user.name;
+                if (sidebarSub && user.email) sidebarSub.textContent = user.email;
+            }
+        }
+
+        function startGoogleOAuth() {
+            const clientId = getGoogleClientId();
+            if (!clientId) {
+                if (googleClientInput) googleClientInput.value = '';
+                googleModal?.classList.add('open');
+                setTimeout(() => googleClientInput?.focus(), 60);
+                return;
+            }
+
+            if (!window.google?.accounts?.oauth2) {
+                showToast('Đang tải Google Sign-In, vui lòng thử lại sau vài giây...');
+                return;
+            }
+
+            try {
+                const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                    client_id: clientId,
+                    scope: 'openid email profile',
+                    callback: async (tokenResponse) => {
+                        if (tokenResponse.error || !tokenResponse.access_token) {
+                            showToast('Đăng nhập Google chưa hoàn tất.');
+                            return;
+                        }
+                        try {
+                            const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                            });
+                            if (!res.ok) throw new Error('Failed to fetch Google userinfo');
+                            const profile = await res.json();
+                            const user = {
+                                provider: 'Google',
+                                name: profile.name || profile.email || 'Google User',
+                                email: profile.email || '',
+                                picture: profile.picture || ''
+                            };
+                            localStorage.setItem('HUST_AUTH_USER', JSON.stringify(user));
+                            localStorage.setItem('HUST_AUTH_PROVIDER', user.email || 'Google');
+                            updateAuthUI();
+                            showToast(`Xin chào ${user.name}! Đang vào chế độ học...`);
+                            studySwitch.click();
+                        } catch {
+                            showToast('Không thể lấy thông tin tài khoản Google.');
+                        }
+                    }
+                });
+                tokenClient.requestAccessToken({ prompt: 'select_account' });
+            } catch {
+                showToast('Client ID Google không hợp lệ hoặc chưa được cấu hình đúng origin.');
+                googleModal?.classList.add('open');
+            }
+        }
+
+        document.getElementById('btn-save-google-client')?.addEventListener('click', () => {
+            const val = googleClientInput?.value.trim() || '';
+            if (!val || !val.includes('.apps.googleusercontent.com')) {
+                showToast('Vui lòng nhập đúng Google Client ID (...apps.googleusercontent.com).');
+                return;
+            }
+            localStorage.setItem('HUST_GOOGLE_CLIENT_ID', val);
+            googleModal?.classList.remove('open');
+            startGoogleOAuth();
+        });
 
         function handleOAuthLogin(provider) {
             localStorage.setItem('HUST_AUTH_PROVIDER', provider);
             showToast(`Đã đăng nhập bằng ${provider}!`);
         }
 
-        googleBtn?.addEventListener('click', () => handleOAuthLogin('Google'));
+        updateAuthUI();
+        googleBtn?.addEventListener('click', startGoogleOAuth);
         githubBtn?.addEventListener('click', () => {
             handleOAuthLogin('GitHub');
             window.open('https://github.com/vanhaimechahust', '_blank', 'noopener,noreferrer');
