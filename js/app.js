@@ -196,24 +196,43 @@
             hexRafId = requestAnimationFrame(renderHexFrame);
         }
 
-        // Colorful HTML/CSS animated typing inside macOS terminal card
+        // Colorful HTML/CSS/JS animated typing inside oversized macOS window (no comments)
         const codeEl = document.getElementById('landing-terminal-code');
         const codeTokens = [
-            ['tok-cmt', '<!-- HUST Mechatronics Study Hub -->\n'],
+            ['tok-tag', '<!doctype html>\n'],
             ['tok-tag', '<html '], ['tok-attr', 'lang'], ['tok-str', '="vi"'], ['tok-tag', '>\n'],
             ['tok-tag', '  <head>\n'],
-            ['tok-tag', '    <title>'], ['', 'HUST Mechatronics K67'], ['tok-tag', '</title>\n'],
+            ['tok-tag', '    <meta '], ['tok-attr', 'charset'], ['tok-str', '="UTF-8"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '    <meta '], ['tok-attr', 'name'], ['tok-str', '="viewport"'], ['tok-attr', ' content'], ['tok-str', '="width=device-width, initial-scale=1.0"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '    <title>'], ['', 'HUST Mechatronics Study Hub'], ['tok-tag', '</title>\n'],
             ['tok-tag', '    <style>\n'],
             ['tok-kw', '      :root '], ['', '{\n'],
             ['tok-prop', '        --sage: '], ['tok-val', '#789575'], ['', ';\n'],
             ['tok-prop', '        --cream: '], ['tok-val', '#E5E8CE'], ['', ';\n'],
-            ['tok-prop', '        --jlpt: '], ['tok-str', '"N3 Focus Mode"'], ['', ';\n'],
-            ['tok-prop', '        --mcu: '], ['tok-str', '"STM32 C++ PWM"'], ['', ';\n'],
+            ['tok-prop', '        --accent: '], ['tok-val', '#2563eb'], ['', ';\n'],
+            ['tok-prop', '        --bg-dark: '], ['tok-val', '#141518'], ['', ';\n'],
+            ['tok-prop', '        --radius: '], ['tok-val', '14px'], ['', ';\n'],
+            ['', '      }\n'],
+            ['tok-kw', '      .study-hub '], ['', '{\n'],
+            ['tok-prop', '        display: '], ['tok-val', 'grid'], ['', ';\n'],
+            ['tok-prop', '        gap: '], ['tok-val', '24px'], ['', ';\n'],
+            ['tok-prop', '        background: '], ['tok-fn', 'linear-gradient'], ['', '('], ['tok-val', '135deg'], ['', ', '], ['tok-fn', 'var'], ['', '('], ['tok-prop', '--sage'], ['', '), '], ['tok-fn', 'var'], ['', '('], ['tok-prop', '--cream'], ['', '));\n'],
             ['', '      }\n'],
             ['tok-tag', '    </style>\n'],
             ['tok-tag', '  </head>\n'],
             ['tok-tag', '  <body>\n'],
-            ['tok-tag', '    <main '], ['tok-attr', 'data-status'], ['tok-str', '="ready"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '    <section '], ['tok-attr', 'id'], ['tok-str', '="hub"'], ['tok-attr', ' data-cohort'], ['tok-str', '="K67"'], ['tok-tag', '>\n'],
+            ['tok-tag', '      <h1>'], ['', 'HUST Mechatronics Hub'], ['tok-tag', '</h1>\n'],
+            ['tok-tag', '      <module '], ['tok-attr', 'name'], ['tok-str', '="cpp-stm32"'], ['tok-attr', ' active'], ['tok-str', '="true"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '      <module '], ['tok-attr', 'name'], ['tok-str', '="jlpt-n3"'], ['tok-attr', ' srs'], ['tok-str', '="enabled"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '    </section>\n'],
+            ['tok-tag', '    <script>\n'],
+            ['tok-kw', '      const '], ['', 'hub = '], ['tok-fn', 'initStudyMode'], ['', '({\n'],
+            ['tok-prop', '        user: '], ['tok-str', '"Nguyen Van Hai"'], ['', ',\n'],
+            ['tok-prop', '        focus: '], ['tok-val', 'true'], ['', ',\n'],
+            ['tok-prop', '        pomodoro: '], ['tok-val', '25'], ['', '\n'],
+            ['', '      });\n'],
+            ['tok-tag', '    </script>\n'],
             ['tok-tag', '  </body>\n'],
             ['tok-tag', '</html>']
         ];
@@ -246,45 +265,44 @@
                 if (landing.classList.contains('hidden')) return;
                 charPos++;
                 codeEl.innerHTML = `${renderUpTo(charPos)}<span class="mac-cursor"></span>`;
+                codeEl.scrollTop = codeEl.scrollHeight;
                 if (charPos < totalChars) {
-                    typeTimer = setTimeout(tick, 18);
+                    typeTimer = setTimeout(tick, 14);
                 } else {
                     typeTimer = setTimeout(() => {
                         charPos = 0;
                         tick();
-                    }, 3200);
+                    }, 3000);
                 }
             }
             tick();
         }
 
-        // Profile Modal (slides Left -> Right when clicking Avatar)
-        const avatarBtn = document.getElementById('landing-avatar-btn');
-        const profileModal = document.getElementById('profile-modal');
-        const profileCloseBtn = document.getElementById('profile-modal-close');
+        // Google & GitHub OAuth Quick Connect (Client-side Session)
+        const authStatusEl = document.getElementById('landing-auth-status');
+        const googleBtn = document.getElementById('btn-auth-google');
+        const githubBtn = document.getElementById('btn-auth-github');
 
-        function openProfileModal() {
-            if (!profileModal) return;
-            profileModal.classList.add('open');
-            profileModal.setAttribute('aria-hidden', 'false');
-        }
-
-        function closeProfileModal() {
-            if (!profileModal) return;
-            profileModal.classList.remove('open');
-            profileModal.setAttribute('aria-hidden', 'true');
-        }
-
-        avatarBtn?.addEventListener('click', openProfileModal);
-        profileCloseBtn?.addEventListener('click', closeProfileModal);
-        profileModal?.addEventListener('click', (e) => {
-            if (e.target === profileModal) closeProfileModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && profileModal?.classList.contains('open')) {
-                closeProfileModal();
+        function renderAuthStatus() {
+            if (!authStatusEl) return;
+            const saved = localStorage.getItem('HUST_AUTH_PROVIDER');
+            if (saved) {
+                authStatusEl.textContent = `✓ Đã kết nối tài khoản ${saved} (${window.appStore?.data?.user?.name || 'HUSTer'})`;
+                authStatusEl.classList.remove('hidden');
+            } else {
+                authStatusEl.classList.add('hidden');
             }
-        });
+        }
+
+        function handleOAuthLogin(provider) {
+            localStorage.setItem('HUST_AUTH_PROVIDER', provider);
+            renderAuthStatus();
+            showToast(`Đã đăng nhập bằng ${provider}!`);
+        }
+
+        googleBtn?.addEventListener('click', () => handleOAuthLogin('Google'));
+        githubBtn?.addEventListener('click', () => handleOAuthLogin('GitHub'));
+        renderAuthStatus();
 
         function showLanding() {
             studySwitch.classList.remove('is-on');
