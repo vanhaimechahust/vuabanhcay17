@@ -216,3 +216,603 @@ window.JLPT_VOCAB_DATA = JLPT_VOCAB_DATA;
 window.JLPT_GRAMMAR_DATA = JLPT_GRAMMAR_DATA;
 window.SRSEngine = SRSEngine;
 window.parseJapaneseCSV = parseJapaneseCSV;
+
+// Ngân hàng dữ liệu 100% thuần 44 chữ cái Hiragana (9 hàng A -> RA + ん)
+const HIRAGANA_QUESTION_BANKS = {
+    mixed: [
+        { romaji: "inu to tanuki", kana: "いぬ と たぬき", meaning: "con chó và con lửng chó", hint: "ぬ (nu) đan chéo + thắt nút tròn; ね (ne) có nét sổ thẳng trái." },
+        { romaji: "kirei na hana", kana: "きれい な はな", meaning: "bông hoa đẹp", hint: "れ (re) nét sổ thẳng trái + đuôi hất cong mở lên trên." },
+        { romaji: "atarashii kuruma", kana: "あたらしい くるま", meaning: "chiếc xe hơi mới", hint: "ら (ra) dấu phẩy trên + số 5; る (ru) số 3 cuộn tròn đuôi." },
+        { romaji: "nemui yoru", kana: "ねむい よる", meaning: "đêm buồn ngủ", hint: "ね (ne) nét sổ thẳng trái + thắt nút; る (ru) cuộn đuôi." },
+        { romaji: "yume to mirai", kana: "ゆめ と みらい", meaning: "giấc mơ và tương lai", hint: "ゆ (yu) vòng tròn cắt dọc; め (me) đan chéo mở đuôi." },
+        { romaji: "haru no hikari", kana: "はる の ひかり", meaning: "ánh sáng mùa xuân", hint: "る (ru) có vòng cuộn; り (ri) nét phải dài hẳn xuống." },
+        { romaji: "kokoro to karada", kana: "こころ と から", meaning: "tâm hồn (bỏ qua âm đục da)", hint: "ろ (ro) giống số 3 để đuôi trơn, không cuộn." },
+        { romaji: "hone to kame", kana: "ほね と かめ", meaning: "xương và con rùa", hint: "ほ (ho) 2 gạch ngang; ね (ne) thắt nút vs め (me) mở đuôi." },
+        { romaji: "rekishi no hito", kana: "れきし の ひと", meaning: "người của lịch sử", hint: "れ (re) sổ thẳng trái + hất mở lên." },
+        { romaji: "nuno to ito", kana: "ぬの と いと", meaning: "tấm vải và sợi chỉ", hint: "ぬ (nu) đan chéo + thắt nút cuộn tròn ở đuôi." },
+        { romaji: "manatsu no umi", kana: "まなつ の うみ", meaning: "biển giữa mùa hè", hint: "ま (ma) 2 gạch ngang cắt nét sổ giữa (không có sổ trái như ほ)." },
+        { romaji: "kurai mori", kana: "くらい もり", meaning: "khu rừng tối", hint: "ら (ra) dấu phẩy + số 5; り (ri) 2 nét dọc, nét phải dài." },
+        { romaji: "yasai to sakana", kana: "やさい と さかな", meaning: "rau củ và cá", hint: "や (ya) mái vòm cong hở; い (i) nét phải ngắn." },
+        { romaji: "yoyaku no hi", kana: "よやく の ひ", meaning: "ngày đặt hẹn", hint: "よ (yo) nét ngang ngắn + thắt nút; や (ya) mái vòm." },
+        { romaji: "himitsu no heya", kana: "ひみつ の へや", meaning: "căn phòng bí mật", hint: "ひ (hi) miệng cười; み (mi) số 21 có nét phẩy chéo." },
+        { romaji: "fuyu no yuki", kana: "ふゆ の ゆき", meaning: "tuyết mùa đông", hint: "ふ (fu) 4 nét; ゆ (yu) vòng tròn khép kín có nét sổ dọc." },
+        { romaji: "shiroi kumo", kana: "しろい くも", meaning: "đám mây trắng", hint: "ろ (ro) số 3 đuôi trơn; も (mo) móc chữ J 2 gạch ngang." },
+        { romaji: "musume to neko", kana: "むすめ と ねこ", meaning: "con gái và con mèo", hint: "む (mu) thắt nút + phẩy; め (me) mở đuôi vs ね (ne) thắt nút." },
+        { romaji: "marui tsuki", kana: "まるい つき", meaning: "mặt trăng tròn", hint: "ま (ma) 2 gạch ngang; る (ru) cuộn đuôi; い (i) nét phải ngắn." },
+        { romaji: "rusu no inu", kana: "るす の いぬ", meaning: "chú chó trông nhà", hint: "る (ru) số 3 cuộn đuôi; ぬ (nu) đan chéo thắt nút." }
+    ],
+    confusing: [
+        { romaji: "inu — neko", kana: "いぬ ・ ねこ", meaning: "phân biệt ぬ (nu) và ね (ne)", hint: "ぬ đan chéo + thắt nút; ね nét sổ thẳng trái + thắt nút." },
+        { romaji: "ame — reki", kana: "あめ ・ れき", meaning: "phân biệt め (me) và れ (re)", hint: "め đan chéo + mở đuôi; れ nét sổ thẳng trái + hất mở." },
+        { romaji: "haru — hare", kana: "はる ・ はれ", meaning: "phân biệt る (ru) và れ (re)", hint: "る số 3 cuộn đuôi; れ nét sổ thẳng trái + hất mở." },
+        { romaji: "kuro — kuru", kana: "くろ ・ くる", meaning: "phân biệt ろ (ro) và る (ru)", hint: "ろ đuôi trơn; る đuôi cuộn tròn khép kín." },
+        { romaji: "muri — mui", kana: "むり ・ むい", meaning: "phân biệt り (ri) và い (i)", hint: "り nét phải kéo dài xuống dưới; い nét phải ngắn bằng nửa nét trái." },
+        { romaji: "kura — kuri", kana: "くら ・ くり", meaning: "phân biệt ら (ra) và り (ri)", hint: "ら dấu phẩy trên + số 5; り hai nét dọc song song." },
+        { romaji: "yama — yume", kana: "やま ・ ゆめ", meaning: "phân biệt や (ya) và ゆ (yu)", hint: "や mái vòm hở; ゆ vòng tròn kín cắt dọc." },
+        { romaji: "machi — hoshi", kana: "まち ・ ほし", meaning: "phân biệt ま (ma) và ほ (ho)", hint: "ま không có nét sổ trái; ほ có 1 nét sổ thẳng đứng riêng bên trái." },
+        { romaji: "meshi — neshi", kana: "めし ・ ねし", meaning: "phân biệt め (me) và ね (ne)", hint: "め đan chéo; ね có nét sổ thẳng đứng riêng bên trái." },
+        { romaji: "rusu — rei", kana: "るす ・ れい", meaning: "phân biệt る (ru) và れ (re)", hint: "る viết liền 1 nét số 3 cuộn đuôi; れ 2 nét với nét sổ đứng bên trái." },
+        { romaji: "nuno — meno", kana: "ぬの ・ めの", meaning: "phân biệt ぬ (nu) và め (me)", hint: "ぬ có nút thắt cuộn tròn ở đuôi; め để vòng mở." },
+        { romaji: "kokoro — hokori", kana: "こころ ・ ほこり", meaning: "phân biệt ろ (ro) và り (ri)", hint: "ろ hình số 3 đuôi trơn; り hai nét dọc." }
+    ],
+    single: [
+        { romaji: "nu", kana: "ぬ", meaning: "hàng NA", hint: "Đan chéo + thắt nút cuộn tròn ở đuôi." },
+        { romaji: "ne", kana: "ね", meaning: "hàng NA", hint: "Nét sổ thẳng bên trái + đuôi thắt nút." },
+        { romaji: "me", kana: "め", meaning: "hàng MA", hint: "Đan chéo + đuôi vòng mở (không thắt nút)." },
+        { romaji: "re", kana: "れ", meaning: "hàng RA", hint: "Nét sổ thẳng bên trái + đuôi hất cong mở lên." },
+        { romaji: "ru", kana: "る", meaning: "hàng RA", hint: "Giống số 3 có vòng cuộn tròn ở đuôi." },
+        { romaji: "ro", kana: "ろ", meaning: "hàng RA", hint: "Giống số 3 để đuôi trơn, không cuộn." },
+        { romaji: "ra", kana: "ら", meaning: "hàng RA", hint: "Dấu phẩy trên đầu + nét cong giống số 5." },
+        { romaji: "ri", kana: "り", meaning: "hàng RA", hint: "Hai nét dọc, nét phải kéo dài xuống dưới." },
+        { romaji: "ya", kana: "や", meaning: "hàng YA", hint: "Mái vòm cong hở kèm dấu phẩy trên." },
+        { romaji: "yu", kana: "ゆ", meaning: "hàng YA", hint: "Vòng tròn khép kín cắt dọc ở giữa." },
+        { romaji: "yo", kana: "よ", meaning: "hàng YA", hint: "Nét ngang ngắn bên phải + nét sổ thắt nút đáy." },
+        { romaji: "ma", kana: "ま", meaning: "hàng MA", hint: "Hai gạch ngang cắt nét sổ dọc + thắt nút." },
+        { romaji: "mi", kana: "み", meaning: "hàng MA", hint: "Giống số 21 uốn lượn + nét phẩy cắt chéo." },
+        { romaji: "mu", kana: "む", meaning: "hàng MA", hint: "Vòng thắt ở giữa + đuôi hất lên kèm dấu phẩy." },
+        { romaji: "mo", kana: "も", meaning: "hàng MA", hint: "Móc chữ J lớn có 2 gạch ngang cắt qua." },
+        { romaji: "ho", kana: "ほ", meaning: "hàng HA", hint: "Nét sổ thẳng đứng bên trái + 2 gạch ngang bên phải." },
+        { romaji: "ha", kana: "は", meaning: "hàng HA", hint: "Nét sổ thẳng đứng bên trái + 1 gạch ngang bên phải." },
+        { romaji: "fu", kana: "ふ", meaning: "hàng HA", hint: "4 nét cân đối như ngọn núi." },
+        { romaji: "tsu", kana: "つ", meaning: "hàng TA", hint: "Nét cong lớn vòng sang trái." },
+        { romaji: "chi", kana: "ち", meaning: "hàng TA", hint: "Nét ngang cắt qua nét đứng và vòng giống số 5." }
+    ]
+};
+
+window.HIRAGANA_QUESTION_BANKS = HIRAGANA_QUESTION_BANKS;
+
+// Toàn bộ bảng chữ cái tiếng Nhật: 46 chữ cơ bản (Gojuon) + 25 chữ biến âm (Dakuten/Handakuten)
+const KANA_ROWS = [
+    {
+        id: 'a', label: 'Hàng A', group: 'basic',
+        chars: [
+            { hira: 'あ', kata: 'ア', romaji: 'a', hint: 'あ: nét ngang + sổ cong + vòng tròn; ア: 2 nét góc cạnh.' },
+            { hira: 'い', kata: 'イ', romaji: 'i', hint: 'い: 2 nét dọc, nét phải ngắn; イ: nét phẩy + sổ thẳng.' },
+            { hira: 'う', kata: 'ウ', romaji: 'u', hint: 'う: dấu phẩy trên + nét cong; ウ: nét dọc nhỏ + mái góc.' },
+            { hira: 'え', kata: 'エ', romaji: 'e', hint: 'え: dấu phẩy trên + chữ Z; エ: chữ I in hoa.' },
+            { hira: 'お', kata: 'オ', romaji: 'o', hint: 'お: ngang + sổ vòng tròn + phẩy; オ: ngang + sổ + phẩy chéo.' }
+        ]
+    },
+    {
+        id: 'ka', label: 'Hàng KA', group: 'basic',
+        chars: [
+            { hira: 'か', kata: 'カ', romaji: 'ka', hint: 'か: nét móc + phẩy + chấm; カ: nét móc + phẩy (không chấm).' },
+            { hira: 'き', kata: 'キ', romaji: 'ki', hint: 'き: 2 gạch ngang + sổ chéo + đáy cong; キ: 2 ngang + sổ chéo.' },
+            { hira: 'く', kata: 'ク', romaji: 'ku', hint: 'く: dấu nhỏ hơn <; ク: nét phẩy + góc vuông mở trái.' },
+            { hira: 'け', kata: 'ケ', romaji: 'ke', hint: 'け: sổ trái + ngang + phẩy; ケ: phẩy + ngang + phẩy dài.' },
+            { hira: 'こ', kata: 'コ', romaji: 'ko', hint: 'こ: 2 nét cong đối nhau; コ: góc vuông mở trái.' }
+        ]
+    },
+    {
+        id: 'sa', label: 'Hàng SA', group: 'basic',
+        chars: [
+            { hira: 'さ', kata: 'サ', romaji: 'sa', hint: 'さ: 1 gạch ngang + sổ chéo + đáy cong; サ: 1 ngang + 2 sổ.' },
+            { hira: 'し', kata: 'シ', romaji: 'shi', hint: 'し: móc câu; シ: 2 chấm dọc + hất từ dưới lên.' },
+            { hira: 'す', kata: 'ス', romaji: 'su', hint: 'す: ngang + sổ vòng tròn nhỏ giữa; ス: góc nhọn + phẩy.' },
+            { hira: 'せ', kata: 'セ', romaji: 'se', hint: 'せ: ngang + sổ phải móc + sổ trái góc; セ: ngang móc + góc.' },
+            { hira: 'そ', kata: 'ソ', romaji: 'so', hint: 'そ: chữ Z nối chữ C; ソ: 1 chấm + nét phẩy từ trên xuống.' }
+        ]
+    },
+    {
+        id: 'ta', label: 'Hàng TA', group: 'basic',
+        chars: [
+            { hira: 'た', kata: 'タ', romaji: 'ta', hint: 'た: chữ thập + こ nhỏ; タ: giống ク thêm 1 nét gạch.' },
+            { hira: 'ち', kata: 'チ', romaji: 'chi', hint: 'ち: ngang + sổ vòng số 5; チ: phẩy ngắn + ngang + phẩy.' },
+            { hira: 'つ', kata: 'ツ', romaji: 'tsu', hint: 'つ: nét cong lớn; ツ: 2 chấm ngang + phẩy từ trên xuống.' },
+            { hira: 'て', kata: 'テ', romaji: 'te', hint: 'て: ngang rồi cong chữ C; テ: 2 gạch ngang + phẩy.' },
+            { hira: 'と', kata: 'ト', romaji: 'to', hint: 'と: nét chéo ngắn + vòng C; ト: sổ thẳng + nét chấm phải.' }
+        ]
+    },
+    {
+        id: 'na', label: 'Hàng NA', group: 'basic',
+        chars: [
+            { hira: 'な', kata: 'ナ', romaji: 'na', hint: 'な: chữ thập + dấu phẩy + nút thắt; ナ: ngang + sổ cong.' },
+            { hira: 'に', kata: 'ニ', romaji: 'ni', hint: 'に: sổ trái + こ bên phải; ニ: 2 gạch ngang song song.' },
+            { hira: 'ぬ', kata: 'ヌ', romaji: 'nu', hint: 'ぬ: đan chéo + thắt nút tròn; ヌ: góc nhọn + phẩy cắt.' },
+            { hira: 'ね', kata: 'ネ', romaji: 'ne', hint: 'ね: sổ thẳng trái + thắt nút; ネ: chấm + ngang + sổ + chấm.' },
+            { hira: 'の', kata: 'ノ', romaji: 'no', hint: 'の: vòng tròn xoắn; ノ: 1 nét phẩy chéo đơn giản.' }
+        ]
+    },
+    {
+        id: 'ha', label: 'Hàng HA', group: 'basic',
+        chars: [
+            { hira: 'は', kata: 'ハ', romaji: 'ha', hint: 'は: sổ trái + 1 ngang + thắt nút; ハ: 2 nét tách như mái nhà.' },
+            { hira: 'ひ', kata: 'ヒ', romaji: 'hi', hint: 'ひ: hình miệng cười; ヒ: ngang + sổ cong chữ L.' },
+            { hira: 'ふ', kata: 'フ', romaji: 'fu', hint: 'ふ: 4 nét cân đối; フ: 1 nét ngang gập chéo.' },
+            { hira: 'へ', kata: 'ヘ', romaji: 'he', hint: 'へ và ヘ giống hệt nhau: hình ngọn núi.' },
+            { hira: 'ほ', kata: 'ホ', romaji: 'ho', hint: 'ほ: sổ trái + 2 ngang + thắt nút; ホ: chữ thập + 2 chấm.' }
+        ]
+    },
+    {
+        id: 'ma', label: 'Hàng MA', group: 'basic',
+        chars: [
+            { hira: 'ま', kata: 'マ', romaji: 'ma', hint: 'ま: 2 gạch ngang + sổ thắt nút; マ: ngang gập + chấm.' },
+            { hira: 'み', kata: 'ミ', romaji: 'mi', hint: 'み: số 21 + phẩy chéo; ミ: 3 gạch ngang chéo xuống.' },
+            { hira: 'む', kata: 'ム', romaji: 'mu', hint: 'む: thắt nút + hất + chấm; ム: phẩy ngang + chấm.' },
+            { hira: 'め', kata: 'メ', romaji: 'me', hint: 'め: đan chéo + vòng mở (không thắt nút); メ: dấu X.' },
+            { hira: 'も', kata: 'モ', romaji: 'mo', hint: 'も: móc chữ J + 2 ngang; モ: 2 ngang + sổ cong.' }
+        ]
+    },
+    {
+        id: 'ya', label: 'Hàng YA', group: 'basic',
+        chars: [
+            { hira: 'や', kata: 'ヤ', romaji: 'ya', hint: 'や: mái vòm hở + phẩy + sổ; ヤ: ngang gập + sổ chéo.' },
+            { hira: 'ゆ', kata: 'ユ', romaji: 'yu', hint: 'ゆ: vòng tròn kín cắt dọc; ユ: ngang gập + đáy ngang.' },
+            { hira: 'よ', kata: 'ヨ', romaji: 'yo', hint: 'よ: ngang ngắn + sổ thắt nút; ヨ: chữ E ngược.' }
+        ]
+    },
+    {
+        id: 'ra', label: 'Hàng RA', group: 'basic',
+        chars: [
+            { hira: 'ら', kata: 'ラ', romaji: 'ra', hint: 'ら: dấu phẩy + số 5; ラ: ngang trên + ngang gập.' },
+            { hira: 'り', kata: 'リ', romaji: 'ri', hint: 'り: 2 nét dọc (phải dài); リ: 2 nét dọc thẳng.' },
+            { hira: 'る', kata: 'ル', romaji: 'ru', hint: 'る: số 3 cuộn đuôi; ル: nét phẩy + nét L hất.' },
+            { hira: 'れ', kata: 'レ', romaji: 're', hint: 'れ: sổ trái + hất cong mở; レ: sổ thẳng hất lên.' },
+            { hira: 'ろ', kata: 'ロ', romaji: 'ro', hint: 'ろ: số 3 đuôi trơn; ロ: hình vuông.' }
+        ]
+    },
+    {
+        id: 'wa', label: 'Hàng WA-N', group: 'basic',
+        chars: [
+            { hira: 'わ', kata: 'ワ', romaji: 'wa', hint: 'わ: sổ trái + vòng cung lớn (mở); ワ: sổ ngắn + ngang gập.' },
+            { hira: 'を', kata: 'ヲ', romaji: 'wo', hint: 'を: giống ち nối nét C; ヲ: 2 ngang + phẩy.' },
+            { hira: 'ん', kata: 'ン', romaji: 'n', hint: 'ん: giống chữ h; ン: 1 chấm + hất từ dưới lên.' }
+        ]
+    },
+    {
+        id: 'ga', label: 'Hàng GA (゛)', group: 'dakuten',
+        chars: [
+            { hira: 'が', kata: 'ガ', romaji: 'ga', hint: 'か/カ thêm 2 dấu phẩy (dakuten).' },
+            { hira: 'ぎ', kata: 'ギ', romaji: 'gi', hint: 'き/キ thêm 2 dấu phẩy (dakuten).' },
+            { hira: 'ぐ', kata: 'グ', romaji: 'gu', hint: 'く/ク thêm 2 dấu phẩy (dakuten).' },
+            { hira: 'げ', kata: 'ゲ', romaji: 'ge', hint: 'け/ケ thêm 2 dấu phẩy (dakuten).' },
+            { hira: 'ご', kata: 'ゴ', romaji: 'go', hint: 'こ/コ thêm 2 dấu phẩy (dakuten).' }
+        ]
+    },
+    {
+        id: 'za', label: 'Hàng ZA (゛)', group: 'dakuten',
+        chars: [
+            { hira: 'ざ', kata: 'ザ', romaji: 'za', hint: 'さ/サ thêm 2 dấu phẩy.' },
+            { hira: 'じ', kata: 'ジ', romaji: 'ji', hint: 'し/シ thêm 2 dấu phẩy (đọc là ji).' },
+            { hira: 'ず', kata: 'ズ', romaji: 'zu', hint: 'す/ス thêm 2 dấu phẩy.' },
+            { hira: 'ぜ', kata: 'ゼ', romaji: 'ze', hint: 'せ/セ thêm 2 dấu phẩy.' },
+            { hira: 'ぞ', kata: 'ゾ', romaji: 'zo', hint: 'そ/ソ thêm 2 dấu phẩy.' }
+        ]
+    },
+    {
+        id: 'da', label: 'Hàng DA (゛)', group: 'dakuten',
+        chars: [
+            { hira: 'だ', kata: 'ダ', romaji: 'da', hint: 'た/タ thêm 2 dấu phẩy.' },
+            { hira: 'ぢ', kata: 'ヂ', romaji: 'ji', hint: 'ち/チ thêm 2 dấu phẩy (đọc là ji).' },
+            { hira: 'づ', kata: 'ヅ', romaji: 'zu', hint: 'つ/ツ thêm 2 dấu phẩy (đọc là zu).' },
+            { hira: 'で', kata: 'デ', romaji: 'de', hint: 'て/テ thêm 2 dấu phẩy.' },
+            { hira: 'ど', kata: 'ド', romaji: 'do', hint: 'と/ト thêm 2 dấu phẩy.' }
+        ]
+    },
+    {
+        id: 'ba', label: 'Hàng BA (゛)', group: 'dakuten',
+        chars: [
+            { hira: 'ば', kata: 'バ', romaji: 'ba', hint: 'は/ハ thêm 2 dấu phẩy.' },
+            { hira: 'び', kata: 'ビ', romaji: 'bi', hint: 'ひ/ヒ thêm 2 dấu phẩy.' },
+            { hira: 'ぶ', kata: 'ブ', romaji: 'bu', hint: 'ふ/フ thêm 2 dấu phẩy.' },
+            { hira: 'べ', kata: 'ベ', romaji: 'be', hint: 'へ/ヘ thêm 2 dấu phẩy.' },
+            { hira: 'ぼ', kata: 'ボ', romaji: 'bo', hint: 'ほ/ホ thêm 2 dấu phẩy.' }
+        ]
+    },
+    {
+        id: 'pa', label: 'Hàng PA (゜)', group: 'dakuten',
+        chars: [
+            { hira: 'ぱ', kata: 'パ', romaji: 'pa', hint: 'は/ハ thêm vòng tròn nhỏ (handakuten).' },
+            { hira: 'ぴ', kata: 'ピ', romaji: 'pi', hint: 'ひ/ヒ thêm vòng tròn nhỏ.' },
+            { hira: 'ぷ', kata: 'プ', romaji: 'pu', hint: 'ふ/フ thêm vòng tròn nhỏ.' },
+            { hira: 'ぺ', kata: 'ペ', romaji: 'pe', hint: 'へ/ヘ thêm vòng tròn nhỏ.' },
+            { hira: 'ぽ', kata: 'ポ', romaji: 'po', hint: 'ほ/ホ thêm vòng tròn nhỏ.' }
+        ]
+    }
+];
+
+const KANA_REAL_WORDS = [
+    { hira: 'あい', romaji: 'ai', meaning: 'tình yêu' },
+    { hira: 'あか', romaji: 'aka', meaning: 'màu đỏ' },
+    { hira: 'あお', romaji: 'ao', meaning: 'màu xanh dương' },
+    { hira: 'いえ', romaji: 'ie', meaning: 'ngôi nhà' },
+    { hira: 'うえ', romaji: 'ue', meaning: 'phía trên' },
+    { hira: 'えき', romaji: 'eki', meaning: 'nhà ga' },
+    { hira: 'かお', romaji: 'kao', meaning: 'khuôn mặt' },
+    { hira: 'かさ', romaji: 'kasa', meaning: 'cái ô / dù' },
+    { hira: 'きく', romaji: 'kiku', meaning: 'nghe / hoa cúc' },
+    { hira: 'くち', romaji: 'kuchi', meaning: 'cái miệng' },
+    { hira: 'いけ', romaji: 'ike', meaning: 'cái ao' },
+    { hira: 'こえ', romaji: 'koe', meaning: 'giọng nói' },
+    { hira: 'さかな', romaji: 'sakana', meaning: 'con cá' },
+    { hira: 'さくら', romaji: 'sakura', meaning: 'hoa anh đào' },
+    { hira: 'しお', romaji: 'shio', meaning: 'muối' },
+    { hira: 'すし', romaji: 'sushi', meaning: 'món sushi' },
+    { hira: 'せかい', romaji: 'sekai', meaning: 'thế giới' },
+    { hira: 'そら', romaji: 'sora', meaning: 'bầu trời' },
+    { hira: 'たこ', romaji: 'tako', meaning: 'bạch tuộc / diều' },
+    { hira: 'ちか', romaji: 'chika', meaning: 'dưới lòng đất' },
+    { hira: 'つき', romaji: 'tsuki', meaning: 'mặt trăng' },
+    { hira: 'てがみ', romaji: 'tegami', meaning: 'lá thư' },
+    { hira: 'とけい', romaji: 'tokei', meaning: 'đồng hồ' },
+    { hira: 'なつ', romaji: 'natsu', meaning: 'mùa hè' },
+    { hira: 'にく', romaji: 'niku', meaning: 'thịt' },
+    { hira: 'いぬ', romaji: 'inu', meaning: 'con chó' },
+    { hira: 'ねこ', romaji: 'neko', meaning: 'con mèo' },
+    { hira: 'のみもの', romaji: 'nomimono', meaning: 'đồ uống' },
+    { hira: 'はな', romaji: 'hana', meaning: 'bông hoa' },
+    { hira: 'ひと', romaji: 'hito', meaning: 'con người' },
+    { hira: 'ふね', romaji: 'fune', meaning: 'con thuyền' },
+    { hira: 'へや', romaji: 'heya', meaning: 'căn phòng' },
+    { hira: 'ほし', romaji: 'hoshi', meaning: 'ngôi sao' },
+    { hira: 'まち', romaji: 'machi', meaning: 'thị trấn' },
+    { hira: 'みみ', romaji: 'mimi', meaning: 'đôi tai' },
+    { hira: 'むし', romaji: 'mushi', meaning: 'côn trùng' },
+    { hira: 'あめ', romaji: 'ame', meaning: 'cơn mưa / kẹo' },
+    { hira: 'もり', romaji: 'mori', meaning: 'khu rừng' },
+    { hira: 'やま', romaji: 'yama', meaning: 'ngọn núi' },
+    { hira: 'ゆめ', romaji: 'yume', meaning: 'giấc mơ' },
+    { hira: 'よる', romaji: 'yoru', meaning: 'ban đêm' },
+    { hira: 'くるま', romaji: 'kuruma', meaning: 'xe ô tô' },
+    { hira: 'りんご', romaji: 'ringo', meaning: 'quả táo' },
+    { hira: 'わたし', romaji: 'watashi', meaning: 'tôi' },
+    { hira: 'みず', romaji: 'mizu', meaning: 'nước' },
+    { hira: 'かばん', romaji: 'kaban', meaning: 'cái cặp sách' },
+    { hira: 'でんき', romaji: 'denki', meaning: 'điện' },
+    { hira: 'ぱん', romaji: 'pan', meaning: 'bánh mì' }
+];
+
+function generateAlphabetDeck({ rows = ['a', 'ka', 'sa'], script = 'hira', pattern = 'mixed_len', count = 20 } = {}) {
+    const activeRows = KANA_ROWS.filter(r => rows.includes(r.id));
+    if (activeRows.length === 0) return [];
+
+    // Build character pool
+    const pool = [];
+    const hiraToChar = {};
+    activeRows.forEach(r => {
+        r.chars.forEach(c => {
+            pool.push(c);
+            hiraToChar[c.hira] = c;
+        });
+    });
+
+    const deck = [];
+    const usedKeys = new Set();
+
+    // 1. Include matching real words (when pattern allows multi-char and script is hira or kata)
+    if (pattern !== 'single') {
+        const matchingWords = KANA_REAL_WORDS.filter(w =>
+            [...w.hira].every(ch => Boolean(hiraToChar[ch]))
+        );
+        // Shuffle matching words
+        for (let i = matchingWords.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [matchingWords[i], matchingWords[j]] = [matchingWords[j], matchingWords[i]];
+        }
+
+        const maxReal = Math.min(matchingWords.length, Math.floor(count * 0.4));
+        for (let i = 0; i < maxReal; i++) {
+            const w = matchingWords[i];
+            const kanaStr = [...w.hira].map(ch => {
+                const c = hiraToChar[ch];
+                return script === 'kata' ? c.kata : c.hira;
+            }).join('');
+            const hints = [...new Set([...w.hira].map(ch => hiraToChar[ch].hint))];
+            deck.push({
+                romaji: w.romaji,
+                kana: kanaStr,
+                meaning: `Từ thật: ${w.meaning}`,
+                hint: hints.join(' | ')
+            });
+            usedKeys.add(kanaStr);
+        }
+    }
+
+    // 2. Auto-generate random Romaji combinations from selected rows
+    const nonLeadingPool = pool;
+    const leadingPool = pool.filter(c => c.romaji !== 'n' && c.romaji !== 'wo');
+    const safeLeading = leadingPool.length > 0 ? leadingPool : pool;
+
+    let attempts = 0;
+    while (deck.length < count && attempts < 200) {
+        attempts++;
+        let len = 1;
+        if (pattern === 'single') len = 1;
+        else if (pattern === 'combo') len = 2 + Math.floor(Math.random() * 3); // 2..4
+        else len = (deck.length % 3 === 0) ? 1 : (2 + Math.floor(Math.random() * 3)); // mix 1 & 2..4
+
+        const chosen = [];
+        for (let k = 0; k < len; k++) {
+            const src = (k === 0) ? safeLeading : nonLeadingPool;
+            chosen.push(src[Math.floor(Math.random() * src.length)]);
+        }
+
+        const kanaStr = chosen.map(c => {
+            if (script === 'both') return Math.random() > 0.5 ? c.hira : c.kata;
+            return script === 'kata' ? c.kata : c.hira;
+        }).join('');
+
+        // For 1-char items avoid duplicates until pool exhausted
+        if (len === 1 && usedKeys.has(kanaStr) && usedKeys.size < pool.length) {
+            continue;
+        }
+        usedKeys.add(kanaStr);
+
+        const romajiStr = chosen.map(c => c.romaji).join(len > 1 ? ' ' : '');
+        const uniqueHints = [...new Set(chosen.map(c => c.hint))];
+
+        deck.push({
+            romaji: romajiStr,
+            kana: kanaStr,
+            meaning: len === 1 ? `Chữ đơn (${script === 'kata' ? 'Katakana' : 'Hiragana'})` : `Tự sinh ${len} âm tiết để luyện nhớ`,
+            hint: uniqueHints.join(' | ')
+        });
+    }
+
+    // Final shuffle
+    for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    return deck;
+}
+
+window.KANA_ROWS = KANA_ROWS;
+window.generateAlphabetDeck = generateAlphabetDeck;
+
+// Toàn bộ bảng chữ cái tiếng Nhật (46 chữ cơ bản Hiragana & Katakana + Âm đục)
+const JAPANESE_ALPHABET_ROWS = [
+    {
+        id: 'a',
+        shortLabel: 'あ (A)',
+        label: 'Hàng A (あいうえお)',
+        isDakuten: false,
+        chars: [
+            { hira: 'あ', kata: 'ア', romaji: 'a', hint: 'Nét ngang + sổ cong + vòng thắt lớn' },
+            { hira: 'い', kata: 'イ', romaji: 'i', hint: 'Hai nét dọc, nét phải ngắn hơn nét trái' },
+            { hira: 'う', kata: 'ウ', romaji: 'u', hint: 'Dấu phẩy trên + nét cong vòng xuống' },
+            { hira: 'え', kata: 'エ', romaji: 'e', hint: 'Dấu phẩy trên + chữ Z uốn lượn' },
+            { hira: 'お', kata: 'オ', romaji: 'o', hint: 'Nét ngang + vòng tròn đáy + dấu phẩy phải' }
+        ]
+    },
+    {
+        id: 'ka',
+        shortLabel: 'か (KA)',
+        label: 'Hàng KA (かきくけこ)',
+        isDakuten: false,
+        chars: [
+            { hira: 'か', kata: 'カ', romaji: 'ka', hint: 'Nét móc + nét phẩy xuyên + dấu phẩy phải' },
+            { hira: 'き', kata: 'キ', romaji: 'ki', hint: '2 gạch ngang + nét chéo + nét cong đáy' },
+            { hira: 'く', kata: 'ク', romaji: 'ku', hint: '1 nét gập góc nhọn sang trái (<)' },
+            { hira: 'け', kata: 'ケ', romaji: 'ke', hint: 'Nét sổ trái + nét ngang + nét sổ cong phải' },
+            { hira: 'こ', kata: 'コ', romaji: 'ko', hint: '2 nét ngang song song hơi cong' }
+        ]
+    },
+    {
+        id: 'sa',
+        shortLabel: 'さ (SA)',
+        label: 'Hàng SA (さしすせそ)',
+        isDakuten: false,
+        chars: [
+            { hira: 'さ', kata: 'サ', romaji: 'sa', hint: '1 gạch ngang + nét chéo + nét cong đáy' },
+            { hira: 'し', kata: 'シ', romaji: 'shi', hint: '1 nét sổ thẳng xuống rồi hất cong sang phải' },
+            { hira: 'す', kata: 'ス', romaji: 'su', hint: 'Nét ngang + nét sổ thắt vòng tròn giữa' },
+            { hira: 'せ', kata: 'セ', romaji: 'se', hint: 'Nét ngang + nét sổ phải ngắn + móc trái' },
+            { hira: 'そ', kata: 'ソ', romaji: 'so', hint: '1 nét liền ziczac trên + chữ C dưới' }
+        ]
+    },
+    {
+        id: 'ta',
+        shortLabel: 'た (TA)',
+        label: 'Hàng TA (たちつてと)',
+        isDakuten: false,
+        chars: [
+            { hira: 'た', kata: 'タ', romaji: 'ta', hint: 'Nét ngang + phẩy trái + cặp nét giống こ' },
+            { hira: 'ち', kata: 'チ', romaji: 'chi', hint: 'Nét ngang cắt nét đứng và vòng giống số 5' },
+            { hira: 'つ', kata: 'ツ', romaji: 'tsu', hint: 'Nét cong lớn vòng sang trái' },
+            { hira: 'て', kata: 'テ', romaji: 'te', hint: '1 nét ngang rồi uốn cong hình chữ C' },
+            { hira: 'と', kata: 'ト', romaji: 'to', hint: 'Nét xiên ngắn + nét móc cong chữ C' }
+        ]
+    },
+    {
+        id: 'na',
+        shortLabel: 'な (NA)',
+        label: 'Hàng NA (なにぬねの)',
+        isDakuten: false,
+        chars: [
+            { hira: 'な', kata: 'ナ', romaji: 'na', hint: 'Chữ thập lệch trái + phẩy + thắt nút đáy' },
+            { hira: 'に', kata: 'ニ', romaji: 'ni', hint: 'Nét sổ trái + cặp nét ngang bên phải' },
+            { hira: 'ぬ', kata: 'ヌ', romaji: 'nu', hint: 'Đan chéo + thắt nút cuộn tròn ở đuôi' },
+            { hira: 'ね', kata: 'ネ', romaji: 'ne', hint: 'Nét sổ thẳng bên trái + đuôi thắt nút' },
+            { hira: 'の', kata: 'ノ', romaji: 'no', hint: '1 nét xoắn tròn khép hở' }
+        ]
+    },
+    {
+        id: 'ha',
+        shortLabel: 'は (HA)',
+        label: 'Hàng HA (はひふへほ)',
+        isDakuten: false,
+        chars: [
+            { hira: 'は', kata: 'ハ', romaji: 'ha', hint: 'Nét sổ thẳng đứng trái + 1 gạch ngang + thắt nút' },
+            { hira: 'ひ', kata: 'ヒ', romaji: 'hi', hint: '1 nét uốn cong giống miệng cười' },
+            { hira: 'ふ', kata: 'フ', romaji: 'fu', hint: '4 nét cân đối như ngọn núi' },
+            { hira: 'へ', kata: 'ヘ', romaji: 'he', hint: '1 nét gập lên rồi xuống như mái nhà' },
+            { hira: 'ほ', kata: 'ホ', romaji: 'ho', hint: 'Nét sổ thẳng trái + 2 gạch ngang + thắt nút' }
+        ]
+    },
+    {
+        id: 'ma',
+        shortLabel: 'ま (MA)',
+        label: 'Hàng MA (まみむめも)',
+        isDakuten: false,
+        chars: [
+            { hira: 'ま', kata: 'マ', romaji: 'ma', hint: '2 gạch ngang cắt nét sổ dọc + thắt nút' },
+            { hira: 'み', kata: 'ミ', romaji: 'mi', hint: 'Giống số 21 uốn lượn + nét phẩy cắt chéo' },
+            { hira: 'む', kata: 'ム', romaji: 'mu', hint: 'Vòng thắt ở giữa + đuôi hất lên + dấu phẩy' },
+            { hira: 'め', kata: 'メ', romaji: 'me', hint: 'Đan chéo + đuôi vòng mở (không thắt nút)' },
+            { hira: 'も', kata: 'モ', romaji: 'mo', hint: 'Móc chữ J lớn có 2 gạch ngang cắt qua' }
+        ]
+    },
+    {
+        id: 'ya',
+        shortLabel: 'や (YA)',
+        label: 'Hàng YA (やゆよ)',
+        isDakuten: false,
+        chars: [
+            { hira: 'や', kata: 'ヤ', romaji: 'ya', hint: 'Mái vòm cong hở kèm dấu phẩy trên' },
+            { hira: 'ゆ', kata: 'ユ', romaji: 'yu', hint: 'Vòng tròn khép kín cắt dọc ở giữa' },
+            { hira: 'よ', kata: 'ヨ', romaji: 'yo', hint: 'Nét ngang ngắn phải + nét sổ thắt nút đáy' }
+        ]
+    },
+    {
+        id: 'ra',
+        shortLabel: 'ら (RA)',
+        label: 'Hàng RA (らりるれろ)',
+        isDakuten: false,
+        chars: [
+            { hira: 'ら', kata: 'ラ', romaji: 'ra', hint: 'Dấu phẩy trên đầu + nét cong giống số 5' },
+            { hira: 'り', kata: 'リ', romaji: 'ri', hint: 'Hai nét dọc, nét phải kéo dài xuống dưới' },
+            { hira: 'る', kata: 'ル', romaji: 'ru', hint: 'Giống số 3 có vòng cuộn tròn ở đuôi' },
+            { hira: 'れ', kata: 'レ', romaji: 're', hint: 'Nét sổ thẳng trái + đuôi hất cong mở lên' },
+            { hira: 'ろ', kata: 'ロ', romaji: 'ro', hint: 'Giống số 3 để đuôi trơn, không cuộn' }
+        ]
+    },
+    {
+        id: 'wa',
+        shortLabel: 'わ・ん (WA/N)',
+        label: 'Hàng WA & N (わをん)',
+        isDakuten: false,
+        chars: [
+            { hira: 'わ', kata: 'ワ', romaji: 'wa', hint: 'Nét sổ thẳng trái + vòng cung lớn mở phải' },
+            { hira: 'を', kata: 'ヲ', romaji: 'wo', hint: 'Giống ち có thêm nét cong đáy bên phải' },
+            { hira: 'ん', kata: 'ン', romaji: 'n', hint: 'Giống chữ h viết liền một nét' }
+        ]
+    },
+    {
+        id: 'dakuten',
+        shortLabel: 'が・ざ・ば (Âm đục)',
+        label: 'Âm đục & Bán đục (がざだばぱ)',
+        isDakuten: true,
+        chars: [
+            { hira: 'が', kata: 'ガ', romaji: 'ga', hint: 'か + dấu ten-ten (゛)' },
+            { hira: 'ぎ', kata: 'ギ', romaji: 'gi', hint: 'き + dấu ten-ten (゛)' },
+            { hira: 'ぐ', kata: 'グ', romaji: 'gu', hint: 'く + dấu ten-ten (゛)' },
+            { hira: 'げ', kata: 'ゲ', romaji: 'ge', hint: 'け + dấu ten-ten (゛)' },
+            { hira: 'ご', kata: 'ゴ', romaji: 'go', hint: 'こ + dấu ten-ten (゛)' },
+            { hira: 'ざ', kata: 'ザ', romaji: 'za', hint: 'さ + dấu ten-ten (゛)' },
+            { hira: 'じ', kata: 'ジ', romaji: 'ji', hint: 'し + dấu ten-ten (゛)' },
+            { hira: 'ず', kata: 'ズ', romaji: 'zu', hint: 'す + dấu ten-ten (゛)' },
+            { hira: 'ぜ', kata: 'ゼ', romaji: 'ze', hint: 'せ + dấu ten-ten (゛)' },
+            { hira: 'ぞ', kata: 'ゾ', romaji: 'zo', hint: 'そ + dấu ten-ten (゛)' },
+            { hira: 'だ', kata: 'ダ', romaji: 'da', hint: 'た + dấu ten-ten (゛)' },
+            { hira: 'で', kata: 'デ', romaji: 'de', hint: 'て + dấu ten-ten (゛)' },
+            { hira: 'ど', kata: 'ド', romaji: 'do', hint: 'と + dấu ten-ten (゛)' },
+            { hira: 'ば', kata: 'バ', romaji: 'ba', hint: 'は + dấu ten-ten (゛)' },
+            { hira: 'び', kata: 'ビ', romaji: 'bi', hint: 'ひ + dấu ten-ten (゛)' },
+            { hira: 'ぶ', kata: 'ブ', romaji: 'bu', hint: 'ふ + dấu ten-ten (゛)' },
+            { hira: 'べ', kata: 'ベ', romaji: 'be', hint: 'へ + dấu ten-ten (゛)' },
+            { hira: 'ぼ', kata: 'ボ', romaji: 'bo', hint: 'ほ + dấu ten-ten (゛)' },
+            { hira: 'ぱ', kata: 'パ', romaji: 'pa', hint: 'は + dấu maru (゜)' },
+            { hira: 'ぴ', kata: 'ピ', romaji: 'pi', hint: 'ひ + dấu maru (゜)' },
+            { hira: 'ぷ', kata: 'プ', romaji: 'pu', hint: 'ふ + dấu maru (゜)' },
+            { hira: 'ぺ', kata: 'ペ', romaji: 'pe', hint: 'へ + dấu maru (゜)' },
+            { hira: 'ぽ', kata: 'ポ', romaji: 'po', hint: 'ほ + dấu maru (゜)' }
+        ]
+    }
+];
+
+function generateAlphabetDeck({ script = 'hiragana', selectedRows = [], lengthMode = 'mixed', count = 20 } = {}) {
+    const activeRows = JAPANESE_ALPHABET_ROWS.filter(r => selectedRows.includes(r.id));
+    const pool = activeRows.flatMap(r => r.chars.map(c => ({
+        kana: script === 'katakana' ? c.kata : c.hira,
+        romaji: c.romaji,
+        hint: c.hint,
+        rowLabel: r.shortLabel
+    })));
+
+    if (pool.length === 0) return [];
+
+    // Pool without 'n' or 'wo' for starting a multi-syllable word naturally
+    const startPool = pool.filter(c => c.romaji !== 'n' && c.romaji !== 'wo');
+    const usableStartPool = startPool.length > 0 ? startPool : pool;
+
+    const deck = [];
+    const seen = new Set();
+
+    // If single mode and pool <= count, include every single char shuffled first
+    if (lengthMode === 'single') {
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, Math.max(count, shuffled.length)).map(c => ({
+            romaji: c.romaji,
+            kana: c.kana,
+            meaning: `${script === 'katakana' ? 'Katakana' : 'Hiragana'} • ${c.rowLabel}`,
+            hint: `${c.kana} (${c.romaji}): ${c.hint}`
+        }));
+    }
+
+    let attempts = 0;
+    while (deck.length < count && attempts < count * 8) {
+        attempts++;
+        let len = 2;
+        if (lengthMode === 'combo2') len = 2;
+        else if (lengthMode === 'combo3') len = 3;
+        else {
+            const choices = [1, 2, 2, 3, 3];
+            len = choices[Math.floor(Math.random() * choices.length)];
+        }
+
+        const picked = [];
+        for (let i = 0; i < len; i++) {
+            const source = i === 0 ? usableStartPool : pool;
+            const ch = source[Math.floor(Math.random() * source.length)];
+            picked.push(ch);
+        }
+
+        const romaji = picked.map(c => c.romaji).join('');
+        const kana = picked.map(c => c.kana).join('');
+
+        if (seen.has(kana) && pool.length > 3) continue;
+        seen.add(kana);
+
+        const hintParts = [];
+        const usedKana = new Set();
+        picked.forEach(c => {
+            if (!usedKana.has(c.kana)) {
+                usedKana.add(c.kana);
+                hintParts.push(`${c.kana}(${c.romaji}): ${c.hint}`);
+            }
+        });
+
+        deck.push({
+            romaji,
+            kana,
+            meaning: `Tự chế ${len} âm • ${script === 'katakana' ? 'Katakana' : 'Hiragana'}`,
+            hint: hintParts.join(' | ')
+        });
+    }
+
+    return deck;
+}
+
+window.JAPANESE_ALPHABET_ROWS = JAPANESE_ALPHABET_ROWS;
+window.generateAlphabetDeck = generateAlphabetDeck;

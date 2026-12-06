@@ -166,8 +166,8 @@ void TIM2_IRQHandler(void) {
 
 class Store {
     constructor() {
-        this.data = this.loadData();
         this.listeners = [];
+        this.data = this.loadData();
     }
 
     loadData() {

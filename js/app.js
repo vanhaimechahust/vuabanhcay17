@@ -10,10 +10,35 @@
     let currentRoute = 'dashboard';
     let currentTaskFilter = 'all';
     let currentTaskViewMode = 'list'; // 'list' | 'kanban'
-    let currentJpSection = 'vocab';   // 'vocab' | 'kanji' | 'grammar' | 'reading'
+    let currentJpSection = 'vocab';   // 'alphabet' | 'vocab' | 'grammar' | 'reading' | 'listening'
     let currentJpLevelFilter = 'all';  // 'all' | 'N3' | 'N4' | 'N5'
     let currentSrsCardIndex = 0;
     let srsCardFlipped = false;
+    let jlptSidebarCollapsed = false;
+
+    // Hiragana / Katakana Alphabet Practice State
+    let hiraganaState = {
+        mode: 'custom',          // 'custom' | 'mixed' | 'confusing' | 'single'
+        script: 'hiragana',      // 'hiragana' | 'katakana'
+        selectedRows: ['a', 'ka', 'sa', 'ta', 'na'],
+        genPattern: 'mixed',     // 'mixed' | 'single' | 'combo2' | 'combo3'
+        showChart: false,
+        deck: [],
+        index: 0,
+        score: 0,
+        attempted: 0,
+        mistakes: [],
+        tool: 'pen',
+        penType: 'fountain',     // 'fountain' | 'ball' | 'brush'
+        penColor: '#0f172a',
+        baseWidth: 4.5,          // 2.5 | 4.5 | 7.5
+        tipSharpness: 4,         // 0..4
+        pressureSensitivity: 4,  // 0..4
+        stabilization: 20,       // 0..100
+        drawAndHold: true,
+        history: []              // [{ cellIndex, imageData }]
+    };
+    let hiraganaResizeBound = false;
 
     // Pomodoro runtime
     let pomoInterval = null;
@@ -108,6 +133,9 @@
         const hash = window.location.hash.replace('#', '') || 'dashboard';
         const validRoutes = ['dashboard', 'tasks', 'exams', 'cpp', 'japanese', 'english', 'pomodoro', 'settings'];
         currentRoute = validRoutes.includes(hash) ? hash : 'dashboard';
+
+        // Fullscreen mode for Luyện thi JLPT (#japanese)
+        document.body.classList.toggle('jlpt-fullscreen-mode', currentRoute === 'japanese');
 
         // Update active sidebar link
         document.querySelectorAll('.sidebar-item').forEach(el => {
@@ -761,52 +789,134 @@
         const now = new Date();
         const daysToJlpt = Math.ceil((nextJlpt.date - now) / (1000 * 60 * 60 * 24));
 
-        container.innerHTML = `
-            <div class="space-y-6">
-                <!-- Header with Countdown -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-                    <div>
-                        <h1 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">Tiếng Nhật JLPT N3</h1>
-                        <p class="text-xs text-[var(--text-secondary)] mt-0.5">Cấu trúc chuẩn 4 phần thi thật: 文字・語彙, 文法, 読解, 聴解</p>
-                    </div>
+        const sectionTitles = {
+            alphabet: 'Học bảng chữ cái — Hiragana & Katakana (46+25 chữ)',
+            vocab: '文字・語彙 (Từ vựng & Kanji)',
+            grammar: '文法 (Ngữ pháp N3 / N4)',
+            reading: '読解 (Đọc hiểu N3)',
+            listening: '聴解 (Nghe hiểu N3)'
+        };
 
-                    <div class="flex items-center gap-2">
-                        <div class="ui-badge yellow font-mono text-xs px-3 py-1.5">
-                            ${nextJlpt.label}: còn ${daysToJlpt} ngày
+        container.innerHTML = `
+            <div class="jlpt-workspace">
+                <!-- Dedicated JLPT Left Sidebar (replaces main app sidebar) -->
+                <aside id="jlpt-sidebar" class="jlpt-sidebar ${jlptSidebarCollapsed ? 'collapsed' : ''}">
+                    <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-7 h-7 rounded-[var(--radius)] bg-indigo-600 text-white flex items-center justify-center font-bold font-jp text-sm shrink-0">
+                                あ
+                            </div>
+                            <div class="user-meta min-w-0">
+                                <h2 class="text-xs font-bold text-[var(--text-primary)] truncate">Luyện thi JLPT</h2>
+                                <p class="text-[10px] text-[var(--text-muted)] truncate">Không gian tập trung</p>
+                            </div>
                         </div>
-                        <button id="btn-import-jp-csv" class="ui-button">
-                            ${window.getIcon('upload')} <span>Nhập CSV</span>
+                        <button id="jlpt-sidebar-collapse-btn" class="ui-button-icon hidden md:inline-flex border-0 text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="Thu gọn / Mở rộng">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
                         </button>
                     </div>
-                </div>
 
-                <!-- 4 Sections Navigation Tabs -->
-                <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2">
-                    <button class="jp-sec-btn ui-button ${currentJpSection === 'vocab' ? 'primary' : ''}" data-sec="vocab">
-                        文字・語彙 (Từ vựng & Kanji)
-                    </button>
-                    <button class="jp-sec-btn ui-button ${currentJpSection === 'grammar' ? 'primary' : ''}" data-sec="grammar">
-                        文法 (Ngữ pháp N3/N4)
-                    </button>
-                    <button class="jp-sec-btn ui-button ${currentJpSection === 'reading' ? 'primary' : ''}" data-sec="reading">
-                        読解 (Đọc hiểu)
-                    </button>
-                    <button class="jp-sec-btn ui-button ${currentJpSection === 'listening' ? 'primary' : ''}" data-sec="listening">
-                        聴解 (Nghe hiểu)
-                    </button>
-                </div>
+                    <nav class="flex-1 overflow-y-auto py-3 space-y-4">
+                        <div class="px-2">
+                            <a href="#dashboard" class="sidebar-item" title="Quay lại HUST Hub">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                                <span class="sidebar-label">Quay lại HUST Hub</span>
+                            </a>
+                        </div>
 
-                <!-- Section Content Area -->
-                <div id="jp-content-area">
-                    ${renderJapaneseSectionContent()}
+                        <div>
+                            <div class="sidebar-section-title">Học bảng chữ cái</div>
+                            <button type="button" class="jp-sec-btn sidebar-item w-full text-left ${currentJpSection === 'alphabet' ? 'active' : ''}" data-sec="alphabet">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+                                <span class="sidebar-label">Bảng chữ cái & Viết tay</span>
+                            </button>
+                        </div>
+
+                        <div>
+                            <div class="sidebar-section-title">Luyện thi JLPT N3 / N4</div>
+                            <button type="button" class="jp-sec-btn sidebar-item w-full text-left ${currentJpSection === 'vocab' ? 'active' : ''}" data-sec="vocab">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+                                <span class="sidebar-label">文字・語彙 (Từ vựng)</span>
+                            </button>
+                            <button type="button" class="jp-sec-btn sidebar-item w-full text-left ${currentJpSection === 'grammar' ? 'active' : ''}" data-sec="grammar">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                <span class="sidebar-label">文法 (Ngữ pháp)</span>
+                            </button>
+                            <button type="button" class="jp-sec-btn sidebar-item w-full text-left ${currentJpSection === 'reading' ? 'active' : ''}" data-sec="reading">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span class="sidebar-label">読解 (Đọc hiểu)</span>
+                            </button>
+                            <button type="button" class="jp-sec-btn sidebar-item w-full text-left ${currentJpSection === 'listening' ? 'active' : ''}" data-sec="listening">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                                <span class="sidebar-label">聴解 (Nghe hiểu)</span>
+                            </button>
+                        </div>
+                    </nav>
+
+                    <div class="p-3 border-t border-[var(--border)] space-y-2">
+                        <button id="btn-jlpt-open-ai" type="button" class="ui-button w-full justify-between text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                            <span class="flex items-center gap-2">
+                                ${window.getIcon('sparkles')}
+                                <span class="sidebar-label">Trợ lý AI</span>
+                            </span>
+                            <span class="sidebar-badge font-mono text-[10px] bg-[var(--bg-subtle)] px-1.5 py-0.5 rounded border border-[var(--border)]">Ctrl+K</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Main Fullscreen JLPT Content -->
+                <div class="jlpt-main-wrapper">
+                    <header class="jlpt-topbar">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <button id="jlpt-mobile-menu-btn" type="button" class="ui-button-icon md:hidden" title="Mở menu JLPT">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                            </button>
+                            <div class="min-w-0">
+                                <h1 class="text-sm font-bold text-[var(--text-primary)] truncate">${sectionTitles[currentJpSection] || 'Luyện thi JLPT'}</h1>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="ui-badge yellow font-mono text-xs px-2.5 py-1 hidden sm:inline-flex">
+                                ${nextJlpt.label}: còn ${daysToJlpt} ngày
+                            </div>
+                            <button id="btn-import-jp-csv" type="button" class="ui-button text-xs">
+                                ${window.getIcon('upload')} <span class="hidden sm:inline">Nhập CSV</span>
+                            </button>
+                            <a href="#dashboard" class="ui-button text-xs">
+                                <span>← HUST Hub</span>
+                            </a>
+                        </div>
+                    </header>
+
+                    <div class="jlpt-main">
+                        <div id="jp-content-area" class="max-w-5xl mx-auto">
+                            ${renderJapaneseSectionContent()}
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
+
+        // Sidebar collapse toggle
+        document.getElementById('jlpt-sidebar-collapse-btn')?.addEventListener('click', () => {
+            jlptSidebarCollapsed = !jlptSidebarCollapsed;
+            document.getElementById('jlpt-sidebar')?.classList.toggle('collapsed', jlptSidebarCollapsed);
+            if (currentJpSection === 'alphabet') {
+                setTimeout(() => window.dispatchEvent(new Event('resize')), 200);
+            }
+        });
+
+        // Mobile JLPT sidebar toggle
+        document.getElementById('jlpt-mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('jlpt-sidebar')?.classList.toggle('mobile-open');
+        });
 
         // Switch section
         document.querySelectorAll('.jp-sec-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 currentJpSection = btn.getAttribute('data-sec');
+                document.getElementById('jlpt-sidebar')?.classList.remove('mobile-open');
                 renderJapanese(container);
             });
         });
@@ -816,10 +926,352 @@
             openCsvImportModal();
         });
 
+        // AI Trigger
+        document.getElementById('btn-jlpt-open-ai')?.addEventListener('click', () => {
+            openAiModal();
+        });
+
         attachJapaneseInteractiveEvents();
     }
 
+    function renderHiraganaAlphabetSection() {
+        const rows = window.JAPANESE_ALPHABET_ROWS || [];
+        const activeCharCount = rows
+            .filter(r => hiraganaState.selectedRows.includes(r.id))
+            .reduce((sum, r) => sum + r.chars.length, 0);
+
+        return `
+            <div class="space-y-4 select-none">
+                <!-- Header / Mode & Score -->
+                <div class="ui-card flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold font-jp text-lg shrink-0">
+                            ${hiraganaState.script === 'katakana' ? 'ア' : 'あ'}
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-sm sm:text-base text-[var(--text-primary)]">Luyện Viết Bảng Chữ Cái (Hiragana & Katakana)</h2>
+                            <p class="text-xs text-[var(--text-muted)]">Chọn các hàng muốn học — hệ thống tự chế Romaji để bạn viết & học thuộc</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="hiragana-toggle-chart-btn" type="button" class="ui-button text-xs ${hiraganaState.showChart ? 'primary' : ''}">
+                            ${hiraganaState.showChart ? 'Ẩn bảng chữ cái' : 'Xem bảng chữ cái'}
+                        </button>
+                        <select id="hiragana-mode-select" class="ui-select w-auto text-xs font-medium">
+                            <option value="custom" ${hiraganaState.mode === 'custom' ? 'selected' : ''}>Tự chọn hàng (Hệ thống tự chế Romaji)</option>
+                            <option value="mixed" ${hiraganaState.mode === 'mixed' ? 'selected' : ''}>Tổng hợp từ & cụm từ (44 chữ)</option>
+                            <option value="confusing" ${hiraganaState.mode === 'confusing' ? 'selected' : ''}>Đặc trị chữ dễ nhầm (ぬ/ね/れ/め/る/ろ)</option>
+                            <option value="single" ${hiraganaState.mode === 'single' ? 'selected' : ''}>Luyện từng chữ đơn (mẫu)</option>
+                        </select>
+                        <div class="ui-badge blue font-mono text-xs px-3 py-1.5">
+                            Điểm: <span id="hiragana-score-display">${hiraganaState.score}</span>/<span id="hiragana-total-attempted">${hiraganaState.attempted}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Full Alphabet Reference Chart -->
+                ${hiraganaState.showChart ? `
+                    <section class="ui-card space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-xs sm:text-sm text-[var(--text-primary)]">
+                                Bảng Tra Cứu Toàn Bộ (${hiraganaState.script === 'katakana' ? 'Katakana ア' : 'Hiragana あ'}) — Bấm vào chữ để nghe phát âm
+                            </h3>
+                            <span class="text-[11px] text-[var(--text-muted)]">46 chữ cơ bản + 25 âm đục</span>
+                        </div>
+                        <div class="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                            ${rows.map(r => `
+                                <div class="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-[var(--border)] last:border-b-0">
+                                    <span class="text-[11px] font-semibold text-[var(--text-muted)] w-24 shrink-0">${r.shortLabel}</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${r.chars.map(c => {
+                                            const ch = hiraganaState.script === 'katakana' ? c.kata : c.hira;
+                                            return `
+                                                <button type="button" data-speak-kana="${ch}" class="chart-kana-btn px-2.5 py-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-subtle)] hover:border-[var(--accent)] hover:bg-[var(--accent-subtle)] transition text-center min-w-[46px] cursor-pointer" title="${c.hint}">
+                                                    <div class="font-jp font-bold text-base text-[var(--text-primary)]">${ch}</div>
+                                                    <div class="font-mono text-[10px] text-[var(--text-muted)]">${c.romaji}</div>
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                ` : ''}
+
+                <!-- Row Selector & Auto-Generator Card (Mode: custom) -->
+                ${hiraganaState.mode === 'custom' ? `
+                    <section class="ui-card space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-[var(--text-primary)]">Chọn hàng muốn học</span>
+                                <span class="ui-badge font-mono text-[11px]">${activeCharCount} chữ đang chọn</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <select id="alphabet-script-select" class="ui-select w-auto text-xs font-medium">
+                                    <option value="hiragana" ${hiraganaState.script === 'hiragana' ? 'selected' : ''}>Bảng Hiragana (あ)</option>
+                                    <option value="katakana" ${hiraganaState.script === 'katakana' ? 'selected' : ''}>Bảng Katakana (ア)</option>
+                                </select>
+                                <select id="alphabet-pattern-select" class="ui-select w-auto text-xs font-medium">
+                                    <option value="mixed" ${hiraganaState.genPattern === 'mixed' ? 'selected' : ''}>Tự chế 1–3 chữ</option>
+                                    <option value="single" ${hiraganaState.genPattern === 'single' ? 'selected' : ''}>Chỉ 1 chữ đơn</option>
+                                    <option value="combo2" ${hiraganaState.genPattern === 'combo2' ? 'selected' : ''}>Ghép 2 chữ</option>
+                                    <option value="combo3" ${hiraganaState.genPattern === 'combo3' ? 'selected' : ''}>Ghép 3 chữ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row Toggle Pills -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${rows.map(r => {
+                                const isSel = hiraganaState.selectedRows.includes(r.id);
+                                return `
+                                    <button type="button" data-row-id="${r.id}" class="alphabet-row-pill ui-button text-xs ${isSel ? 'primary' : ''}">
+                                        ${r.shortLabel}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button id="alphabet-select-5-btn" type="button" class="ui-button text-xs">5 hàng đầu</button>
+                                <button id="alphabet-select-basic-btn" type="button" class="ui-button text-xs">46 chữ cơ bản</button>
+                                <button id="alphabet-select-all-btn" type="button" class="ui-button text-xs">Tất cả (+ Âm đục)</button>
+                            </div>
+                            <button id="alphabet-generate-btn" type="button" class="ui-button primary text-xs font-semibold">
+                                Tạo đề tự động (20 câu)
+                            </button>
+                        </div>
+                    </section>
+                ` : ''}
+
+                <!-- Prompt Card -->
+                <section class="ui-card space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="hiragana-question-counter" class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+                            Câu 1 / 20
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button id="hiragana-speak-btn" type="button" class="ui-button text-xs">
+                                <svg class="w-4 h-4 text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                                </svg>
+                                Nghe phát âm
+                            </button>
+                            <button id="hiragana-hint-btn" type="button" class="ui-button text-xs">
+                                Gợi ý nét
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                        <div>
+                            <p class="text-xs text-[var(--text-muted)] mb-1">Viết sang Hiragana chuỗi Romaji sau:</p>
+                            <div id="hiragana-romaji-prompt" class="text-2xl sm:text-4xl font-bold tracking-wide text-[var(--text-primary)]">
+                                ...
+                            </div>
+                        </div>
+                        <div id="hiragana-meaning-tag" class="text-xs sm:text-sm text-[var(--text-secondary)] italic">
+                        </div>
+                    </div>
+
+                    <div id="hiragana-hint-box" class="hidden p-3 rounded-[var(--radius)] bg-[var(--warning-subtle)] border border-[var(--warning)] text-xs sm:text-sm text-[var(--warning)]">
+                    </div>
+                </section>
+
+                <!-- Drawing Canvas Card -->
+                <section class="ui-card flex flex-col gap-3">
+                    <!-- GoodNotes-style Pen Toolbar + Popover -->
+                    <div class="pen-toolbar-wrapper flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <!-- Pen Button + Settings Popover Toggle -->
+                            <div class="inline-flex items-center rounded-[var(--radius)] border border-[var(--border)] overflow-hidden">
+                                <button id="hiragana-pen-btn" type="button" class="ui-button primary border-0 rounded-none text-xs gap-1.5" title="Bút viết">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                                    <span id="hiragana-pen-label">Fountain Pen</span>
+                                </button>
+                                <button id="hiragana-pen-popover-btn" type="button" class="ui-button primary border-0 border-l border-white/20 rounded-none px-1.5 text-xs" title="Tùy chỉnh đầu bút">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Eraser Button -->
+                            <button id="hiragana-eraser-btn" type="button" class="ui-button text-xs" title="Tẩy">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                                <span>Tẩy</span>
+                            </button>
+
+                            <div class="h-5 w-px bg-[var(--border)] mx-0.5"></div>
+
+                            <!-- 3 Quick Stroke Width Presets -->
+                            <div class="inline-flex items-center gap-0.5" title="Độ dày nét">
+                                <button type="button" data-width="2.5" class="pen-preset-btn ${hiraganaState.baseWidth === 2.5 ? 'active' : ''}" title="Nét mảnh">
+                                    <span class="block w-4 h-[1.5px] bg-[var(--text-primary)] rounded-full"></span>
+                                </button>
+                                <button type="button" data-width="4.5" class="pen-preset-btn ${hiraganaState.baseWidth === 4.5 ? 'active' : ''}" title="Nét vừa">
+                                    <span class="block w-4 h-[3px] bg-[var(--text-primary)] rounded-full"></span>
+                                </button>
+                                <button type="button" data-width="7.5" class="pen-preset-btn ${hiraganaState.baseWidth === 7.5 ? 'active' : ''}" title="Nét đậm">
+                                    <span class="block w-4 h-[5px] bg-[var(--text-primary)] rounded-full"></span>
+                                </button>
+                            </div>
+
+                            <div class="h-5 w-px bg-[var(--border)] mx-0.5"></div>
+
+                            <!-- Pen Color Swatches -->
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" data-color="#0f172a" class="hiragana-color-swatch w-5 h-5 rounded-full bg-slate-900 ${hiraganaState.penColor === '#0f172a' ? 'ring-2 ring-offset-2 ring-indigo-500' : ''}" title="Đen / Trắng (Dark)"></button>
+                                <button type="button" data-color="#dc2626" class="hiragana-color-swatch w-5 h-5 rounded-full bg-red-600 ${hiraganaState.penColor === '#dc2626' ? 'ring-2 ring-offset-2 ring-indigo-500' : ''}" title="Đỏ"></button>
+                                <button type="button" data-color="#2563eb" class="hiragana-color-swatch w-5 h-5 rounded-full bg-blue-600 ${hiraganaState.penColor === '#2563eb' ? 'ring-2 ring-offset-2 ring-indigo-500' : ''}" title="Xanh dương"></button>
+                                <button type="button" data-color="#16a34a" class="hiragana-color-swatch w-5 h-5 rounded-full bg-green-600 ${hiraganaState.penColor === '#16a34a' ? 'ring-2 ring-offset-2 ring-indigo-500' : ''}" title="Xanh lá"></button>
+                                <button type="button" data-color="#f472b6" class="hiragana-color-swatch w-5 h-5 rounded-full bg-pink-400 ${hiraganaState.penColor === '#f472b6' ? 'ring-2 ring-offset-2 ring-indigo-500' : ''}" title="Hồng"></button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button id="hiragana-undo-btn" type="button" class="ui-button text-xs">
+                                Hoàn tác
+                            </button>
+                            <button id="hiragana-clear-btn" type="button" class="ui-button danger text-xs">
+                                Xóa hết bảng
+                            </button>
+                        </div>
+
+                        <!-- Pen Settings Popover (GoodNotes Style) -->
+                        <div id="hiragana-pen-popover" class="pen-popover hidden space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span id="pen-popover-title" class="text-xs font-bold text-[var(--text-primary)]">Fountain Pen</span>
+                                <button id="pen-popover-close" type="button" class="ui-button-icon border-0 w-6 h-6 text-[var(--text-muted)]">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Live Stroke Preview -->
+                            <div class="rounded-lg bg-[var(--bg-subtle)] border border-[var(--border)] p-2 flex items-center justify-center">
+                                <canvas id="pen-preview-canvas" width="260" height="54" class="block"></canvas>
+                            </div>
+
+                            <!-- 3 Pen Types -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-pen-type="fountain" class="pen-type-card ${hiraganaState.penType === 'fountain' ? 'active' : ''}">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                                    <span>Fountain Pen</span>
+                                </button>
+                                <button type="button" data-pen-type="ball" class="pen-type-card ${hiraganaState.penType === 'ball' ? 'active' : ''}">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                    <span>Ball Pen</span>
+                                </button>
+                                <button type="button" data-pen-type="brush" class="pen-type-card ${hiraganaState.penType === 'brush' ? 'active' : ''}">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                                    <span>Brush Pen</span>
+                                </button>
+                            </div>
+
+                            <!-- Sliders -->
+                            <div class="space-y-2.5 pt-1 border-t border-[var(--border)]">
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span class="text-[var(--text-muted)] font-medium uppercase tracking-wider">Tip Sharpness</span>
+                                        <span id="pen-sharpness-val" class="font-semibold text-[var(--text-primary)]">Sharp</span>
+                                    </div>
+                                    <input id="pen-sharpness-slider" type="range" min="0" max="4" step="1" value="${hiraganaState.tipSharpness}" class="w-full accent-blue-600 cursor-pointer">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span class="text-[var(--text-muted)] font-medium uppercase tracking-wider">Pressure Sensitivity</span>
+                                        <span id="pen-pressure-val" class="font-semibold text-[var(--text-primary)]">Max</span>
+                                    </div>
+                                    <input id="pen-pressure-slider" type="range" min="0" max="4" step="1" value="${hiraganaState.pressureSensitivity}" class="w-full accent-blue-600 cursor-pointer">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1">
+                                        <span class="text-[var(--text-muted)] font-medium uppercase tracking-wider">Stroke Stabilization</span>
+                                        <span id="pen-stabilization-val" class="font-semibold text-[var(--text-primary)]">${hiraganaState.stabilization}%</span>
+                                    </div>
+                                    <input id="pen-stabilization-slider" type="range" min="0" max="100" step="5" value="${hiraganaState.stabilization}" class="w-full accent-blue-600 cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- Settings -->
+                            <div class="pt-2 border-t border-[var(--border)] space-y-2">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Settings</div>
+                                <label class="flex items-center justify-between text-xs text-[var(--text-primary)] cursor-pointer">
+                                    <span>Draw and Hold (Giữ để thẳng nét)</span>
+                                    <input id="pen-draw-hold-toggle" type="checkbox" ${hiraganaState.drawAndHold ? 'checked' : ''} class="w-4 h-4 accent-blue-600 rounded cursor-pointer">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Per-Character Writing Boxes (Mỗi chữ 1 ô kẻ chữ) -->
+                    <div id="hiragana-cells-container" class="kana-cells-container">
+                        <!-- Dynamically rendered character boxes -->
+                    </div>
+
+                    <div id="hiragana-action-bar" class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <button id="hiragana-check-btn" type="button" class="ui-button primary w-full py-2.5 h-auto text-sm font-semibold">
+                            Kiểm tra đáp án
+                        </button>
+                    </div>
+
+                    <div id="hiragana-result-panel" class="hidden rounded-[var(--radius-md)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 flex flex-col gap-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Đáp án chuẩn Hiragana:</span>
+                                <div id="hiragana-correct-answer" class="font-jp text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mt-1 tracking-wider">
+                                </div>
+                            </div>
+                            <label class="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer bg-[var(--bg-surface)] px-3 py-2 rounded-[var(--radius)] border border-[var(--border)]">
+                                <input id="hiragana-toggle-ghost" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+                                Hiện chữ mẫu mờ đè lên nét viết để so sánh
+                            </label>
+                        </div>
+
+                        <div id="hiragana-breakdown-text" class="text-xs sm:text-sm text-[var(--text-secondary)] bg-[var(--bg-surface)] p-2.5 rounded-[var(--radius)] border border-[var(--border)]">
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs font-semibold text-[var(--text-secondary)] mr-1">Đối chiếu nét của bạn:</span>
+                            <button id="hiragana-mark-correct-btn" type="button" class="py-2 px-4 rounded-[var(--radius)] bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                ✓ Viết đúng rồi (Qua câu tiếp)
+                            </button>
+                            <button id="hiragana-mark-wrong-btn" type="button" class="py-2 px-4 rounded-[var(--radius)] bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                ✗ Viết nhầm (Lưu ôn lại)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Summary Panel -->
+                <section id="hiragana-summary-panel" class="hidden ui-card flex flex-col gap-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-[var(--text-primary)]">Hoàn thành lượt thi viết!</h2>
+                        <span id="hiragana-final-badge" class="ui-badge blue font-mono text-xs px-3 py-1"></span>
+                    </div>
+                    <p id="hiragana-summary-text" class="text-sm text-[var(--text-secondary)]"></p>
+                    <div id="hiragana-mistakes-list" class="flex flex-col gap-2"></div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button id="hiragana-retry-mistakes-btn" type="button" class="hidden py-2 px-4 rounded-[var(--radius)] bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition cursor-pointer">
+                            Viết lại các câu bị nhầm
+                        </button>
+                        <button id="hiragana-new-round-btn" type="button" class="ui-button primary text-sm font-semibold">
+                            Tạo đề viết mới (20 câu)
+                        </button>
+                    </div>
+                </section>
+            </div>
+        `;
+    }
+
     function renderJapaneseSectionContent() {
+        if (currentJpSection === 'alphabet') {
+            return renderHiraganaAlphabetSection();
+        }
+
         if (currentJpSection === 'vocab') {
             const vocab = window.JLPT_VOCAB_DATA;
             const currentItem = vocab[currentSrsCardIndex % vocab.length];
@@ -964,7 +1416,671 @@
         return '';
     }
 
+    function initHiraganaPractice() {
+        const cellsContainer = document.getElementById('hiragana-cells-container');
+        if (!cellsContainer) return;
+
+        let cellCanvases = []; // [{ canvas, ctx, cellIndex }]
+
+        const PEN_NAMES = {
+            fountain: 'Fountain Pen',
+            ball: 'Ball Pen',
+            brush: 'Brush Pen'
+        };
+        const SHARPNESS_LABELS = ['Soft', 'Smooth', 'Balanced', 'Crisp', 'Sharp'];
+        const PRESSURE_LABELS = ['Off', 'Low', 'Medium', 'High', 'Max'];
+
+        function getActiveInkColor() {
+            const isDark = document.documentElement.classList.contains('dark');
+            return (hiraganaState.penColor === '#0f172a' && isDark) ? '#f8fafc' : hiraganaState.penColor;
+        }
+
+        function computeSegmentWidth(speed, pressure) {
+            const base = hiraganaState.baseWidth;
+            const pFactor = hiraganaState.pressureSensitivity / 4; // 0..1
+            const sharpFactor = hiraganaState.tipSharpness / 4;    // 0..1
+
+            if (hiraganaState.penType === 'ball') {
+                return base * (0.92 + 0.16 * pFactor * (pressure - 0.5));
+            }
+
+            // Velocity-based fallback when mouse/touch reports constant pressure (0.5)
+            const speedNorm = Math.min(1, speed / 1.4);
+            const effectivePressure = (pressure !== 0.5 && pressure > 0)
+                ? pressure
+                : Math.max(0.25, 1 - speedNorm * 0.65);
+
+            if (hiraganaState.penType === 'fountain') {
+                const minW = base * (0.55 - 0.25 * sharpFactor);
+                const maxW = base * (1.15 + 0.35 * pFactor);
+                return minW + (maxW - minW) * effectivePressure;
+            }
+
+            // Brush pen: widest dynamic range
+            const minW = base * (0.32 - 0.15 * sharpFactor);
+            const maxW = base * (1.35 + 0.75 * pFactor);
+            return minW + (maxW - minW) * effectivePressure;
+        }
+
+        function renderPenPreview() {
+            const preview = document.getElementById('pen-preview-canvas');
+            if (!preview) return;
+            const pCtx = preview.getContext('2d');
+            pCtx.clearRect(0, 0, preview.width, preview.height);
+
+            const ink = getActiveInkColor();
+            pCtx.fillStyle = ink;
+            pCtx.strokeStyle = ink;
+            pCtx.lineCap = 'round';
+            pCtx.lineJoin = 'round';
+
+            const steps = 60;
+            let prevX = 24;
+            let prevY = 36;
+            for (let i = 1; i <= steps; i++) {
+                const t = i / steps;
+                const x = 24 + t * (preview.width - 48);
+                const y = 32 - Math.sin(t * Math.PI * 1.6) * 14;
+                // Simulated pressure envelope along curve
+                const simPressure = 0.25 + 0.75 * Math.sin(t * Math.PI);
+                const w = Math.max(1.2, computeSegmentWidth(0.5, simPressure));
+
+                pCtx.beginPath();
+                pCtx.moveTo(prevX, prevY);
+                pCtx.lineTo(x, y);
+                pCtx.lineWidth = w;
+                pCtx.stroke();
+
+                prevX = x;
+                prevY = y;
+            }
+        }
+
+        function resizeAllCells() {
+            const dpr = window.devicePixelRatio || 1;
+            cellCanvases.forEach(item => {
+                const { canvas, ctx } = item;
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                let tempCanvas = null;
+                if (canvas.width > 0 && canvas.height > 0) {
+                    tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = canvas.width;
+                    tempCanvas.height = canvas.height;
+                    tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+                }
+
+                canvas.width = Math.round(rect.width * dpr);
+                canvas.height = Math.round(rect.height * dpr);
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.scale(dpr, dpr);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                if (tempCanvas) {
+                    ctx.drawImage(tempCanvas, 0, 0, rect.width, rect.height);
+                }
+            });
+        }
+
+        function bindCellCanvasEvents(canvas, ctx, cellIndex) {
+            let isDrawing = false;
+            let lastPt = null;
+            let smoothPt = null;
+            let strokeStartPt = null;
+            let preStrokeSnapshot = null;
+            let holdTimer = null;
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top,
+                    t: performance.now(),
+                    pressure: typeof e.pressure === 'number' && e.pressure > 0 ? e.pressure : 0.5
+                };
+            }
+
+            function drawSegment(p1, p2) {
+                const dt = Math.max(1, p2.t - p1.t);
+                const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                const speed = dist / dt;
+
+                if (hiraganaState.tool === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = 22;
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = getActiveInkColor();
+                    ctx.lineWidth = Math.max(1, computeSegmentWidth(speed, p2.pressure));
+                }
+
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            }
+
+            function resetHoldTimer(currentPt) {
+                if (holdTimer) clearTimeout(holdTimer);
+                if (!hiraganaState.drawAndHold || hiraganaState.tool === 'eraser') return;
+
+                holdTimer = setTimeout(() => {
+                    if (!isDrawing || !strokeStartPt || !preStrokeSnapshot) return;
+                    const dist = Math.hypot(currentPt.x - strokeStartPt.x, currentPt.y - strokeStartPt.y);
+                    if (dist < 18) return;
+
+                    // Snap stroke to a clean straight line
+                    ctx.putImageData(preStrokeSnapshot, 0, 0);
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = getActiveInkColor();
+                    ctx.lineWidth = hiraganaState.baseWidth;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(strokeStartPt.x, strokeStartPt.y);
+                    ctx.lineTo(currentPt.x, currentPt.y);
+                    ctx.stroke();
+                }, 420);
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                canvas.setPointerCapture(e.pointerId);
+                isDrawing = true;
+                preStrokeSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+                if (hiraganaState.history.length > 35) hiraganaState.history.shift();
+                hiraganaState.history.push({ cellIndex, imageData: preStrokeSnapshot });
+
+                const pt = getPos(e);
+                lastPt = pt;
+                smoothPt = { ...pt };
+                strokeStartPt = { ...pt };
+
+                drawSegment(pt, { ...pt, x: pt.x + 0.1, y: pt.y + 0.1 });
+                resetHoldTimer(pt);
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const raw = getPos(e);
+
+                // Exponential smoothing based on Stroke Stabilization (0..100%)
+                const alpha = 1 - (hiraganaState.stabilization / 100) * 0.78;
+                smoothPt = {
+                    x: smoothPt.x + (raw.x - smoothPt.x) * alpha,
+                    y: smoothPt.y + (raw.y - smoothPt.y) * alpha,
+                    t: raw.t,
+                    pressure: raw.pressure
+                };
+
+                drawSegment(lastPt, smoothPt);
+                lastPt = smoothPt;
+                resetHoldTimer(smoothPt);
+            });
+
+            function finishStroke(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                isDrawing = false;
+                if (holdTimer) clearTimeout(holdTimer);
+                holdTimer = null;
+            }
+
+            canvas.addEventListener('pointerup', finishStroke);
+            canvas.addEventListener('pointercancel', finishStroke);
+        }
+
+        function buildCharacterCells(kanaString) {
+            cellsContainer.innerHTML = '';
+            cellCanvases = [];
+            hiraganaState.history = [];
+
+            const tokens = kanaString.split(/(\s+|・)/).filter(t => t && !/^\s+$/.test(t));
+            let globalCharIdx = 0;
+
+            tokens.forEach(token => {
+                if (token === '・') {
+                    const dot = document.createElement('div');
+                    dot.className = 'text-xl font-bold text-[var(--text-muted)] px-1 select-none';
+                    dot.textContent = '・';
+                    cellsContainer.appendChild(dot);
+                    return;
+                }
+
+                const wordGroup = document.createElement('div');
+                wordGroup.className = 'kana-word-group';
+
+                for (const ch of token) {
+                    const cellIdx = globalCharIdx++;
+                    const cell = document.createElement('div');
+                    cell.className = 'kana-cell';
+
+                    const idxBadge = document.createElement('span');
+                    idxBadge.className = 'kana-cell-index';
+                    idxBadge.textContent = String(cellIdx + 1);
+
+                    const ghost = document.createElement('div');
+                    ghost.className = 'kana-cell-ghost hidden';
+                    ghost.textContent = ch;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.className = 'kana-cell-canvas';
+
+                    cell.appendChild(idxBadge);
+                    cell.appendChild(ghost);
+                    cell.appendChild(canvas);
+                    wordGroup.appendChild(cell);
+
+                    const ctx = canvas.getContext('2d');
+                    cellCanvases.push({ canvas, ctx, cellIndex: cellIdx });
+                    bindCellCanvasEvents(canvas, ctx, cellIdx);
+                }
+
+                cellsContainer.appendChild(wordGroup);
+            });
+
+            resizeAllCells();
+        }
+
+        function clearAllCells() {
+            cellCanvases.forEach(({ canvas, ctx }) => {
+                ctx.save();
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.restore();
+            });
+            hiraganaState.history = [];
+        }
+
+        function speakKana(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text.replace(/・/g, ' '));
+            utter.lang = 'ja-JP';
+            utter.rate = 0.85;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function updateScoreUI() {
+            const scoreEl = document.getElementById('hiragana-score-display');
+            const totalEl = document.getElementById('hiragana-total-attempted');
+            if (scoreEl) scoreEl.textContent = hiraganaState.score;
+            if (totalEl) totalEl.textContent = hiraganaState.attempted;
+        }
+
+        function showSummary() {
+            document.getElementById('hiragana-result-panel')?.classList.add('hidden');
+            document.getElementById('hiragana-action-bar')?.classList.add('hidden');
+            document.querySelectorAll('.kana-cell-ghost').forEach(g => g.classList.add('hidden'));
+
+            const panel = document.getElementById('hiragana-summary-panel');
+            panel?.classList.remove('hidden');
+
+            const total = hiraganaState.deck.length || 1;
+            const pct = Math.round((hiraganaState.score / total) * 100);
+            const badge = document.getElementById('hiragana-final-badge');
+            if (badge) badge.textContent = `${hiraganaState.score}/${total} (${pct}%)`;
+
+            const summaryText = document.getElementById('hiragana-summary-text');
+            if (summaryText) {
+                summaryText.textContent = hiraganaState.mistakes.length === 0
+                    ? 'Xuất sắc! Bạn đã viết chuẩn xác toàn bộ đề mà không nhầm nét nào.'
+                    : `Bạn viết đúng ${hiraganaState.score} câu và còn ${hiraganaState.mistakes.length} câu bị nhầm nét dưới đây:`;
+            }
+
+            const list = document.getElementById('hiragana-mistakes-list');
+            if (list) {
+                list.innerHTML = '';
+                hiraganaState.mistakes.forEach(m => {
+                    const item = document.createElement('div');
+                    item.className = 'p-3 rounded-[var(--radius)] bg-[var(--danger-subtle)] border border-[var(--danger)] flex flex-wrap items-center justify-between gap-2';
+                    item.innerHTML = `
+                        <div>
+                            <span class="font-bold text-sm text-[var(--text-primary)]">${m.romaji}</span>
+                            <span class="mx-2 text-[var(--text-muted)]">→</span>
+                            <span class="font-jp font-bold text-lg text-[var(--danger)]">${m.kana}</span>
+                        </div>
+                        <span class="text-xs text-[var(--text-secondary)]">${m.hint}</span>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+
+            const retryBtn = document.getElementById('hiragana-retry-mistakes-btn');
+            if (retryBtn) {
+                retryBtn.classList.toggle('hidden', hiraganaState.mistakes.length === 0);
+            }
+        }
+
+        function loadQuestion() {
+            if (hiraganaState.index >= hiraganaState.deck.length) {
+                showSummary();
+                return;
+            }
+            const q = hiraganaState.deck[hiraganaState.index];
+            document.getElementById('hiragana-question-counter').textContent = `Câu ${hiraganaState.index + 1} / ${hiraganaState.deck.length}`;
+            document.getElementById('hiragana-romaji-prompt').textContent = q.romaji;
+            document.getElementById('hiragana-meaning-tag').textContent = `(${q.meaning})`;
+            document.getElementById('hiragana-hint-box').textContent = `Mẹo phân biệt nét: ${q.hint}`;
+            document.getElementById('hiragana-hint-box').classList.add('hidden');
+
+            document.getElementById('hiragana-result-panel').classList.add('hidden');
+            document.getElementById('hiragana-action-bar').classList.remove('hidden');
+
+            buildCharacterCells(q.kana);
+        }
+
+        function startRound(customDeck = null) {
+            const banks = window.HIRAGANA_QUESTION_BANKS;
+            const modeSelect = document.getElementById('hiragana-mode-select');
+            if (modeSelect) hiraganaState.mode = modeSelect.value;
+
+            if (customDeck) {
+                hiraganaState.deck = shuffle(customDeck);
+            } else if (hiraganaState.mode === 'custom' && typeof window.generateAlphabetDeck === 'function') {
+                if (hiraganaState.selectedRows.length === 0) {
+                    hiraganaState.selectedRows = ['a'];
+                }
+                hiraganaState.deck = window.generateAlphabetDeck({
+                    script: hiraganaState.script,
+                    selectedRows: hiraganaState.selectedRows,
+                    lengthMode: hiraganaState.genPattern,
+                    count: 20
+                });
+            } else if (banks) {
+                hiraganaState.deck = shuffle(banks[hiraganaState.mode] || banks.mixed);
+            }
+
+            hiraganaState.index = 0;
+            hiraganaState.score = 0;
+            hiraganaState.attempted = 0;
+            hiraganaState.mistakes = [];
+            updateScoreUI();
+            document.getElementById('hiragana-summary-panel')?.classList.add('hidden');
+            loadQuestion();
+        }
+
+        if (!hiraganaResizeBound) {
+            window.addEventListener('resize', () => {
+                if (document.getElementById('hiragana-cells-container')) {
+                    resizeAllCells();
+                }
+            });
+            hiraganaResizeBound = true;
+        }
+
+        // Pen Toolbar & Popover Events
+        const penBtn = document.getElementById('hiragana-pen-btn');
+        const penPopoverBtn = document.getElementById('hiragana-pen-popover-btn');
+        const eraserBtn = document.getElementById('hiragana-eraser-btn');
+        const popover = document.getElementById('hiragana-pen-popover');
+        const penTypeLabel = document.getElementById('hiragana-pen-label');
+        const penPopoverTitle = document.getElementById('pen-popover-title');
+
+        function syncPenUI() {
+            const name = PEN_NAMES[hiraganaState.penType] || 'Fountain Pen';
+            if (penTypeLabel) penTypeLabel.textContent = name;
+            if (penPopoverTitle) penPopoverTitle.textContent = name;
+            const sharpVal = document.getElementById('pen-sharpness-val');
+            const pressVal = document.getElementById('pen-pressure-val');
+            const stabVal = document.getElementById('pen-stabilization-val');
+            if (sharpVal) sharpVal.textContent = SHARPNESS_LABELS[hiraganaState.tipSharpness];
+            if (pressVal) pressVal.textContent = PRESSURE_LABELS[hiraganaState.pressureSensitivity];
+            if (stabVal) stabVal.textContent = `${hiraganaState.stabilization}%`;
+            renderPenPreview();
+        }
+
+        function setToolPen() {
+            hiraganaState.tool = 'pen';
+            if (penBtn) penBtn.className = 'ui-button primary border-0 rounded-none text-xs gap-1.5';
+            if (penPopoverBtn) penPopoverBtn.className = 'ui-button primary border-0 border-l border-white/20 rounded-none px-1.5 text-xs';
+            if (eraserBtn) eraserBtn.className = 'ui-button text-xs';
+        }
+
+        penBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (hiraganaState.tool === 'pen') {
+                popover?.classList.toggle('hidden');
+                if (!popover?.classList.contains('hidden')) renderPenPreview();
+            } else {
+                setToolPen();
+            }
+        });
+
+        penPopoverBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setToolPen();
+            popover?.classList.toggle('hidden');
+            if (!popover?.classList.contains('hidden')) renderPenPreview();
+        });
+
+        document.getElementById('pen-popover-close')?.addEventListener('click', () => {
+            popover?.classList.add('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (popover && !popover.classList.contains('hidden')) {
+                if (!popover.contains(e.target) && !penBtn?.contains(e.target) && !penPopoverBtn?.contains(e.target)) {
+                    popover.classList.add('hidden');
+                }
+            }
+        });
+
+        eraserBtn?.addEventListener('click', () => {
+            hiraganaState.tool = 'eraser';
+            eraserBtn.className = 'ui-button primary text-xs';
+            if (penBtn) penBtn.className = 'ui-button border-0 rounded-none text-xs gap-1.5';
+            if (penPopoverBtn) penPopoverBtn.className = 'ui-button border-0 border-l border-[var(--border)] rounded-none px-1.5 text-xs';
+            popover?.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.pen-type-card').forEach(card => {
+            card.addEventListener('click', () => {
+                hiraganaState.penType = card.getAttribute('data-pen-type');
+                document.querySelectorAll('.pen-type-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                syncPenUI();
+            });
+        });
+
+        document.querySelectorAll('.pen-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                hiraganaState.baseWidth = parseFloat(btn.dataset.width);
+                document.querySelectorAll('.pen-preset-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPenPreview();
+            });
+        });
+
+        document.querySelectorAll('.hiragana-color-swatch').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setToolPen();
+                hiraganaState.penColor = btn.dataset.color;
+                document.querySelectorAll('.hiragana-color-swatch').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-indigo-500'));
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-indigo-500');
+                renderPenPreview();
+            });
+        });
+
+        document.getElementById('pen-sharpness-slider')?.addEventListener('input', (e) => {
+            hiraganaState.tipSharpness = parseInt(e.target.value, 10);
+            syncPenUI();
+        });
+
+        document.getElementById('pen-pressure-slider')?.addEventListener('input', (e) => {
+            hiraganaState.pressureSensitivity = parseInt(e.target.value, 10);
+            syncPenUI();
+        });
+
+        document.getElementById('pen-stabilization-slider')?.addEventListener('input', (e) => {
+            hiraganaState.stabilization = parseInt(e.target.value, 10);
+            syncPenUI();
+        });
+
+        document.getElementById('pen-draw-hold-toggle')?.addEventListener('change', (e) => {
+            hiraganaState.drawAndHold = e.target.checked;
+        });
+
+        document.getElementById('hiragana-undo-btn')?.addEventListener('click', () => {
+            if (hiraganaState.history.length > 0) {
+                const last = hiraganaState.history.pop();
+                const target = cellCanvases[last.cellIndex];
+                if (target) target.ctx.putImageData(last.imageData, 0, 0);
+            }
+        });
+
+        document.getElementById('hiragana-clear-btn')?.addEventListener('click', clearAllCells);
+
+        document.getElementById('hiragana-speak-btn')?.addEventListener('click', () => {
+            const q = hiraganaState.deck[hiraganaState.index];
+            if (q) speakKana(q.kana);
+        });
+
+        document.getElementById('hiragana-hint-btn')?.addEventListener('click', () => {
+            document.getElementById('hiragana-hint-box')?.classList.toggle('hidden');
+        });
+
+        document.getElementById('hiragana-check-btn')?.addEventListener('click', () => {
+            const q = hiraganaState.deck[hiraganaState.index];
+            if (!q) return;
+            document.getElementById('hiragana-correct-answer').textContent = q.kana;
+            document.getElementById('hiragana-breakdown-text').textContent = `Ghi nhớ: ${q.hint}`;
+            document.getElementById('hiragana-action-bar').classList.add('hidden');
+            document.getElementById('hiragana-result-panel').classList.remove('hidden');
+
+            const showGhost = document.getElementById('hiragana-toggle-ghost')?.checked;
+            document.querySelectorAll('.kana-cell-ghost').forEach(g => g.classList.toggle('hidden', !showGhost));
+            speakKana(q.kana);
+        });
+
+        document.getElementById('hiragana-toggle-ghost')?.addEventListener('change', (e) => {
+            document.querySelectorAll('.kana-cell-ghost').forEach(g => g.classList.toggle('hidden', !e.target.checked));
+        });
+
+        document.getElementById('hiragana-mark-correct-btn')?.addEventListener('click', () => {
+            hiraganaState.score++;
+            hiraganaState.attempted++;
+            updateScoreUI();
+            hiraganaState.index++;
+            loadQuestion();
+        });
+
+        document.getElementById('hiragana-mark-wrong-btn')?.addEventListener('click', () => {
+            const q = hiraganaState.deck[hiraganaState.index];
+            if (q) hiraganaState.mistakes.push(q);
+            hiraganaState.attempted++;
+            updateScoreUI();
+            hiraganaState.index++;
+            loadQuestion();
+        });
+
+        document.getElementById('hiragana-retry-mistakes-btn')?.addEventListener('click', () => {
+            if (hiraganaState.mistakes.length > 0) startRound([...hiraganaState.mistakes]);
+        });
+
+        document.getElementById('hiragana-new-round-btn')?.addEventListener('click', () => startRound());
+
+        document.getElementById('hiragana-mode-select')?.addEventListener('change', (e) => {
+            hiraganaState.mode = e.target.value;
+            hiraganaState.deck = [];
+            renderCurrentView();
+        });
+
+        // Alphabet Chart & Row Selection Controls
+        document.getElementById('hiragana-toggle-chart-btn')?.addEventListener('click', () => {
+            hiraganaState.showChart = !hiraganaState.showChart;
+            renderCurrentView();
+        });
+
+        document.querySelectorAll('.chart-kana-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const k = btn.getAttribute('data-speak-kana');
+                if (k) speakKana(k);
+            });
+        });
+
+        document.getElementById('alphabet-script-select')?.addEventListener('change', (e) => {
+            hiraganaState.script = e.target.value;
+            hiraganaState.deck = [];
+            renderCurrentView();
+        });
+
+        document.getElementById('alphabet-pattern-select')?.addEventListener('change', (e) => {
+            hiraganaState.genPattern = e.target.value;
+            startRound();
+        });
+
+        document.querySelectorAll('.alphabet-row-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const rowId = pill.getAttribute('data-row-id');
+                if (!rowId) return;
+                const idx = hiraganaState.selectedRows.indexOf(rowId);
+                if (idx >= 0) {
+                    if (hiraganaState.selectedRows.length === 1) {
+                        showToast('Cần chọn ít nhất 1 hàng chữ cái!', true);
+                        return;
+                    }
+                    hiraganaState.selectedRows.splice(idx, 1);
+                } else {
+                    hiraganaState.selectedRows.push(rowId);
+                }
+                hiraganaState.deck = [];
+                renderCurrentView();
+            });
+        });
+
+        document.getElementById('alphabet-select-5-btn')?.addEventListener('click', () => {
+            hiraganaState.selectedRows = ['a', 'ka', 'sa', 'ta', 'na'];
+            hiraganaState.deck = [];
+            renderCurrentView();
+        });
+
+        document.getElementById('alphabet-select-basic-btn')?.addEventListener('click', () => {
+            hiraganaState.selectedRows = ['a', 'ka', 'sa', 'ta', 'na', 'ha', 'ma', 'ya', 'ra', 'wa'];
+            hiraganaState.deck = [];
+            renderCurrentView();
+        });
+
+        document.getElementById('alphabet-select-all-btn')?.addEventListener('click', () => {
+            hiraganaState.selectedRows = (window.JAPANESE_ALPHABET_ROWS || []).map(r => r.id);
+            hiraganaState.deck = [];
+            renderCurrentView();
+        });
+
+        document.getElementById('alphabet-generate-btn')?.addEventListener('click', () => {
+            startRound();
+            showToast('Đã tạo bộ đề Romaji mới theo các hàng đã chọn!');
+        });
+
+        syncPenUI();
+        if (hiraganaState.deck.length === 0) {
+            startRound();
+        } else {
+            updateScoreUI();
+            loadQuestion();
+        }
+    }
+
     function attachJapaneseInteractiveEvents() {
+        if (currentJpSection === 'alphabet') {
+            initHiraganaPractice();
+            return;
+        }
+
         const card = document.getElementById('jp-flashcard');
         card?.addEventListener('click', () => {
             srsCardFlipped = !srsCardFlipped;
