@@ -75,9 +75,17 @@
                             <span>Đăng nhập GitHub</span>
                         </button>
                     </div>
+                    <!-- 2-Row Email & Password Login -->
+                    <form id="landing-login-form" class="landing-login-form">
+                        <input id="landing-login-email" type="email" placeholder="Email của bạn..." class="landing-login-input" required />
+                        <div class="landing-login-pass-row">
+                            <input id="landing-login-pass" type="password" placeholder="Mật khẩu..." class="landing-login-input" required />
+                            <button type="submit" class="landing-login-submit" title="Đăng nhập">→</button>
+                        </div>
+                    </form>
                 </div>
 
-                <!-- Study Mode Switch -->
+                <!-- Study Mode Switch (No outer card, Sage Green primary) -->
                 <div class="landing-center">
                     <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
                         <span class="study-switch-track">

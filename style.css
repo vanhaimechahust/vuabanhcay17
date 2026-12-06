@@ -966,12 +966,69 @@ code, pre, .font-mono {
 }
 
 .oauth-btn.github {
-    background: #18181b;
-    color: #ffffff;
-    border-color: #27272a;
+    background: #ffffff;
+    color: #111827;
+    border-color: rgba(120, 149, 117, 0.4);
 }
 
-/* Redesigned Sleek Study Mode Switch */
+/* 2-Row Email & Password Login */
+.landing-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.landing-login-pass-row {
+    display: flex;
+    gap: 8px;
+}
+
+.landing-login-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(120, 149, 117, 0.45);
+    background: rgba(255, 255, 255, 0.94);
+    color: #111827;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.landing-login-input:focus {
+    border-color: #5a7a57;
+    box-shadow: 0 0 0 2px rgba(120, 149, 117, 0.25);
+}
+
+.dark .landing-login-input {
+    background: rgba(24, 28, 25, 0.92);
+    color: #f3f4f6;
+    border-color: rgba(120, 149, 117, 0.45);
+}
+
+.landing-login-submit {
+    width: 42px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: #789575;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 150ms ease, transform 120ms ease;
+}
+
+.landing-login-submit:hover {
+    background: #5a7a57;
+    transform: translateY(-1px);
+}
+
+/* Redesigned Sleek Study Mode Switch (No enclosing box, Sage Green primary) */
 .landing-center {
     width: 100%;
     max-width: 340px;
@@ -981,16 +1038,16 @@ code, pre, .font-mono {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding: 16px 24px;
-    border-radius: 20px;
-    background: rgba(229, 232, 206, 0.94);
-    border: 1.5px solid rgba(120, 149, 117, 0.45);
-    box-shadow: 0 16px 36px rgba(30, 41, 30, 0.18);
+    padding: 4px 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .dark .landing-center {
-    background: rgba(20, 26, 21, 0.92);
-    border-color: rgba(120, 149, 117, 0.45);
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .study-switch {
@@ -1012,22 +1069,22 @@ code, pre, .font-mono {
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(180deg, #b8c4b5 0%, #cfd8cc 100%);
-    border: 2px solid #96a893;
-    box-shadow: inset 0 4px 10px rgba(30, 41, 30, 0.22), 0 2px 6px rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, #627f5f 0%, #789575 100%);
+    border: 2px solid #8ea88b;
+    box-shadow: 0 10px 24px rgba(30, 48, 30, 0.28), inset 0 3px 8px rgba(0, 0, 0, 0.16);
     transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
     padding: 5px;
 }
 
 .dark .study-switch-track {
-    background: #273028;
-    border-color: #465847;
+    background: linear-gradient(135deg, #4b6648 0%, #638260 100%);
+    border-color: #789575;
 }
 
 .study-switch.is-on .study-switch-track {
-    background: linear-gradient(135deg, #5a7a57 0%, #789575 100%);
-    border-color: #8eb08a;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18), 0 0 24px rgba(120, 149, 117, 0.55);
+    background: linear-gradient(135deg, #4b6e48 0%, #789575 100%);
+    border-color: #E5E8CE;
+    box-shadow: 0 0 28px rgba(120, 149, 117, 0.72), inset 0 2px 6px rgba(0, 0, 0, 0.16);
 }
 
 .study-switch-text {
@@ -1042,12 +1099,12 @@ code, pre, .font-mono {
 
 .study-switch-text.off {
     right: 26px;
-    color: #3f4f3e;
+    color: #E5E8CE;
     opacity: 1;
 }
 
 .dark .study-switch-text.off {
-    color: #cbd5cb;
+    color: #E5E8CE;
 }
 
 .study-switch-text.on {

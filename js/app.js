@@ -303,6 +303,16 @@
         googleBtn?.addEventListener('click', () => handleOAuthLogin('Google'));
         githubBtn?.addEventListener('click', () => handleOAuthLogin('GitHub'));
 
+        document.getElementById('landing-login-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('landing-login-email')?.value.trim();
+            if (email) {
+                localStorage.setItem('HUST_AUTH_PROVIDER', email);
+                showToast(`Xin chào ${email}! Đang vào chế độ học...`);
+                studySwitch.click();
+            }
+        });
+
         function showLanding() {
             studySwitch.classList.remove('is-on');
             studySwitch.setAttribute('aria-checked', 'false');
