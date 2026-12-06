@@ -711,44 +711,71 @@ code, pre, .font-mono {
     z-index: 10;
 }
 
-/* Giant Kinetic Running Typography */
-.landing-marquee {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    overflow: hidden;
+/* Cloud Sweep Transition (Bottom -> Up) */
+.cloud-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
     pointer-events: none;
-    z-index: 15;
-    user-select: none;
-    -webkit-user-select: none;
+    overflow: hidden;
+    visibility: hidden;
 }
 
-.landing-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: landing-marquee-scroll 26s linear infinite;
+.cloud-transition.active {
+    visibility: visible;
 }
 
-.landing-marquee-track span {
-    font-size: clamp(3.4rem, 10vw, 8.5rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    white-space: nowrap;
-    color: rgba(15, 23, 42, 0.14);
-    text-shadow: 0 2px 16px rgba(255, 255, 255, 0.6);
+.cloud-bank {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    top: -15%;
+    height: 150%;
+    transform: translateY(110%);
+    will-change: transform, opacity;
+    background:
+        radial-gradient(ellipse 36% 24% at 18% 18%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 42% 28% at 52% 14%, rgba(248, 250, 252, 0.98) 0%, rgba(248, 250, 252, 0) 74%),
+        radial-gradient(ellipse 38% 25% at 84% 20%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 48% 34% at 30% 42%, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0) 75%),
+        radial-gradient(ellipse 48% 34% at 72% 44%, rgba(241, 245, 249, 0.98) 0%, rgba(241, 245, 249, 0) 75%),
+        radial-gradient(ellipse 44% 30% at 20% 76%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 44% 30% at 55% 78%, rgba(248, 250, 252, 0.98) 0%, rgba(248, 250, 252, 0) 72%),
+        radial-gradient(ellipse 44% 30% at 86% 74%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(248,250,252,0.96) 22%, rgba(255,255,255,0.98) 72%, rgba(255,255,255,0) 100%);
+    filter: blur(10px);
 }
 
-.dark .landing-marquee-track span {
-    color: rgba(248, 250, 252, 0.14);
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+.dark .cloud-bank {
+    background:
+        radial-gradient(ellipse 36% 24% at 18% 18%, rgba(226, 232, 240, 0.92) 0%, rgba(226, 232, 240, 0) 72%),
+        radial-gradient(ellipse 42% 28% at 52% 14%, rgba(203, 213, 225, 0.92) 0%, rgba(203, 213, 225, 0) 74%),
+        radial-gradient(ellipse 38% 25% at 84% 20%, rgba(226, 232, 240, 0.90) 0%, rgba(226, 232, 240, 0) 72%),
+        radial-gradient(ellipse 48% 34% at 30% 42%, rgba(241, 245, 249, 0.95) 0%, rgba(241, 245, 249, 0) 75%),
+        radial-gradient(ellipse 48% 34% at 72% 44%, rgba(226, 232, 240, 0.94) 0%, rgba(226, 232, 240, 0) 75%),
+        radial-gradient(ellipse 44% 30% at 20% 76%, rgba(203, 213, 225, 0.92) 0%, rgba(203, 213, 225, 0) 72%),
+        radial-gradient(ellipse 44% 30% at 55% 78%, rgba(226, 232, 240, 0.93) 0%, rgba(226, 232, 240, 0) 72%),
+        radial-gradient(ellipse 44% 30% at 86% 74%, rgba(203, 213, 225, 0.90) 0%, rgba(203, 213, 225, 0) 72%),
+        linear-gradient(to bottom, rgba(226,232,240,0) 0%, rgba(226,232,240,0.92) 22%, rgba(241,245,249,0.94) 72%, rgba(226,232,240,0) 100%);
 }
 
-@keyframes landing-marquee-scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+.cloud-transition.active .cloud-bank {
+    animation: cloud-sweep-up 1150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cloud-sweep-up {
+    0% {
+        transform: translateY(105%);
+        opacity: 0.7;
+    }
+    45% {
+        transform: translateY(-10%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120%);
+        opacity: 0;
+    }
 }
 
 /* Landing Stage & macOS Terminal Card */

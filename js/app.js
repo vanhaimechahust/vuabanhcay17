@@ -172,9 +172,12 @@
             studySwitch.classList.add('is-on');
             studySwitch.setAttribute('aria-checked', 'true');
 
-            setTimeout(() => {
-                landing.classList.add('is-exiting');
-            }, 220);
+            const cloud = document.getElementById('cloud-transition');
+            if (cloud) {
+                cloud.classList.remove('active');
+                void cloud.offsetWidth; // force reflow to restart animation cleanly
+                cloud.classList.add('active');
+            }
 
             setTimeout(() => {
                 landing.classList.add('hidden');
@@ -182,7 +185,11 @@
                 if (!window.location.hash || window.location.hash === '#landing') {
                     window.location.hash = '#dashboard';
                 }
-            }, 820);
+            }, 520);
+
+            setTimeout(() => {
+                cloud?.classList.remove('active');
+            }, 1200);
         });
 
         backBtn?.addEventListener('click', () => {
