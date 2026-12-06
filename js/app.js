@@ -461,7 +461,7 @@
                 if (!window.location.hash || window.location.hash === '#landing') {
                     window.location.hash = '#dashboard';
                 }
-            }, 720);
+            }, 1150);
         });
 
         backBtn?.addEventListener('click', () => {

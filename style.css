@@ -601,7 +601,7 @@ code, pre, .font-mono {
     align-items: stretch;
     justify-content: flex-start;
     padding: 14px;
-    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
     will-change: opacity;
 }
 
@@ -621,23 +621,23 @@ code, pre, .font-mono {
 .landing-screen.is-exiting .mac-terminal {
     transform: translate3d(-108%, 0, 0) scale(0.92);
     opacity: 0;
-    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease;
+    transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1), opacity 820ms ease;
 }
 
 .landing-screen.is-exiting .landing-right {
     transform: translate3d(108%, 0, 0) scale(0.92);
     opacity: 0;
-    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease;
+    transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1), opacity 820ms ease;
 }
 
 .landing-screen.is-exiting .landing-hex-grid {
     transform: scale(1.26);
     opacity: 0;
-    transition: transform 740ms cubic-bezier(0.16, 1, 0.3, 1), opacity 580ms ease;
+    transition: transform 1150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 920ms ease;
 }
 
 body.is-entering-hub .app-layout {
-    animation: hub-depth-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: hub-depth-enter 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes hub-depth-enter {
