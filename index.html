@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Identity Services (OAuth 2.0) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <link rel="stylesheet" href="style.css?v=20261206b">
+    <link rel="stylesheet" href="style.css?v=20261206c">
 </head>
 <body>
 
@@ -117,17 +117,32 @@
         </div>
     </div>
 
-    <!-- Cloud Transition Curtain -->
+    <!-- Cloud Transition Curtain (Layered Misty Volumetric Clouds) -->
     <div id="cloud-transition" class="cloud-transition" aria-hidden="true">
-        <div class="cloud-bank">
-            <svg class="cloud-svg" viewBox="0 0 1440 1200" preserveAspectRatio="none">
-                <!-- Back soft sage-tinted cloud layer -->
-                <path fill="#dce6dd" d="M0,180 C110,90 250,90 360,165 C460,70 630,65 740,155 C860,60 1040,70 1140,160 C1250,90 1360,105 1440,170 L1440,1030 C1340,1110 1210,1115 1110,1040 C990,1135 820,1130 710,1045 C590,1140 420,1130 320,1045 C200,1120 80,1105 0,1030 Z"/>
-                <!-- Middle fluffy cloud layer -->
-                <path fill="#eff4ef" d="M0,220 C95,130 220,135 320,205 C430,105 600,105 710,195 C830,100 1010,110 1120,205 C1225,135 1350,140 1440,210 L1440,990 C1330,1065 1200,1060 1095,990 C975,1085 805,1080 695,995 C575,1085 405,1075 300,995 C190,1065 75,1055 0,985 Z"/>
-                <!-- Front crisp white cloud billows -->
-                <path fill="#ffffff" d="M0,265 C105,175 245,180 345,250 C455,150 620,155 725,245 C845,150 1020,155 1130,250 C1235,180 1355,185 1440,255 L1440,945 C1345,1015 1215,1015 1110,945 C990,1035 820,1030 710,950 C595,1035 420,1025 315,945 C205,1015 85,1005 0,940 Z"/>
-            </svg>
+        <div class="cloud-mist-veil"></div>
+        <div class="cloud-layer layer-back">
+            <span class="cloud-puff" style="left:-15%; top:12%; width:62vw; height:48vh;"></span>
+            <span class="cloud-puff" style="left:25%; top:5%; width:68vw; height:52vh;"></span>
+            <span class="cloud-puff" style="left:55%; top:18%; width:58vw; height:46vh;"></span>
+            <span class="cloud-puff" style="left:-10%; top:46%; width:64vw; height:50vh;"></span>
+            <span class="cloud-puff" style="left:32%; top:42%; width:66vw; height:54vh;"></span>
+            <span class="cloud-puff" style="left:60%; top:52%; width:56vw; height:46vh;"></span>
+        </div>
+        <div class="cloud-layer layer-mid">
+            <span class="cloud-puff puff-bright" style="left:-18%; top:22%; width:54vw; height:42vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:16%; top:16%; width:58vw; height:46vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:48%; top:24%; width:56vw; height:44vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:72%; top:14%; width:48vw; height:40vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:-8%; top:55%; width:56vw; height:44vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:28%; top:50%; width:60vw; height:48vh;"></span>
+            <span class="cloud-puff puff-bright" style="left:62%; top:58%; width:52vw; height:42vh;"></span>
+        </div>
+        <div class="cloud-layer layer-front">
+            <span class="cloud-puff puff-wisp" style="left:-12%; top:28%; width:48vw; height:36vh;"></span>
+            <span class="cloud-puff puff-wisp" style="left:26%; top:32%; width:52vw; height:38vh;"></span>
+            <span class="cloud-puff puff-wisp" style="left:58%; top:26%; width:48vw; height:36vh;"></span>
+            <span class="cloud-puff puff-wisp" style="left:8%; top:62%; width:50vw; height:38vh;"></span>
+            <span class="cloud-puff puff-wisp" style="left:46%; top:64%; width:52vw; height:40vh;"></span>
         </div>
     </div>
 
@@ -460,7 +475,7 @@
     <script src="js/japanese-data.js"></script>
     <script src="js/store.js"></script>
     <script src="js/ai-assistant.js"></script>
-    <script src="js/app.js?v=20261206b"></script>
+    <script src="js/app.js?v=20261206c"></script>
 
 </body>
 </html>
