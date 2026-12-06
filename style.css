@@ -693,6 +693,10 @@ body.jlpt-fullscreen-mode .app-content {
 .kana-cell-canvas {
     touch-action: none;
     cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Per-character Japanese Genkouyoushi Cell */

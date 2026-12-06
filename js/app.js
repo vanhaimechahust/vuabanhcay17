@@ -1435,7 +1435,7 @@
             return (hiraganaState.penColor === '#0f172a' && isDark) ? '#f8fafc' : hiraganaState.penColor;
         }
 
-        function computeSegmentWidth(speed, pressure) {
+        function computeSegmentWidth(speed, pressure, pointerType) {
             const base = hiraganaState.baseWidth;
             const pFactor = hiraganaState.pressureSensitivity / 4; // 0..1
             const sharpFactor = hiraganaState.tipSharpness / 4;    // 0..1
@@ -1444,20 +1444,25 @@
                 return base * (0.92 + 0.16 * pFactor * (pressure - 0.5));
             }
 
-            // Velocity-based fallback when mouse/touch reports constant pressure (0.5)
-            const speedNorm = Math.min(1, speed / 1.4);
-            const effectivePressure = (pressure !== 0.5 && pressure > 0)
-                ? pressure
-                : Math.max(0.25, 1 - speedNorm * 0.65);
+            // Apple Pencil (pointerType === 'pen') can report very small pressure (0.01-0.08) on light touch
+            let effectivePressure;
+            if (pointerType === 'pen' && pressure > 0) {
+                effectivePressure = Math.pow(Math.min(1, Math.max(0.22, pressure)), 0.72);
+            } else if (pressure !== 0.5 && pressure > 0) {
+                effectivePressure = Math.max(0.22, pressure);
+            } else {
+                const speedNorm = Math.min(1, speed / 1.4);
+                effectivePressure = Math.max(0.28, 1 - speedNorm * 0.65);
+            }
 
             if (hiraganaState.penType === 'fountain') {
-                const minW = base * (0.55 - 0.25 * sharpFactor);
+                const minW = base * (0.58 - 0.22 * sharpFactor);
                 const maxW = base * (1.15 + 0.35 * pFactor);
                 return minW + (maxW - minW) * effectivePressure;
             }
 
             // Brush pen: widest dynamic range
-            const minW = base * (0.32 - 0.15 * sharpFactor);
+            const minW = base * (0.35 - 0.12 * sharpFactor);
             const maxW = base * (1.35 + 0.75 * pFactor);
             return minW + (maxW - minW) * effectivePressure;
         }
@@ -1524,8 +1529,27 @@
             });
         }
 
+        function captureSnapshot(canvas) {
+            const snap = document.createElement('canvas');
+            snap.width = canvas.width;
+            snap.height = canvas.height;
+            if (canvas.width > 0 && canvas.height > 0) {
+                snap.getContext('2d').drawImage(canvas, 0, 0);
+            }
+            return snap;
+        }
+
+        function restoreSnapshot(canvas, ctx, snap) {
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (snap) ctx.drawImage(snap, 0, 0);
+            ctx.restore();
+        }
+
         function bindCellCanvasEvents(canvas, ctx, cellIndex) {
             let isDrawing = false;
+            let activePointerId = null;
             let lastPt = null;
             let smoothPt = null;
             let strokeStartPt = null;
@@ -1538,7 +1562,8 @@
                     x: e.clientX - rect.left,
                     y: e.clientY - rect.top,
                     t: performance.now(),
-                    pressure: typeof e.pressure === 'number' && e.pressure > 0 ? e.pressure : 0.5
+                    pressure: typeof e.pressure === 'number' && e.pressure > 0 ? e.pressure : 0.5,
+                    pointerType: e.pointerType || 'mouse'
                 };
             }
 
@@ -1553,7 +1578,7 @@
                 } else {
                     ctx.globalCompositeOperation = 'source-over';
                     ctx.strokeStyle = getActiveInkColor();
-                    ctx.lineWidth = Math.max(1, computeSegmentWidth(speed, p2.pressure));
+                    ctx.lineWidth = Math.max(1.2, computeSegmentWidth(speed, p2.pressure, p2.pointerType));
                 }
 
                 ctx.lineCap = 'round';
@@ -1574,7 +1599,7 @@
                     if (dist < 18) return;
 
                     // Snap stroke to a clean straight line
-                    ctx.putImageData(preStrokeSnapshot, 0, 0);
+                    restoreSnapshot(canvas, ctx, preStrokeSnapshot);
                     ctx.globalCompositeOperation = 'source-over';
                     ctx.strokeStyle = getActiveInkColor();
                     ctx.lineWidth = hiraganaState.baseWidth;
@@ -1586,14 +1611,21 @@
                 }, 420);
             }
 
+            // Prevent iPadOS Safari Scribble / scroll / text selection from intercepting Apple Pencil
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+
             canvas.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
-                canvas.setPointerCapture(e.pointerId);
+                if (isDrawing) return;
+                activePointerId = e.pointerId;
+                try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
                 isDrawing = true;
-                preStrokeSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                preStrokeSnapshot = captureSnapshot(canvas);
 
                 if (hiraganaState.history.length > 35) hiraganaState.history.shift();
-                hiraganaState.history.push({ cellIndex, imageData: preStrokeSnapshot });
+                hiraganaState.history.push({ cellIndex, snapshot: preStrokeSnapshot });
 
                 const pt = getPos(e);
                 lastPt = pt;
@@ -1605,28 +1637,41 @@
             });
 
             canvas.addEventListener('pointermove', (e) => {
-                if (!isDrawing) return;
+                if (!isDrawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
                 e.preventDefault();
-                const raw = getPos(e);
 
-                // Exponential smoothing based on Stroke Stabilization (0..100%)
-                const alpha = 1 - (hiraganaState.stabilization / 100) * 0.78;
-                smoothPt = {
-                    x: smoothPt.x + (raw.x - smoothPt.x) * alpha,
-                    y: smoothPt.y + (raw.y - smoothPt.y) * alpha,
-                    t: raw.t,
-                    pressure: raw.pressure
-                };
+                const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+                const list = events.length > 0 ? events : [e];
 
-                drawSegment(lastPt, smoothPt);
-                lastPt = smoothPt;
+                for (const ev of list) {
+                    const raw = getPos(ev);
+                    const dt = Math.max(1, raw.t - smoothPt.t);
+                    // Time-normalized smoothing so 240Hz Apple Pencil and 60Hz touch feel identical
+                    const baseAlpha = 1 - (hiraganaState.stabilization / 100) * 0.78;
+                    const alpha = Math.min(1, 1 - Math.pow(1 - baseAlpha, dt / 16.67));
+
+                    smoothPt = {
+                        x: smoothPt.x + (raw.x - smoothPt.x) * alpha,
+                        y: smoothPt.y + (raw.y - smoothPt.y) * alpha,
+                        t: raw.t,
+                        pressure: raw.pressure,
+                        pointerType: raw.pointerType
+                    };
+
+                    if (Math.hypot(smoothPt.x - lastPt.x, smoothPt.y - lastPt.y) >= 0.4) {
+                        drawSegment(lastPt, smoothPt);
+                        lastPt = smoothPt;
+                    }
+                }
                 resetHoldTimer(smoothPt);
             });
 
             function finishStroke(e) {
-                if (!isDrawing) return;
+                if (!isDrawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
                 e.preventDefault();
                 isDrawing = false;
+                activePointerId = null;
+                try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
                 if (holdTimer) clearTimeout(holdTimer);
                 holdTimer = null;
             }
@@ -1939,7 +1984,7 @@
             if (hiraganaState.history.length > 0) {
                 const last = hiraganaState.history.pop();
                 const target = cellCanvases[last.cellIndex];
-                if (target) target.ctx.putImageData(last.imageData, 0, 0);
+                if (target) restoreSnapshot(target.canvas, target.ctx, last.snapshot);
             }
         });
 
