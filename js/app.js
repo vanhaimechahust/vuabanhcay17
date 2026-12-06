@@ -316,10 +316,17 @@
                     if (label) label.textContent = user.name;
                     googleBtn.title = `Đã đăng nhập: ${user.email || user.name} (Nhấn để đổi tài khoản)`;
                 }
-                const sidebarTitle = document.querySelector('#app-sidebar .user-meta h2');
-                const sidebarSub = document.querySelector('#app-sidebar .user-meta p');
-                if (sidebarTitle) sidebarTitle.textContent = user.name;
-                if (sidebarSub && user.email) sidebarSub.textContent = user.email;
+                const avatarEl = document.getElementById('sidebar-google-avatar');
+                const iconEl = document.getElementById('sidebar-google-icon');
+                const nameEl = document.getElementById('sidebar-google-name');
+                const emailEl = document.getElementById('sidebar-google-email');
+                if (nameEl) nameEl.textContent = user.name;
+                if (emailEl) emailEl.textContent = user.email || 'Đã kết nối Google';
+                if (avatarEl && user.picture) {
+                    avatarEl.src = user.picture;
+                    avatarEl.classList.remove('hidden');
+                    iconEl?.classList.add('hidden');
+                }
             }
         }
 
@@ -397,6 +404,7 @@
 
         updateAuthUI();
         googleBtn?.addEventListener('click', startGoogleOAuth);
+        document.getElementById('btn-sidebar-google')?.addEventListener('click', startGoogleOAuth);
         githubBtn?.addEventListener('click', () => {
             handleOAuthLogin('GitHub');
             window.open('https://github.com/vanhaimechahust', '_blank', 'noopener,noreferrer');
