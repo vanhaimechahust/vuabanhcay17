@@ -52,6 +52,7 @@
        ------------------------------------------------------------- */
     function init() {
         initTheme();
+        initLandingPage();
         initNavigation();
         initShortcuts();
         handleHashChange();
@@ -65,6 +66,95 @@
         // Periodic clock & countdowns
         setInterval(updateClock, 1000);
         updateClock();
+    }
+
+    function initLandingPage() {
+        const landing = document.getElementById('landing-screen');
+        const hexGrid = document.getElementById('landing-hex-grid');
+        const studySwitch = document.getElementById('study-mode-switch');
+        const backBtn = document.getElementById('btn-back-landing');
+        if (!landing || !hexGrid || !studySwitch) return;
+
+        function buildHexGrid() {
+            hexGrid.innerHTML = '';
+            const w = window.innerWidth + 160;
+            const h = window.innerHeight + 160;
+            const hexW = 132;
+            const hexH = 152;
+            const gap = 8;
+            const stepX = hexW + gap;
+            const stepY = hexH * 0.75 + gap;
+            const cols = Math.ceil(w / stepX) + 1;
+            const rows = Math.ceil(h / stepY) + 1;
+
+            const frag = document.createDocumentFragment();
+            for (let r = 0; r < rows; r++) {
+                const offsetX = (r % 2 === 1) ? stepX / 2 : 0;
+                for (let c = 0; c < cols; c++) {
+                    const wrap = document.createElement('div');
+                    // Organic wave-like 3D elevation pattern (0..3)
+                    const wave = Math.sin(r * 0.75 + c * 0.55) + Math.cos(r * 0.45 - c * 0.8);
+                    let elev = 0;
+                    if (wave > 1.05) elev = 3;
+                    else if (wave > 0.35) elev = 2;
+                    else if (wave > -0.35) elev = 1;
+
+                    wrap.className = `hex-wrap elev-${elev}`;
+                    wrap.style.width = `${hexW}px`;
+                    wrap.style.height = `${hexH}px`;
+                    wrap.style.left = `${c * stepX + offsetX}px`;
+                    wrap.style.top = `${r * stepY}px`;
+
+                    const tile = document.createElement('div');
+                    tile.className = 'hex-tile';
+                    wrap.appendChild(tile);
+                    frag.appendChild(wrap);
+                }
+            }
+            hexGrid.appendChild(frag);
+        }
+
+        function showLanding() {
+            studySwitch.classList.remove('is-on');
+            studySwitch.setAttribute('aria-checked', 'false');
+            landing.classList.remove('is-exiting', 'hidden');
+            landing.setAttribute('aria-hidden', 'false');
+            buildHexGrid();
+        }
+
+        const initialHash = window.location.hash.replace('#', '');
+        if (!initialHash || initialHash === 'landing') {
+            showLanding();
+        }
+
+        studySwitch.addEventListener('click', () => {
+            if (studySwitch.classList.contains('is-on')) return;
+            studySwitch.classList.add('is-on');
+            studySwitch.setAttribute('aria-checked', 'true');
+
+            setTimeout(() => {
+                landing.classList.add('is-exiting');
+            }, 220);
+
+            setTimeout(() => {
+                landing.classList.add('hidden');
+                landing.setAttribute('aria-hidden', 'true');
+                if (!window.location.hash || window.location.hash === '#landing') {
+                    window.location.hash = '#dashboard';
+                }
+            }, 820);
+        });
+
+        backBtn?.addEventListener('click', () => {
+            window.location.hash = '#landing';
+            showLanding();
+        });
+
+        window.addEventListener('resize', () => {
+            if (!landing.classList.contains('hidden')) {
+                buildHexGrid();
+            }
+        });
     }
 
     function initTheme() {

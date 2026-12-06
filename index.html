@@ -10,6 +10,35 @@
 </head>
 <body>
 
+    <!-- =========================================================
+         LANDING PAGE (3D Hexagons + Kinetic Text + Study Switch)
+         ========================================================= -->
+    <div id="landing-screen" class="landing-screen hidden" aria-hidden="true">
+        <div id="landing-hex-grid" class="landing-hex-grid" aria-hidden="true"></div>
+
+        <!-- Giant Running Typography -->
+        <div class="landing-marquee" aria-hidden="true">
+            <div class="landing-marquee-track">
+                <span>HUST MECHATRONICS • STUDY MODE • JLPT • C++ EMBEDDED •&nbsp;</span>
+                <span>HUST MECHATRONICS • STUDY MODE • JLPT • C++ EMBEDDED •&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- Minimalist Centerpiece: Only the Study Mode Switch -->
+        <div class="landing-center">
+            <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
+                <span class="study-switch-track">
+                    <span class="study-switch-text off">OFF</span>
+                    <span class="study-switch-text on">STUDY</span>
+                    <span class="study-switch-thumb">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </span>
+                </span>
+            </button>
+            <p class="landing-switch-caption">Bật công tắc để vào chế độ học</p>
+        </div>
+    </div>
+
     <div class="app-layout">
 
         <!-- =========================================================
@@ -113,6 +142,10 @@
 
                     <button class="ui-button-icon text-[var(--text-secondary)]" onclick="window.location.hash='#pomodoro'" title="Pomodoro">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="8"/><line x1="12" x2="15" y1="14" y2="11"/></svg>
+                    </button>
+                    <button id="btn-back-landing" type="button" class="ui-button text-xs" title="Về màn hình chờ">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                        <span class="hidden sm:inline">Màn hình chờ</span>
                     </button>
                 </div>
             </header>
