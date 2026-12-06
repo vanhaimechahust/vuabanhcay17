@@ -601,9 +601,9 @@ code, pre, .font-mono {
     align-items: stretch;
     justify-content: flex-start;
     padding: 14px;
-    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
-                filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
 }
 
 .dark .landing-screen {
@@ -615,10 +615,25 @@ code, pre, .font-mono {
 }
 
 .landing-screen.is-exiting {
-    opacity: 0;
-    transform: scale(1.08);
-    filter: blur(10px);
     pointer-events: none;
+    animation: landing-flip-180 720ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes landing-flip-180 {
+    0% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg);
+    }
+    49% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(180deg);
+    }
 }
 
 /* 3D Hexagonal Tessellation (GPU-cached Canvas) */
@@ -629,145 +644,6 @@ code, pre, .font-mono {
     height: 100%;
     pointer-events: none;
     display: block;
-}
-
-/* Cloud Sweep Transition (Soft Misty Volumetric Layers, 60fps GPU-only) */
-.cloud-transition {
-    position: fixed;
-    inset: 0;
-    z-index: 120;
-    pointer-events: none;
-    overflow: hidden;
-    visibility: hidden;
-}
-
-.cloud-transition.active {
-    visibility: visible;
-}
-
-.cloud-mist-veil {
-    position: absolute;
-    inset: -10%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(241, 246, 242, 0.92) 55%, rgba(225, 234, 227, 0.85) 100%);
-    opacity: 0;
-    will-change: opacity;
-}
-
-.cloud-layer {
-    position: absolute;
-    inset: -25% -15%;
-    will-change: transform, opacity;
-    opacity: 0;
-}
-
-.cloud-puff {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle at 44% 40%,
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(240, 246, 241, 0.72) 34%,
-        rgba(218, 230, 221, 0.32) 60%,
-        rgba(255, 255, 255, 0) 76%
-    );
-    transform: translateZ(0);
-}
-
-.cloud-puff.puff-bright {
-    background: radial-gradient(
-        circle at 48% 42%,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(247, 250, 248, 0.78) 36%,
-        rgba(232, 240, 234, 0.34) 62%,
-        rgba(255, 255, 255, 0) 78%
-    );
-}
-
-.cloud-puff.puff-wisp {
-    background: radial-gradient(
-        ellipse at 50% 45%,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(245, 249, 246, 0.44) 42%,
-        rgba(255, 255, 255, 0) 74%
-    );
-}
-
-.cloud-transition.active .cloud-mist-veil {
-    animation: cloud-veil-fade 1750ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.cloud-transition.active .cloud-layer.layer-back {
-    animation: cloud-drift-back 1750ms cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
-}
-
-.cloud-transition.active .cloud-layer.layer-mid {
-    animation: cloud-drift-mid 1750ms cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
-}
-
-.cloud-transition.active .cloud-layer.layer-front {
-    animation: cloud-drift-front 1750ms cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
-}
-
-@keyframes cloud-veil-fade {
-    0% { opacity: 0; }
-    32% { opacity: 0.72; }
-    48% { opacity: 0.96; }
-    65% { opacity: 0.78; }
-    100% { opacity: 0; }
-}
-
-@keyframes cloud-drift-back {
-    0% {
-        opacity: 0;
-        transform: translate3d(-4%, 42%, 0) scale(0.96);
-    }
-    30% {
-        opacity: 0.85;
-    }
-    52% {
-        opacity: 0.95;
-        transform: translate3d(2%, 0%, 0) scale(1.04);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(7%, -38%, 0) scale(1.12);
-    }
-}
-
-@keyframes cloud-drift-mid {
-    0% {
-        opacity: 0;
-        transform: translate3d(5%, 52%, 0) scale(0.95);
-    }
-    28% {
-        opacity: 0.9;
-    }
-    50% {
-        opacity: 1;
-        transform: translate3d(-2%, -2%, 0) scale(1.06);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(-8%, -48%, 0) scale(1.16);
-    }
-}
-
-@keyframes cloud-drift-front {
-    0% {
-        opacity: 0;
-        transform: translate3d(-6%, 62%, 0) scale(1);
-    }
-    30% {
-        opacity: 0.75;
-    }
-    52% {
-        opacity: 0.88;
-        transform: translate3d(3%, -4%, 0) scale(1.1);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(10%, -58%, 0) scale(1.22);
-    }
 }
 
 /* Landing Stage (Full-Height Flush-Left macOS Code + Right Fanned Art, OAuth & Switch) */

@@ -441,15 +441,13 @@
             studySwitch.classList.add('is-on');
             studySwitch.setAttribute('aria-checked', 'true');
 
-            const cloud = document.getElementById('cloud-transition');
-            if (cloud) {
-                cloud.classList.remove('active');
-                void cloud.offsetWidth;
-                cloud.classList.add('active');
-            }
+            landing.classList.remove('is-exiting');
+            void landing.offsetWidth;
+            landing.classList.add('is-exiting');
 
             setTimeout(() => {
                 landing.classList.add('hidden');
+                landing.classList.remove('is-exiting');
                 landing.setAttribute('aria-hidden', 'true');
                 if (hexRafId) {
                     cancelAnimationFrame(hexRafId);
@@ -458,11 +456,7 @@
                 if (!window.location.hash || window.location.hash === '#landing') {
                     window.location.hash = '#dashboard';
                 }
-            }, 760);
-
-            setTimeout(() => {
-                cloud?.classList.remove('active');
-            }, 1750);
+            }, 720);
         });
 
         backBtn?.addEventListener('click', () => {
