@@ -271,11 +271,11 @@
                 if (!window.location.hash || window.location.hash === '#landing') {
                     window.location.hash = '#dashboard';
                 }
-            }, 360);
+            }, 760);
 
             setTimeout(() => {
                 cloud?.classList.remove('active');
-            }, 900);
+            }, 1750);
         });
 
         backBtn?.addEventListener('click', () => {
