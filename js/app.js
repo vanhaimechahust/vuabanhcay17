@@ -196,42 +196,95 @@
             hexRafId = requestAnimationFrame(renderHexFrame);
         }
 
-        // Animated typing code inside macOS terminal card
+        // Colorful HTML/CSS animated typing inside macOS terminal card
         const codeEl = document.getElementById('landing-terminal-code');
-        const codeLines = [
-            '$ hust-hub --init mechatronics --jlpt N3',
-            'const studySession = {',
-            '  student: "HUST K67 - Co dien tu",',
-            '  modules: ["C++ STM32", "JLPT N3", "Pomodoro"],',
-            '  focusMode: true,',
-            '};',
-            '✓ Ready! Gat cong tac ben duoi de bat dau hoc...'
-        ].join('\n');
+        const codeTokens = [
+            ['tok-cmt', '<!-- HUST Mechatronics Study Hub -->\n'],
+            ['tok-tag', '<html '], ['tok-attr', 'lang'], ['tok-str', '="vi"'], ['tok-tag', '>\n'],
+            ['tok-tag', '  <head>\n'],
+            ['tok-tag', '    <title>'], ['', 'HUST Mechatronics K67'], ['tok-tag', '</title>\n'],
+            ['tok-tag', '    <style>\n'],
+            ['tok-kw', '      :root '], ['', '{\n'],
+            ['tok-prop', '        --sage: '], ['tok-val', '#789575'], ['', ';\n'],
+            ['tok-prop', '        --cream: '], ['tok-val', '#E5E8CE'], ['', ';\n'],
+            ['tok-prop', '        --jlpt: '], ['tok-str', '"N3 Focus Mode"'], ['', ';\n'],
+            ['tok-prop', '        --mcu: '], ['tok-str', '"STM32 C++ PWM"'], ['', ';\n'],
+            ['', '      }\n'],
+            ['tok-tag', '    </style>\n'],
+            ['tok-tag', '  </head>\n'],
+            ['tok-tag', '  <body>\n'],
+            ['tok-tag', '    <main '], ['tok-attr', 'data-status'], ['tok-str', '="ready"'], ['tok-tag', ' />\n'],
+            ['tok-tag', '  </body>\n'],
+            ['tok-tag', '</html>']
+        ];
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
 
         let typeTimer = null;
         function startTerminalTyping() {
             if (!codeEl) return;
             if (typeTimer) clearTimeout(typeTimer);
-            let idx = 0;
+            const totalChars = codeTokens.reduce((acc, [, text]) => acc + text.length, 0);
+            let charPos = 0;
+
+            function renderUpTo(limit) {
+                let rem = limit;
+                let html = '';
+                for (let i = 0; i < codeTokens.length && rem > 0; i++) {
+                    const [cls, text] = codeTokens[i];
+                    const take = Math.min(rem, text.length);
+                    const chunk = escapeHtml(text.slice(0, take));
+                    html += cls ? `<span class="${cls}">${chunk}</span>` : chunk;
+                    rem -= take;
+                }
+                return html;
+            }
 
             function tick() {
                 if (landing.classList.contains('hidden')) return;
-                idx++;
-                const slice = codeLines.slice(0, idx);
-                codeEl.innerHTML = `${slice}<span class="mac-cursor"></span>`;
-                if (idx < codeLines.length) {
-                    const ch = codeLines[idx - 1];
-                    const delay = ch === '\n' ? 160 : 22;
-                    typeTimer = setTimeout(tick, delay);
+                charPos++;
+                codeEl.innerHTML = `${renderUpTo(charPos)}<span class="mac-cursor"></span>`;
+                if (charPos < totalChars) {
+                    typeTimer = setTimeout(tick, 18);
                 } else {
                     typeTimer = setTimeout(() => {
-                        idx = 0;
+                        charPos = 0;
                         tick();
-                    }, 2800);
+                    }, 3200);
                 }
             }
             tick();
         }
+
+        // Profile Modal (slides Left -> Right when clicking Avatar)
+        const avatarBtn = document.getElementById('landing-avatar-btn');
+        const profileModal = document.getElementById('profile-modal');
+        const profileCloseBtn = document.getElementById('profile-modal-close');
+
+        function openProfileModal() {
+            if (!profileModal) return;
+            profileModal.classList.add('open');
+            profileModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeProfileModal() {
+            if (!profileModal) return;
+            profileModal.classList.remove('open');
+            profileModal.setAttribute('aria-hidden', 'true');
+        }
+
+        avatarBtn?.addEventListener('click', openProfileModal);
+        profileCloseBtn?.addEventListener('click', closeProfileModal);
+        profileModal?.addEventListener('click', (e) => {
+            if (e.target === profileModal) closeProfileModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && profileModal?.classList.contains('open')) {
+                closeProfileModal();
+            }
+        });
 
         function showLanding() {
             studySwitch.classList.remove('is-on');

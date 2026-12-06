@@ -16,16 +16,17 @@
     <div id="landing-screen" class="landing-screen hidden" aria-hidden="true">
         <canvas id="landing-hex-canvas" class="landing-hex-grid" aria-hidden="true"></canvas>
 
-        <!-- Minimalist Centerpiece: macOS Terminal + Study Mode Switch -->
+        <!-- Two-Column Centerpiece: Tall macOS Code Window (Left) + Framed Avatar & Study Switch (Right) -->
         <div class="landing-stage">
-            <div class="mac-terminal" aria-label="HUST Study Hub Terminal">
+            <!-- Left: Taller macOS Code Window with Colorful HTML -->
+            <div class="mac-terminal" aria-label="HUST Study Hub Code">
                 <div class="mac-terminal-bar">
                     <div class="mac-dots">
                         <span class="mac-dot red"></span>
                         <span class="mac-dot yellow"></span>
                         <span class="mac-dot green"></span>
                     </div>
-                    <span class="mac-title">hust-mechatronics — zsh</span>
+                    <span class="mac-title">index.html — HUST Study Hub</span>
                     <span class="w-10"></span>
                 </div>
                 <div class="mac-terminal-body">
@@ -37,17 +38,84 @@
                 </div>
             </div>
 
-            <div class="landing-center">
-                <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
-                    <span class="study-switch-track">
-                        <span class="study-switch-text off">OFF</span>
-                        <span class="study-switch-text on">STUDY</span>
-                        <span class="study-switch-thumb">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
-                        </span>
-                    </span>
+            <!-- Right: Architectural Avatar Frame + Study Mode Switch -->
+            <div class="landing-right">
+                <button id="landing-avatar-btn" type="button" class="avatar-showcase" title="Bấm để xem thông tin cá nhân">
+                    <div class="avatar-frame">
+                        <span class="frame-corner tl"></span>
+                        <span class="frame-corner tr"></span>
+                        <span class="frame-corner bl"></span>
+                        <span class="frame-corner br"></span>
+                        <img src="assets/avatar.png" alt="Nguyễn Văn Hải" class="avatar-img" />
+                    </div>
+                    <div class="avatar-nameplate">
+                        <span class="nameplate-dot left"></span>
+                        <span class="nameplate-text">NGUYỄN VĂN HẢI</span>
+                        <span class="nameplate-dot right"></span>
+                    </div>
+                    <span class="avatar-hint">Bấm vào ảnh để xem hồ sơ</span>
                 </button>
-                <p class="landing-switch-caption">Bật công tắc để vào chế độ học</p>
+
+                <div class="landing-center">
+                    <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
+                        <span class="study-switch-track">
+                            <span class="study-switch-text off">OFF</span>
+                            <span class="study-switch-text on">STUDY</span>
+                            <span class="study-switch-thumb">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                            </span>
+                        </span>
+                    </button>
+                    <p class="landing-switch-caption">Gạt công tắc vào chế độ học</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal (Slides Left -> Right when clicking Avatar) -->
+    <div id="profile-modal" class="profile-modal-overlay" aria-hidden="true">
+        <div class="profile-modal-card">
+            <button id="profile-modal-close" type="button" class="profile-close-btn" aria-label="Đóng">✕</button>
+
+            <div class="profile-modal-header">
+                <span class="profile-badge">CƠ ĐIỆN TỬ • HUST K67</span>
+                <h2 class="profile-title">THÔNG TIN CÁ NHÂN <span class="profile-brand">HUST HUB</span></h2>
+            </div>
+
+            <div class="profile-modal-body">
+                <!-- Left Portrait -->
+                <div class="profile-left-col">
+                    <div class="avatar-frame compact">
+                        <span class="frame-corner tl"></span>
+                        <span class="frame-corner tr"></span>
+                        <span class="frame-corner bl"></span>
+                        <span class="frame-corner br"></span>
+                        <img src="assets/avatar.png" alt="Nguyễn Văn Hải" class="avatar-img" />
+                    </div>
+                    <div class="avatar-nameplate compact">
+                        <span class="nameplate-dot left"></span>
+                        <span class="nameplate-text">NGUYỄN VĂN HẢI</span>
+                        <span class="nameplate-dot right"></span>
+                    </div>
+                    <p class="profile-role">Sinh viên Kỹ thuật Cơ điện tử</p>
+                </div>
+
+                <!-- Right Info Box -->
+                <div class="profile-right-col">
+                    <h3 class="profile-section-heading">THÔNG TIN &amp; ĐỊNH HƯỚNG</h3>
+                    <div class="profile-info-box">
+                        <div class="profile-info-title">
+                            <span class="profile-cap-icon">🎓</span>
+                            <span>HỒ SƠ HỌC TẬP</span>
+                        </div>
+                        <ul class="profile-info-list">
+                            <li><span class="chev">»</span> Chuyên ngành: <strong>Kỹ thuật Cơ điện tử (Mechatronics)</strong> — Đại học Bách Khoa Hà Nội (HUST).</li>
+                            <li><span class="chev">»</span> Kỹ năng cốt lõi: <strong>C++ &amp; Lập trình nhúng STM32</strong>, thiết kế 3D SolidWorks, điều khiển hệ thống.</li>
+                            <li><span class="chev">»</span> Mục tiêu ngoại ngữ: Chinh phục <strong>JLPT N3</strong> và thành thạo <strong>Tiếng Anh Kỹ thuật</strong>.</li>
+                            <li><span class="chev">»</span> Hệ thống tự xây dựng: <strong>HUST Study Hub</strong> — Quản lý đồ án, lịch thi Bách Khoa, SRS Nhật ngữ &amp; Pomodoro.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
