@@ -601,9 +601,8 @@ code, pre, .font-mono {
     align-items: stretch;
     justify-content: flex-start;
     padding: 14px;
-    transform-origin: center center;
-    backface-visibility: hidden;
-    will-change: transform, opacity;
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    will-change: opacity;
 }
 
 .dark .landing-screen {
@@ -616,23 +615,39 @@ code, pre, .font-mono {
 
 .landing-screen.is-exiting {
     pointer-events: none;
-    animation: landing-flip-180 720ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    opacity: 0;
 }
 
-@keyframes landing-flip-180 {
+.landing-screen.is-exiting .mac-terminal {
+    transform: translate3d(-108%, 0, 0) scale(0.92);
+    opacity: 0;
+    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease;
+}
+
+.landing-screen.is-exiting .landing-right {
+    transform: translate3d(108%, 0, 0) scale(0.92);
+    opacity: 0;
+    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease;
+}
+
+.landing-screen.is-exiting .landing-hex-grid {
+    transform: scale(1.26);
+    opacity: 0;
+    transition: transform 740ms cubic-bezier(0.16, 1, 0.3, 1), opacity 580ms ease;
+}
+
+body.is-entering-hub .app-layout {
+    animation: hub-depth-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hub-depth-enter {
     0% {
-        opacity: 1;
-        transform: perspective(1800px) rotateY(0deg);
-    }
-    49% {
-        opacity: 1;
-    }
-    55% {
-        opacity: 0;
+        opacity: 0.25;
+        transform: scale(0.93);
     }
     100% {
-        opacity: 0;
-        transform: perspective(1800px) rotateY(180deg);
+        opacity: 1;
+        transform: scale(1);
     }
 }
 

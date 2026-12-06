@@ -441,6 +441,10 @@
             studySwitch.classList.add('is-on');
             studySwitch.setAttribute('aria-checked', 'true');
 
+            document.body.classList.remove('is-entering-hub');
+            void document.body.offsetWidth;
+            document.body.classList.add('is-entering-hub');
+
             landing.classList.remove('is-exiting');
             void landing.offsetWidth;
             landing.classList.add('is-exiting');
@@ -448,6 +452,7 @@
             setTimeout(() => {
                 landing.classList.add('hidden');
                 landing.classList.remove('is-exiting');
+                document.body.classList.remove('is-entering-hub');
                 landing.setAttribute('aria-hidden', 'true');
                 if (hexRafId) {
                     cancelAnimationFrame(hexRafId);
