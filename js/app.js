@@ -324,6 +324,10 @@
         }
 
         function startGoogleOAuth() {
+            if (window.location.protocol === 'file:') {
+                showToast('Đăng nhập Google không chạy qua file:// — hãy mở https://vanhaimechahust.github.io/vuabanhcay17/ hoặc http://localhost.');
+                return;
+            }
             const clientId = getGoogleClientId();
             if (!clientId) {
                 if (googleClientInput) googleClientInput.value = '';
