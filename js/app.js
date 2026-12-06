@@ -70,50 +70,130 @@
 
     function initLandingPage() {
         const landing = document.getElementById('landing-screen');
-        const hexGrid = document.getElementById('landing-hex-grid');
+        const hexCanvas = document.getElementById('landing-hex-canvas');
         const studySwitch = document.getElementById('study-mode-switch');
         const backBtn = document.getElementById('btn-back-landing');
-        if (!landing || !hexGrid || !studySwitch) return;
+        if (!landing || !hexCanvas || !studySwitch) return;
 
-        function buildHexGrid() {
-            hexGrid.innerHTML = '';
-            const w = window.innerWidth + 160;
-            const h = window.innerHeight + 160;
-            const hexW = 132;
-            const hexH = 152;
-            const gap = 8;
-            const stepX = hexW + gap;
-            const stepY = hexH * 0.75 + gap;
-            const cols = Math.ceil(w / stepX) + 1;
-            const rows = Math.ceil(h / stepY) + 1;
+        const ctx = hexCanvas.getContext('2d');
+        let hexItems = [];
+        let hexRafId = null;
+        let sprites = null;
 
-            const frag = document.createDocumentFragment();
-            for (let r = 0; r < rows; r++) {
-                const offsetX = (r % 2 === 1) ? stepX / 2 : 0;
-                for (let c = 0; c < cols; c++) {
-                    const wrap = document.createElement('div');
-                    // Organic wave-like 3D elevation pattern (0..3)
-                    const wave = Math.sin(r * 0.75 + c * 0.55) + Math.cos(r * 0.45 - c * 0.8);
-                    let elev = 0;
-                    if (wave > 1.05) elev = 3;
-                    else if (wave > 0.35) elev = 2;
-                    else if (wave > -0.35) elev = 1;
+        function createHexSprite(isSage, isDark) {
+            const w = 160;
+            const h = 180;
+            const pad = 22;
+            const off = document.createElement('canvas');
+            off.width = w + pad * 2;
+            off.height = h + pad * 2;
+            const oCtx = off.getContext('2d');
 
-                    wrap.className = `hex-wrap elev-${elev}`;
-                    wrap.style.width = `${hexW}px`;
-                    wrap.style.height = `${hexH}px`;
-                    wrap.style.left = `${c * stepX + offsetX}px`;
-                    wrap.style.top = `${r * stepY}px`;
-                    wrap.style.setProperty('--hex-delay', `${-((r * 0.35 + c * 0.45) % 4.5).toFixed(2)}s`);
-                    wrap.style.setProperty('--hex-dur', `${(4.2 + ((r + c) % 3) * 0.5).toFixed(1)}s`);
+            const cx = off.width / 2;
+            const cy = off.height / 2;
+            const rx = w / 2;
+            const ry = h / 2;
 
-                    const tile = document.createElement('div');
-                    tile.className = `hex-tile ${(r + c) % 2 === 0 ? 'sage' : 'cream'}`;
-                    wrap.appendChild(tile);
-                    frag.appendChild(wrap);
+            function traceHex() {
+                oCtx.beginPath();
+                oCtx.moveTo(cx, cy - ry);
+                oCtx.lineTo(cx + rx, cy - ry * 0.5);
+                oCtx.lineTo(cx + rx, cy + ry * 0.5);
+                oCtx.lineTo(cx, cy + ry);
+                oCtx.lineTo(cx - rx, cy + ry * 0.5);
+                oCtx.lineTo(cx - rx, cy - ry * 0.5);
+                oCtx.closePath();
+            }
+
+            // Pre-bake 3D directional shadow ONCE
+            oCtx.save();
+            oCtx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(30, 41, 30, 0.26)';
+            oCtx.shadowBlur = 14;
+            oCtx.shadowOffsetX = -6;
+            oCtx.shadowOffsetY = 9;
+            traceHex();
+            oCtx.fillStyle = isSage ? '#789575' : '#E5E8CE';
+            oCtx.fill();
+            oCtx.restore();
+
+            // Crisp gradient fill
+            const grad = oCtx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+            if (isDark) {
+                if (isSage) {
+                    grad.addColorStop(0, '#526a50');
+                    grad.addColorStop(1, '#3d513b');
+                } else {
+                    grad.addColorStop(0, '#2d352a');
+                    grad.addColorStop(1, '#20261e');
+                }
+            } else {
+                if (isSage) {
+                    grad.addColorStop(0, '#86a383');
+                    grad.addColorStop(1, '#789575');
+                } else {
+                    grad.addColorStop(0, '#f0f2de');
+                    grad.addColorStop(1, '#E5E8CE');
                 }
             }
-            hexGrid.appendChild(frag);
+            traceHex();
+            oCtx.fillStyle = grad;
+            oCtx.fill();
+
+            return off;
+        }
+
+        function buildHexGrid() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            hexCanvas.width = Math.round(vw * dpr);
+            hexCanvas.height = Math.round(vh * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            sprites = {
+                sage: createHexSprite(true, isDark),
+                cream: createHexSprite(false, isDark)
+            };
+
+            const hexW = 160;
+            const hexH = 180;
+            const gap = 10;
+            const stepX = hexW + gap;
+            const stepY = hexH * 0.75 + gap;
+            const cols = Math.ceil(vw / stepX) + 2;
+            const rows = Math.ceil(vh / stepY) + 2;
+
+            hexItems = [];
+            for (let r = -1; r < rows; r++) {
+                const offsetX = (Math.abs(r) % 2 === 1) ? stepX / 2 : 0;
+                for (let c = -1; c < cols; c++) {
+                    hexItems.push({
+                        x: c * stepX + offsetX - 22,
+                        y: r * stepY - 22,
+                        isSage: ((r + c) & 1) === 0,
+                        phase: r * 0.65 + c * 0.8
+                    });
+                }
+            }
+        }
+
+        function renderHexFrame(now) {
+            if (landing.classList.contains('hidden')) {
+                hexRafId = null;
+                return;
+            }
+            const t = now * 0.0016;
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            for (let i = 0; i < hexItems.length; i++) {
+                const item = hexItems[i];
+                const bob = Math.sin(t + item.phase) * 7;
+                const sprite = item.isSage ? sprites.sage : sprites.cream;
+                ctx.drawImage(sprite, item.x + bob * 0.35, item.y + bob);
+            }
+
+            hexRafId = requestAnimationFrame(renderHexFrame);
         }
 
         // Animated typing code inside macOS terminal card
@@ -141,7 +221,7 @@
                 codeEl.innerHTML = `${slice}<span class="mac-cursor"></span>`;
                 if (idx < codeLines.length) {
                     const ch = codeLines[idx - 1];
-                    const delay = ch === '\n' ? 180 : 24;
+                    const delay = ch === '\n' ? 160 : 22;
                     typeTimer = setTimeout(tick, delay);
                 } else {
                     typeTimer = setTimeout(() => {
@@ -159,6 +239,8 @@
             landing.classList.remove('is-exiting', 'hidden');
             landing.setAttribute('aria-hidden', 'false');
             buildHexGrid();
+            if (hexRafId) cancelAnimationFrame(hexRafId);
+            hexRafId = requestAnimationFrame(renderHexFrame);
             startTerminalTyping();
         }
 
@@ -175,21 +257,25 @@
             const cloud = document.getElementById('cloud-transition');
             if (cloud) {
                 cloud.classList.remove('active');
-                void cloud.offsetWidth; // force reflow to restart animation cleanly
+                void cloud.offsetWidth;
                 cloud.classList.add('active');
             }
 
             setTimeout(() => {
                 landing.classList.add('hidden');
                 landing.setAttribute('aria-hidden', 'true');
+                if (hexRafId) {
+                    cancelAnimationFrame(hexRafId);
+                    hexRafId = null;
+                }
                 if (!window.location.hash || window.location.hash === '#landing') {
                     window.location.hash = '#dashboard';
                 }
-            }, 520);
+            }, 360);
 
             setTimeout(() => {
                 cloud?.classList.remove('active');
-            }, 1200);
+            }, 900);
         });
 
         backBtn?.addEventListener('click', () => {
