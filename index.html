@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUST Mechatronics Study Hub</title>
+    <!-- Tailwind CSS (Utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- =========================================================
+             SIDEBAR (Collapsible, Linear/Notion Minimalist)
+             ========================================================= -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <!-- Sidebar Header / User Profile -->
+            <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-7 h-7 rounded-[var(--radius)] bg-red-700 text-white flex items-center justify-center font-bold text-xs shrink-0 tracking-wider">
+                        BK
+                    </div>
+                    <div class="user-meta min-w-0">
+                        <h2 class="text-xs font-bold text-[var(--text-primary)] truncate">HUST Hub</h2>
+                        <p class="text-[10px] text-[var(--text-muted)] truncate">Cơ điện tử K67</p>
+                    </div>
+                </div>
+
+                <button id="sidebar-collapse-btn" class="ui-button-icon hidden md:inline-flex border-0 text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="Thu gọn / Mở rộng sidebar">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-3 space-y-4">
+                <div>
+                    <div class="sidebar-section-title">Tổng quan</div>
+                    <a href="#dashboard" class="sidebar-item active" data-route="dashboard">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        <span class="sidebar-label">Bàn làm việc</span>
+                    </a>
+                    <a href="#tasks" class="sidebar-item" data-route="tasks">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span class="sidebar-label">Công việc & Đồ án</span>
+                    </a>
+                    <a href="#exams" class="sidebar-item" data-route="exams">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                        <span class="sidebar-label">Lịch thi Bách Khoa</span>
+                    </a>
+                </div>
+
+                <div>
+                    <div class="sidebar-section-title">Học tập & Kỹ năng</div>
+                    <a href="#cpp" class="sidebar-item" data-route="cpp">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <span class="sidebar-label">C++ & Nhúng</span>
+                    </a>
+                    <a href="#japanese" class="sidebar-item" data-route="japanese">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                        <span class="sidebar-label">Tiếng Nhật JLPT N3</span>
+                    </a>
+                    <a href="#english" class="sidebar-item" data-route="english">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span class="sidebar-label">Tiếng Anh Kỹ thuật</span>
+                    </a>
+                </div>
+
+                <div>
+                    <div class="sidebar-section-title">Tiện ích</div>
+                    <a href="#pomodoro" class="sidebar-item" data-route="pomodoro">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                        <span class="sidebar-label">Pomodoro</span>
+                    </a>
+                    <a href="#settings" class="sidebar-item" data-route="settings">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span class="sidebar-label">Cài đặt</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Bottom AI Trigger Action -->
+            <div class="p-3 border-t border-[var(--border)]">
+                <button id="btn-open-ai" class="ui-button w-full justify-between text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        <span class="sidebar-label">Trợ lý AI</span>
+                    </span>
+                    <span class="sidebar-badge font-mono text-[10px] bg-[var(--bg-subtle)] px-1.5 py-0.5 rounded border border-[var(--border)]">Ctrl+K</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT WRAPPER
+             ========================================================= -->
+        <div class="app-main">
+            <!-- Top bar -->
+            <header class="app-header">
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="ui-button-icon md:hidden">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                    </button>
+                    <span class="text-xs font-semibold text-[var(--text-muted)] tracking-wider">HUST MECHATRONICS</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Live Clock in JetBrains Mono -->
+                    <span id="header-clock" class="text-xs font-mono font-semibold text-[var(--text-secondary)] bg-[var(--bg-subtle)] px-2.5 py-1 rounded-[var(--radius)] border border-[var(--border)]">
+                        00:00:00
+                    </span>
+
+                    <button class="ui-button-icon text-[var(--text-secondary)]" onclick="window.location.hash='#pomodoro'" title="Pomodoro">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="8"/><line x1="12" x2="15" y1="14" y2="11"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Active View Container (Rendered by Hash Router) -->
+            <main id="view-container" class="app-content">
+                <!-- Dynamically rendered -->
+            </main>
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         MODAL 1: ADD TASK
+         ========================================================= -->
+    <div id="task-modal" class="ui-modal-overlay">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Thêm Tác Vụ Mới</h3>
+                <button type="button" class="btn-close-modal ui-button-icon border-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="modal-task-form">
+                <div class="ui-modal-body space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Tên công việc / đồ án</label>
+                        <input id="task-modal-title" type="text" required placeholder="Vd: Lập trình Timer ngắt STM32 điều khiển PWM" class="ui-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Môn học</label>
+                            <select id="task-modal-subject" class="ui-select">
+                                <option value="codientu">Cơ Điện Tử</option>
+                                <option value="cpp">C++ & Nhúng</option>
+                                <option value="japanese">Tiếng Nhật N3</option>
+                                <option value="english">Tiếng Anh</option>
+                                <option value="daicuong">Đại Cương Bách Khoa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Mức ưu tiên</label>
+                            <select id="task-modal-priority" class="ui-select">
+                                <option value="high">Gấp</option>
+                                <option value="medium" selected>Bình thường</option>
+                                <option value="low">Thấp</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Hạn chót (Deadline)</label>
+                        <input id="task-modal-deadline" type="date" class="ui-input font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Ghi chú thêm</label>
+                        <textarea id="task-modal-notes" rows="2" placeholder="Ghi chú chi tiết..." class="ui-textarea"></textarea>
+                    </div>
+                </div>
+                <div class="ui-modal-footer">
+                    <button type="button" class="btn-close-modal ui-button">Hủy</button>
+                    <button type="submit" class="ui-button primary">Lưu Tác Vụ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: ADD EXAM
+         ========================================================= -->
+    <div id="exam-modal" class="ui-modal-overlay">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Thêm Lịch Thi Bách Khoa</h3>
+                <button type="button" class="btn-close-modal ui-button-icon border-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="modal-exam-form">
+                <div class="ui-modal-body space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Tên môn học</label>
+                        <input id="exam-modal-subject" type="text" required placeholder="Vd: Giải tích 3 / Đại số tuyến tính" class="ui-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Ngày & Giờ thi</label>
+                            <input id="exam-modal-date" type="datetime-local" required class="ui-input font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Phòng thi</label>
+                            <input id="exam-modal-room" type="text" placeholder="D9-401 / TC-205" class="ui-input">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Số tín chỉ</label>
+                            <input id="exam-modal-credits" type="number" min="1" max="10" value="3" class="ui-input font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Mục tiêu điểm</label>
+                            <select id="exam-modal-target" class="ui-select font-mono">
+                                <option value="A+">A+ (9.5 - 10)</option>
+                                <option value="A" selected>A (8.5 - 9.4)</option>
+                                <option value="B+">B+ (8.0 - 8.4)</option>
+                                <option value="B">B (7.0 - 7.9)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1">Lưu ý trọng tâm ôn thi</label>
+                        <textarea id="exam-modal-notes" rows="2" placeholder="Nội dung cần ôn kỹ..." class="ui-textarea"></textarea>
+                    </div>
+                </div>
+                <div class="ui-modal-footer">
+                    <button type="button" class="btn-close-modal ui-button">Hủy</button>
+                    <button type="submit" class="ui-button primary">Lưu Môn Thi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: AI ASSISTANT / COMMAND PALETTE (CTRL+K)
+         ========================================================= -->
+    <div id="ai-modal" class="ui-modal-overlay">
+        <div class="ui-modal command-palette">
+            <form id="ai-prompt-form" class="command-input-wrapper">
+                <svg class="w-4 h-4 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                <input id="ai-prompt-input" type="text" placeholder="Yêu cầu AI: 'xếp lịch tuần này', 'tóm tắt hôm nay', 'thêm task ôn Giải tích'..." class="command-input">
+                <button type="submit" class="ui-button primary text-xs shrink-0">Gửi</button>
+                <button type="button" class="btn-close-modal ui-button-icon border-0 shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </form>
+            <div id="ai-response-container" class="ui-modal-body max-h-[360px] overflow-y-auto">
+                <div class="text-xs text-[var(--text-muted)] space-y-2">
+                    <p class="font-medium text-[var(--text-secondary)]">Gợi ý câu lệnh nhanh:</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" class="ui-badge hover:border-[var(--accent)] cursor-pointer" onclick="document.getElementById('ai-prompt-input').value='Tóm tắt công việc hôm nay và việc quá hạn'; document.getElementById('ai-prompt-form').dispatchEvent(new Event('submit'));">
+                            Tóm tắt công việc hôm nay
+                        </button>
+                        <button type="button" class="ui-badge hover:border-[var(--accent)] cursor-pointer" onclick="document.getElementById('ai-prompt-input').value='Xếp lịch học tuần này theo môn thi gần nhất'; document.getElementById('ai-prompt-form').dispatchEvent(new Event('submit'));">
+                            Xếp lịch tuần theo môn thi
+                        </button>
+                        <button type="button" class="ui-badge hover:border-[var(--accent)] cursor-pointer" onclick="document.getElementById('ai-prompt-input').value='Thêm task hoàn thiện mạch cảm biến STM32 hạn thứ 6'; document.getElementById('ai-prompt-form').dispatchEvent(new Event('submit'));">
+                            Thêm task mạch cảm biến
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 4: CSV IMPORT (JAPANESE)
+         ========================================================= -->
+    <div id="csv-modal" class="ui-modal-overlay">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 class="font-bold text-sm text-[var(--text-primary)]">Nhập Dữ Liệu Từ Vựng JLPT (CSV)</h3>
+                <button type="button" class="btn-close-modal ui-button-icon border-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="ui-modal-body space-y-3">
+                <p class="text-xs text-[var(--text-secondary)]">
+                    Định dạng mỗi dòng: <code>từ_vựng, cách_đọc, ý_nghĩa, cấp_độ, câu_ví_dụ</code>
+                </p>
+                <textarea id="csv-textarea" rows="6" class="ui-textarea font-mono text-xs" placeholder="単語,かんじ,ý nghĩa,N3,câu ví dụ..."></textarea>
+            </div>
+            <div class="ui-modal-footer">
+                <button type="button" class="btn-close-modal ui-button">Hủy</button>
+                <button id="btn-apply-csv" type="button" class="ui-button primary">Nhập Dữ Liệu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="app-toast" class="ui-toast">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <!-- Scripts in strict dependency order -->
+    <script src="js/icons.js"></script>
+    <script src="js/japanese-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
