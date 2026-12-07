@@ -754,6 +754,7 @@ body.is-entering-hub .app-layout {
 }
 
 .mac-terminal-body {
+    position: relative;
     flex: 1;
     min-height: 0;
     padding: 20px 24px 24px;
@@ -761,6 +762,18 @@ body.is-entering-hub .app-layout {
     color: #e5e7eb;
     display: flex;
     flex-direction: column;
+}
+
+.mac-terminal-mascot {
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    width: clamp(110px, 13vw, 165px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .mac-welcome-box {
@@ -967,127 +980,211 @@ body.is-entering-hub .app-layout {
     box-shadow: 0 24px 48px rgba(20, 30, 20, 0.36);
 }
 
-/* Google & GitHub OAuth Card */
+/* Google & GitHub OAuth Card (Neubrutalism) */
 .landing-auth-card {
+    --nb-bg: #ffffff;
+    --nb-surface: #d3d3d3;
+    --nb-main: #323232;
+    --nb-font: #323232;
+    --nb-font-sub: #666666;
+    --nb-focus: #2d8cf0;
+
     width: 100%;
-    max-width: 340px;
+    max-width: 460px;
+    padding: 22px 26px;
+    background: var(--nb-surface);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-
-.landing-auth-status {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: #2f4b2d;
-    background: rgba(229, 232, 206, 0.92);
-    border: 1px solid #789575;
-    padding: 6px 12px;
-    border-radius: 10px;
-}
-
-.landing-auth-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.oauth-btn {
-    display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 8px;
-    height: 40px;
-    padding: 0 12px;
-    border-radius: 11px;
-    font-size: 12.5px;
+    gap: 14px;
+    border-radius: 5px;
+    border: 2px solid var(--nb-main);
+    box-shadow: 4px 4px var(--nb-main);
+}
+
+.auth-header {
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.auth-title {
+    color: var(--nb-font);
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.auth-title span {
+    display: block;
+    color: var(--nb-font-sub);
     font-weight: 600;
-    cursor: pointer;
-    transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
-    border: 1px solid rgba(120, 149, 117, 0.4);
-}
-
-.oauth-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(20, 30, 20, 0.16);
-}
-
-.oauth-btn.google {
-    background: #ffffff;
-    color: #1f2937;
-}
-
-.oauth-btn.github {
-    background: #ffffff;
-    color: #111827;
-    border-color: rgba(120, 149, 117, 0.4);
-}
-
-/* 2-Row Email & Password Login */
-.landing-login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    font-size: 15px;
     margin-top: 2px;
 }
 
-.landing-login-pass-row {
+.landing-auth-status {
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-font);
+    background: var(--nb-bg);
+    border: 2px solid var(--nb-main);
+    box-shadow: 2px 2px var(--nb-main);
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+.landing-auth-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.oauth-btn {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    border-radius: 5px;
+    border: 2px solid var(--nb-main);
+    box-shadow: 4px 4px var(--nb-main);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.oauth-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.oauth-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px var(--nb-main);
+}
+
+.oauth-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px var(--nb-main);
+}
+
+.oauth-btn.google {
+    background-color: #2b2b2b;
+    color: #ffffff;
+}
+
+.oauth-btn.google:hover {
+    background-color: #1f1f1f;
+}
+
+.oauth-btn.github {
+    background-color: var(--nb-bg);
+    color: var(--nb-font);
+}
+
+.oauth-btn.github:hover {
+    background-color: #f8fafc;
+}
+
+.auth-separator {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 2px 0;
+}
+
+.auth-separator > div {
+    flex: 1;
+    height: 2px;
+    border-radius: 5px;
+    background-color: var(--nb-font-sub);
+}
+
+.auth-separator > span {
+    color: var(--nb-font);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+/* Email Login Form */
+.landing-login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .landing-login-input {
     width: 100%;
     min-width: 0;
-    height: 42px;
-    padding: 0 14px;
-    border-radius: 11px;
-    border: 1.5px solid rgba(120, 149, 117, 0.45);
-    background: rgba(255, 255, 255, 0.94);
-    color: #111827;
-    font-size: 13px;
+    height: 40px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 2px solid var(--nb-main);
+    background-color: var(--nb-bg);
+    box-shadow: 4px 4px var(--nb-main);
+    color: var(--nb-font);
+    font-size: 14.5px;
+    font-weight: 600;
     outline: none;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.landing-login-pass-row .landing-login-input {
-    flex: 1;
+.landing-login-input::placeholder {
+    color: var(--nb-font-sub);
+    opacity: 0.85;
+    font-weight: 600;
 }
 
 .landing-login-input:focus {
-    border-color: #5a7a57;
-    box-shadow: 0 0 0 2px rgba(120, 149, 117, 0.25);
-}
-
-.dark .landing-login-input {
-    background: rgba(24, 28, 25, 0.92);
-    color: #f3f4f6;
-    border-color: rgba(120, 149, 117, 0.45);
+    border-color: var(--nb-focus);
 }
 
 .landing-login-submit {
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: none;
-    background: #789575;
-    color: #ffffff;
-    font-size: 17px;
+    width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid var(--nb-main);
+    background-color: var(--nb-bg);
+    box-shadow: 4px 4px var(--nb-main);
+    color: var(--nb-font);
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(30, 48, 30, 0.22);
-    transition: background 150ms ease, transform 120ms ease;
+    gap: 6px;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.auth-arrow-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 .landing-login-submit:hover {
-    background: #5a7a57;
-    transform: translateY(-1px);
+    background-color: #f8fafc;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px var(--nb-main);
+}
+
+.landing-login-submit:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px var(--nb-main);
 }
 
 /* Redesigned Sleek Study Mode Switch (No enclosing box, Sage Green primary) */
@@ -1227,6 +1324,11 @@ body.is-entering-hub .app-layout {
         width: 100%;
         height: 360px;
         flex: none;
+    }
+
+    .mac-terminal-mascot {
+        width: 96px;
+        right: 8px;
     }
 
     .art-fan-deck {
