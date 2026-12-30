@@ -4,6 +4,9 @@
 
   const STORAGE_KEY = 'so_do_cay_data_v1';
   const MAX_HISTORY = 60;
+  const IS_READ_ONLY =
+    location.hostname.includes('github.io') &&
+    !new URLSearchParams(location.search).has('edit');
 
   const COLORS = [
     { id: 'default', label: 'Mặc định', hex: '#9aa3b2' },
@@ -715,6 +718,11 @@
     const activeTree = getActiveTree();
     els.treeList.innerHTML = '';
 
+    if (IS_READ_ONLY) {
+      const addBtn = $('btnNewTree');
+      if (addBtn) addBtn.classList.add('hidden');
+    }
+
     state.trees.forEach((tree, idx) => {
       const item = document.createElement('div');
       item.className = 'tree-item' + (tree.id === activeTree.id ? ' active' : '');
@@ -725,7 +733,9 @@
       name.textContent = tree.name;
 
       item.appendChild(name);
-      item.addEventListener('contextmenu', (e) => openTreeCtxMenu(e, tree));
+      if (!IS_READ_ONLY) {
+        item.addEventListener('contextmenu', (e) => openTreeCtxMenu(e, tree));
+      }
       item.addEventListener('click', () => {
         if (state.activeTreeId === tree.id) return;
         state.activeTreeId = tree.id;
@@ -1351,8 +1361,8 @@
       el.style.minHeight = `${node.customHeight}px`;
     }
 
-    // Subtle Apple-style corner resize handle
-    if (editingNodeId !== node.id) {
+    // Subtle Apple-style corner resize handle (hidden in read-only mode)
+    if (!IS_READ_ONLY && editingNodeId !== node.id) {
       const resizeHandle = document.createElement('div');
       resizeHandle.className = 'node-resize-handle';
       resizeHandle.title = 'Kéo để đổi kích cỡ thẻ (nháy đúp để tự động)';
@@ -1428,13 +1438,14 @@
 
     el.addEventListener('dblclick', (e) => {
       e.stopPropagation();
+      if (IS_READ_ONLY) return;
       selectedNodeId = node.id;
       if (recallMode) revealedIds.add(node.id);
       editingNodeId = node.id;
       renderCanvas();
     });
 
-    if (!isRoot) {
+    if (!isRoot && !IS_READ_ONLY) {
       el.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 || editingNodeId === node.id) return;
         e.stopPropagation();
@@ -2706,13 +2717,13 @@
 
       if (e.key === '?') {
         els.shortcutsModal.classList.remove('hidden');
-      } else if (e.key === 'Tab') {
+      } else if (!IS_READ_ONLY && e.key === 'Tab') {
         e.preventDefault();
         addChildNode();
-      } else if (e.key === 'Enter') {
+      } else if (!IS_READ_ONLY && e.key === 'Enter') {
         e.preventDefault();
         addSiblingNode();
-      } else if (e.key === 'F2') {
+      } else if (!IS_READ_ONLY && e.key === 'F2') {
         e.preventDefault();
         if (viewMode === 'map') {
           if (recallMode) revealedIds.add(selectedNodeId);
