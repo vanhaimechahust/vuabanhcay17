@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ Đồ Cây — Ghi chú &amp; Học tập</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Floating Top-Right Settings Button & Menu -->
+    <div id="settingsDock" class="settings-dock">
+      <button id="btnSettingsToggle" class="settings-orb" title="Cài đặt & Tùy chọn" aria-label="Cài đặt">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <div id="settingsMenu" class="settings-menu hidden">
+        <div class="settings-section">
+          <div class="settings-label">Chế độ xem</div>
+          <div class="segmented segmented-full" role="tablist" aria-label="Chế độ xem">
+            <button id="btnViewMap" class="seg-btn active" title="Xem dạng sơ đồ">Sơ đồ</button>
+            <button id="btnViewOutline" class="seg-btn" title="Xem dạng dàn ý">Dàn ý</button>
+          </div>
+        </div>
+
+        <div class="settings-row-2">
+          <button id="btnLayoutToggle" class="btn btn-sm btn-subtle" title="Đổi hướng cây (Ngang / Dọc)">
+            Hướng: <span id="layoutLabel">Ngang</span>
+          </button>
+          <button id="btnRecallToggle" class="btn btn-sm btn-subtle" title="Che chữ để tự nhớ (Active Recall)">
+            Che chữ
+          </button>
+        </div>
+
+        <button id="btnFlashcard" class="btn btn-primary btn-full" title="Ôn tập bằng Flashcard từ cây hiện tại">
+          Ôn tập Flashcard
+        </button>
+
+        <div class="settings-row-2">
+          <button id="btnExpandAll" class="btn btn-sm btn-subtle" title="Mở rộng toàn bộ">Mở hết</button>
+          <button id="btnCollapseLevel" class="btn btn-sm btn-subtle" title="Thu gọn nhánh con">Gọn bớt</button>
+        </div>
+
+        <div class="divider-h" style="margin: 2px 0;"></div>
+
+        <div class="settings-icons-row">
+          <button id="btnUndo" class="icon-btn" title="Hoàn tác (Ctrl+Z)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button id="btnRedo" class="icon-btn" title="Làm lại (Ctrl+Y)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+          <button id="btnExportMenu" class="icon-btn" title="Xuất / Nhập dữ liệu">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button id="btnTheme" class="icon-btn" title="Đổi giao diện Sáng / Tối">
+            <svg id="themeIconSun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="btnShortcuts" class="icon-btn" title="Phím tắt (?)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Floating Left Trees Dock -->
+      <aside id="sidebar" class="sidebar-dock">
+        <div id="treeDockPanel" class="tree-dock-panel">
+          <div id="treeList" class="tree-list"></div>
+          <button id="btnNewTree" class="tree-dock-add" title="Tạo cây mới">+ Cây</button>
+        </div>
+        <button id="btnToggleSidebar" class="tree-dock-orb" title="Thu gọn / mở danh sách cây" aria-label="Thu gọn / mở danh sách cây">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- Center Viewport -->
+      <main class="viewport">
+        <!-- Canvas View -->
+        <div id="canvasContainer" class="canvas-container">
+          <div id="canvasWorld" class="canvas-world">
+            <svg id="edgesSvg" class="edges-svg"></svg>
+            <div id="nodesLayer" class="nodes-layer"></div>
+          </div>
+        </div>
+
+        <!-- Outline View -->
+        <div id="outlineContainer" class="outline-container hidden">
+          <div id="outlineContent" class="outline-content"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Flashcard Modal -->
+  <div id="flashcardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>Ôn tập Flashcard</h3>
+          <p class="modal-subtitle" id="fcSubtitle">Lấy từ cây hiện tại</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="flashcardModal">×</button>
+      </div>
+
+      <div class="fc-controls">
+        <select id="fcFilter" class="select-sm">
+          <option value="all">Tất cả nhánh</option>
+          <option value="unmastered">Chưa nhớ &amp; Đang học</option>
+          <option value="withNotes">Chỉ nhánh có ghi chú</option>
+          <option value="subtree">Chỉ nhánh đang chọn &amp; con</option>
+        </select>
+        <label class="checkbox-inline">
+          <input id="fcShuffle" type="checkbox" />
+          <span>Trộn ngẫu nhiên</span>
+        </label>
+        <span id="fcCounter" class="fc-counter">0 / 0</span>
+      </div>
+
+      <div id="fcEmpty" class="fc-empty hidden">
+        Không có thẻ nào phù hợp với bộ lọc này. Hãy thử chọn "Tất cả nhánh" hoặc thêm ghi chú cho các nhánh.
+      </div>
+
+      <div id="fcStage" class="fc-stage">
+        <div id="fcCard" class="fc-card" tabindex="0">
+          <div class="fc-face fc-front">
+            <div class="fc-path" id="fcPath"></div>
+            <div class="fc-title" id="fcFrontTitle"></div>
+            <div class="fc-hint">Nhấn thẻ hoặc phím Space để lật</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-path" id="fcBackPath"></div>
+            <div class="fc-back-title" id="fcBackTitle"></div>
+            <div class="fc-notes" id="fcBackNotes"></div>
+            <div class="fc-children-hint" id="fcChildrenHint"></div>
+            <a id="fcLink" class="fc-link hidden" target="_blank" rel="noopener noreferrer">Mở tài liệu tham khảo ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-actions" id="fcActions">
+        <button id="btnFcPrev" class="btn btn-subtle">← Trước</button>
+        <div class="fc-rate-group">
+          <button id="btnFcNone" class="btn fc-rate fc-rate-none" title="Phím 1">1 • Chưa nhớ</button>
+          <button id="btnFcLearning" class="btn fc-rate fc-rate-learning" title="Phím 2">2 • Đang học</button>
+          <button id="btnFcMastered" class="btn fc-rate fc-rate-mastered" title="Phím 3">3 • Đã nhớ</button>
+        </div>
+        <button id="btnFcNext" class="btn btn-subtle">Sau →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import Modal -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Xuất &amp; Nhập dữ liệu</h3>
+        <button class="icon-btn modal-close" data-close="exportModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="helper-text">Mọi dữ liệu được lưu tự động. Bạn có thể liên kết trực tiếp 1 file <code>.json</code> trên máy để tự động lưu và dùng chung giữa Edge / Chrome (không giới hạn 5MB).</p>
+        <div class="import-row" style="margin-bottom: 12px;">
+          <div>
+            <strong>Tự lưu thẳng vào file JSON</strong>
+            <p class="helper-text" id="linkedFileStatus">Chưa liên kết file</p>
+          </div>
+          <button id="btnLinkJsonFile" class="btn btn-primary btn-sm">Chọn file tự lưu</button>
+        </div>
+        <div class="divider-h"></div>
+        <div class="export-grid">
+          <button id="btnExportPNG" class="export-card">
+            <strong>Ảnh PNG</strong>
+            <span>Tải sơ đồ hiện tại thành ảnh</span>
+          </button>
+          <button id="btnExportSVG" class="export-card">
+            <strong>Ảnh SVG</strong>
+            <span>Ảnh vector nét căng để in</span>
+          </button>
+          <button id="btnExportMD" class="export-card">
+            <strong>Markdown (.md)</strong>
+            <span>Xuất dàn ý kèm ghi chú</span>
+          </button>
+          <button id="btnExportJSON" class="export-card">
+            <strong>Sao lưu JSON</strong>
+            <span>Lưu toàn bộ tất cả các cây</span>
+          </button>
+        </div>
+        <div class="divider-h"></div>
+        <div class="import-row">
+          <div>
+            <strong>Khôi phục từ JSON</strong>
+            <p class="helper-text">Nhập lại file sao lưu JSON (sẽ gộp hoặc thay thế).</p>
+          </div>
+          <label class="btn btn-subtle">
+            Chọn file JSON
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Text/Markdown Import Modal -->
+  <div id="textImportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Tạo cây nhanh từ dàn ý</h3>
+        <button class="icon-btn modal-close" data-close="textImportModal">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="helper-text">Dùng thụt lề (2 dấu cách hoặc Tab) để tạo cấp nhánh. Dòng bắt đầu bằng <code>&gt;</code> sẽ thành ghi chú cho nhánh ngay phía trên.</p>
+        <textarea id="textImportArea" class="import-textarea" placeholder="Ôn tập Vật lý
+  Cơ học
+    - Định luật Newton
+      > F = m * a
+    - Động năng
+      > Wđ = 1/2 m v²
+  Nhiệt học
+    - Nguyên lý 1"></textarea>
+        <div class="modal-footer-actions">
+          <button class="btn btn-subtle modal-close" data-close="textImportModal">Hủy</button>
+          <button id="btnConfirmTextImport" class="btn btn-primary">Tạo cây mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Phím tắt nhanh</h3>
+        <button class="icon-btn modal-close" data-close="shortcutsModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-list">
+          <div class="shortcut-item"><span>Thêm nhánh con</span><kbd>Tab</kbd></div>
+          <div class="shortcut-item"><span>Thêm nhánh cùng cấp</span><kbd>Enter</kbd></div>
+          <div class="shortcut-item"><span>Sửa tên nhánh</span><kbd>F2</kbd></div>
+          <div class="shortcut-item"><span>Di chuyển chọn giữa các ô</span><kbd>↑ ↓ ← →</kbd></div>
+          <div class="shortcut-item"><span>Đổi thứ tự lên / xuống</span><kbd>Alt + ↑ / ↓</kbd></div>
+          <div class="shortcut-item"><span>Hoàn tác / Làm lại</span><kbd>Ctrl + Z / Y</kbd></div>
+          <div class="shortcut-item"><span>Căn giữa sơ đồ</span><kbd>Ctrl + 0</kbd></div>
+          <div class="shortcut-item"><span>Lật thẻ Flashcard</span><kbd>Space</kbd></div>
+          <div class="shortcut-item"><span>Đánh giá Flashcard</span><kbd>1 / 2 / 3</kbd></div>
+          <div class="shortcut-item"><span>Mở bảng phím tắt</span><kbd>?</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

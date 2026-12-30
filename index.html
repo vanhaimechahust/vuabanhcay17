@@ -8,7 +8,11 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Identity Services (OAuth 2.0) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=20261207a">
+    <link rel="stylesheet" href="css/japanese.css">
 </head>
 <body>
 
@@ -110,20 +114,26 @@
                             </svg>
                         </button>
                     </form>
-                </div>
 
-                <!-- Study Mode Switch (No outer card, Sage Green primary) -->
-                <div class="landing-center">
-                    <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
-                        <span class="study-switch-track">
-                            <span class="study-switch-text off">OFF</span>
-                            <span class="study-switch-text on">STUDY</span>
-                            <span class="study-switch-thumb">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    <div class="auth-separator" aria-hidden="true">
+                        <div></div>
+                        <span>OR</span>
+                        <div></div>
+                    </div>
+
+                    <!-- Study Mode Switch (Neubrutalism Black & White inside card) -->
+                    <div class="landing-center">
+                        <button id="study-mode-switch" type="button" class="study-switch" role="switch" aria-checked="false" aria-label="Bật chế độ học">
+                            <span class="study-switch-track">
+                                <span class="study-switch-text off">OFF</span>
+                                <span class="study-switch-text on">STUDY</span>
+                                <span class="study-switch-thumb">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                                </span>
                             </span>
-                        </span>
-                    </button>
-                    <p class="landing-switch-caption">Kéo công tắc để vào trang</p>
+                        </button>
+                        <p class="landing-switch-caption">Kéo công tắc để vào trang</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -132,88 +142,163 @@
     <div class="app-layout">
 
         <!-- =========================================================
-             SIDEBAR (Collapsible, Linear/Notion Minimalist)
+             TOP NAVIGATION BAR (Facebook Desktop Style)
              ========================================================= -->
-        <aside id="app-sidebar" class="app-sidebar">
-            <!-- Sidebar Header / User Profile -->
-            <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-[var(--radius)] bg-red-700 text-white flex items-center justify-center font-bold text-xs shrink-0 tracking-wider">
-                        BK
-                    </div>
-                    <div class="user-meta min-w-0">
-                        <h2 class="text-xs font-bold text-[var(--text-primary)] truncate">HUST Hub</h2>
-                        <p class="text-[10px] text-[var(--text-muted)] truncate">Cơ điện tử K67</p>
-                    </div>
-                </div>
-
-                <button id="sidebar-collapse-btn" class="ui-button-icon hidden md:inline-flex border-0 text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="Thu gọn / Mở rộng sidebar">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
+        <header class="fb-topbar">
+            <!-- Left: Brand + Search Pill -->
+            <div class="fb-topbar-left">
+                <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" title="Mở menu" aria-label="Mở menu">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="#dashboard" class="fb-brand-logo" title="HUST Study Hub">
+                    <span>H</span>
+                </a>
+                <button id="btn-open-ai" type="button" class="fb-search-pill" title="Tìm kiếm nhanh / Trợ lý AI (Ctrl+K)">
+                    <svg class="w-4 h-4 text-[var(--text-muted)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span class="hidden sm:inline truncate">Tìm kiếm trên HUST Hub</span>
                 </button>
             </div>
 
-            <!-- Navigation Links -->
-            <nav class="flex-1 overflow-y-auto py-3 space-y-4">
-                <div>
-                    <div class="sidebar-section-title">Tổng quan</div>
-                    <a href="#dashboard" class="sidebar-item active" data-route="dashboard">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-                        <span class="sidebar-label">Bàn làm việc</span>
-                    </a>
-                    <a href="#tasks" class="sidebar-item" data-route="tasks">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        <span class="sidebar-label">Công việc & Đồ án</span>
-                    </a>
-                    <a href="#exams" class="sidebar-item" data-route="exams">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-                        <span class="sidebar-label">Lịch thi Bách Khoa</span>
-                    </a>
-                </div>
-
-                <div>
-                    <div class="sidebar-section-title">Học tập & Kỹ năng</div>
-                    <a href="#cpp" class="sidebar-item" data-route="cpp">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        <span class="sidebar-label">C++ & Nhúng</span>
-                    </a>
-                    <a href="#japanese" class="sidebar-item" data-route="japanese">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-                        <span class="sidebar-label">Luyện thi JLPT</span>
-                    </a>
-                    <a href="#english" class="sidebar-item" data-route="english">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                        <span class="sidebar-label">Tiếng Anh Kỹ thuật</span>
-                    </a>
-                </div>
-
-                <div>
-                    <div class="sidebar-section-title">Tiện ích</div>
-                    <a href="#pomodoro" class="sidebar-item" data-route="pomodoro">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
-                        <span class="sidebar-label">Pomodoro</span>
-                    </a>
-                    <a href="#settings" class="sidebar-item" data-route="settings">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                        <span class="sidebar-label">Cài đặt</span>
-                    </a>
-                </div>
+            <!-- Center: 5 Main Tabs -->
+            <nav class="fb-topbar-tabs" aria-label="Điều hướng chính">
+                <a href="#dashboard" class="fb-top-tab active" data-route="dashboard" title="Bàn làm việc">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </a>
+                <a href="#tasks" class="fb-top-tab" data-route="tasks" title="Công việc & Đồ án">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </a>
+                <a href="#exams" class="fb-top-tab" data-route="exams" title="Lịch thi Bách Khoa">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                </a>
+                <a href="#japanese" class="fb-top-tab" data-route="japanese" title="Luyện thi JLPT">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                </a>
+                <a href="#documents" class="fb-top-tab" data-route="documents" title="Tài liệu cá nhân">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </a>
             </nav>
 
-            <!-- Bottom Google Account Card -->
-            <div class="p-3 border-t border-[var(--border)]">
-                <button id="btn-sidebar-google" type="button" class="ui-button w-full justify-start gap-2.5 px-2.5 py-2 text-left" title="Tài khoản Google">
-                    <img id="sidebar-google-avatar" src="" alt="Google Avatar" class="w-7 h-7 rounded-full object-cover shrink-0 hidden border border-[var(--border)]" />
-                    <svg id="sidebar-google-icon" class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
-                        <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-                        <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/>
-                        <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
-                    </svg>
+            <!-- Right: Action Circles -->
+            <div class="fb-topbar-right">
+                <button id="sidebar-collapse-btn" type="button" class="fb-circle-btn hidden md:inline-flex" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên" aria-expanded="true">
+                    <svg class="sidebar-collapse-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+                </button>
+                <a href="#pomodoro" class="fb-circle-btn" title="Pomodoro">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="8"/><line x1="12" x2="15" y1="14" y2="11"/><line x1="10" x2="14" y1="2" y2="2"/></svg>
+                </a>
+                <button id="topbar-theme-btn" type="button" class="fb-circle-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                <a href="#settings" class="fb-avatar-btn" title="Nguyễn Văn Hải · Cài đặt">
+                    <img src="assets/mascot-chibi.png" alt="Nguyễn Văn Hải" class="w-9 h-9 rounded-full object-cover border border-[var(--border)]" />
+                </a>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             LEFT SIDEBAR (Facebook Style)
+             ========================================================= -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <nav class="flex-1 overflow-y-auto px-2 py-3 space-y-1">
+                <!-- User Profile Row -->
+                <a href="#dashboard" class="fb-nav-item fb-profile-row" data-route="dashboard" title="Nguyễn Văn Hải">
+                    <img src="assets/mascot-chibi.png" alt="Nguyễn Văn Hải" class="w-8 h-8 rounded-full object-cover shrink-0 border border-[var(--border)]" />
                     <div class="sidebar-label min-w-0 flex-1 leading-tight">
-                        <div id="sidebar-google-name" class="text-xs font-semibold text-[var(--text-primary)] truncate">Đăng nhập Google</div>
-                        <div id="sidebar-google-email" class="text-[10px] text-[var(--text-muted)] truncate">Nhấn để kết nối</div>
+                        <div class="text-[14px] font-semibold text-[var(--text-primary)] truncate">Nguyễn Văn Hải</div>
+                        <div class="text-[11px] font-mono text-[var(--text-muted)]">
+                            <span id="app-digital-clock">00:00</span> · <span id="app-digital-date">--/--</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#tasks" class="sidebar-item fb-nav-item" data-route="tasks" title="Công việc & Đồ án">
+                    <span class="fb-icon-circle bg-sky-500/15 text-sky-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <span class="sidebar-label">Công việc & Đồ án</span>
+                </a>
+
+                <a href="#exams" class="sidebar-item fb-nav-item" data-route="exams" title="Lịch thi Bách Khoa">
+                    <span class="fb-icon-circle bg-rose-500/15 text-rose-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                    </span>
+                    <span class="sidebar-label">Lịch thi Bách Khoa</span>
+                </a>
+
+                <a href="#cpp" class="sidebar-item fb-nav-item" data-route="cpp" title="C++ & Nhúng">
+                    <span class="fb-icon-circle bg-blue-500/15 text-blue-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    <span class="sidebar-label">C++ & Nhúng</span>
+                </a>
+
+                <a href="#japanese" class="sidebar-item fb-nav-item" data-route="japanese" title="Luyện thi JLPT">
+                    <span class="fb-icon-circle bg-purple-500/15 text-purple-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                    </span>
+                    <span class="sidebar-label">Luyện thi JLPT</span>
+                </a>
+
+                <a href="#english" class="sidebar-item fb-nav-item" data-route="english" title="Tiếng Anh Kỹ thuật">
+                    <span class="fb-icon-circle bg-emerald-500/15 text-emerald-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </span>
+                    <span class="sidebar-label">Tiếng Anh Kỹ thuật</span>
+                </a>
+
+                <div class="fb-sidebar-divider"></div>
+                <div class="sidebar-section-title">Lối tắt của bạn</div>
+
+                <a href="#documents" class="sidebar-item fb-nav-item" data-route="documents" title="Tài liệu cá nhân">
+                    <span class="fb-icon-square bg-amber-500/15 text-amber-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    <span class="sidebar-label">Tài liệu cá nhân</span>
+                </a>
+
+                <a href="on-tap-triet-hoc/index.html" target="_blank" rel="noopener noreferrer" class="sidebar-item fb-nav-item" style="padding-left: 28px; opacity: 0.9;" title="Ôn tập Triết học (mở thẻ mới)">
+                    <span class="fb-icon-square bg-slate-500/15 text-slate-600" style="width: 24px; height: 24px;">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12H11c2 0 2-6 5.5-6"/><path d="M11 12c2 0 2 6 5.5 6"/></svg>
+                    </span>
+                    <span class="sidebar-label" style="font-size: 0.875rem;">Ôn tập Triết học</span>
+                </a>
+
+                <a href="#pomodoro" class="sidebar-item fb-nav-item" data-route="pomodoro" title="Pomodoro">
+                    <span class="fb-icon-square bg-orange-500/15 text-orange-500">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                    </span>
+                    <span class="sidebar-label">Pomodoro</span>
+                </a>
+
+                <a href="#settings" class="sidebar-item fb-nav-item" data-route="settings" title="Cài đặt">
+                    <span class="fb-icon-square bg-zinc-500/15 text-[var(--text-secondary)]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </span>
+                    <span class="sidebar-label">Cài đặt</span>
+                </a>
+            </nav>
+
+            <!-- Bottom Google Account & Footer -->
+            <div class="sidebar-footer px-2 pb-3 pt-2 space-y-2">
+                <button id="btn-sidebar-google" type="button" class="sidebar-google-btn fb-nav-item w-full text-left" title="Tài khoản Google">
+                    <span class="sidebar-google-avatar-wrap">
+                        <img id="sidebar-google-avatar" src="" alt="Google Avatar" class="w-7 h-7 rounded-full object-cover shrink-0 hidden border border-[var(--border)]" />
+                        <svg id="sidebar-google-icon" class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/>
+                            <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+                        </svg>
+                        <span class="sidebar-status-dot"></span>
+                    </span>
+                    <div class="sidebar-label min-w-0 flex-1 leading-tight">
+                        <div id="sidebar-google-name" class="text-[13px] font-medium text-[var(--text-primary)] truncate">Đăng nhập Google</div>
+                        <div id="sidebar-google-email" class="text-[11px] text-[var(--text-muted)] truncate">Nhấn để kết nối</div>
                     </div>
                 </button>
+                <div class="sidebar-label px-2 text-[11px] text-[var(--text-muted)] leading-snug">
+                    HUST Mechatronics · Study Hub
+                </div>
             </div>
         </aside>
 
@@ -221,32 +306,6 @@
              MAIN CONTENT WRAPPER
              ========================================================= -->
         <div class="app-main">
-            <!-- Top bar -->
-            <header class="app-header">
-                <div class="flex items-center gap-3">
-                    <button id="mobile-menu-btn" class="ui-button-icon md:hidden">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
-                    </button>
-                    <span class="text-xs font-semibold text-[var(--text-muted)] tracking-wider">HUST MECHATRONICS</span>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <!-- Live Clock in JetBrains Mono -->
-                    <span id="header-clock" class="text-xs font-mono font-semibold text-[var(--text-secondary)] bg-[var(--bg-subtle)] px-2.5 py-1 rounded-[var(--radius)] border border-[var(--border)]">
-                        00:00:00
-                    </span>
-
-                    <button class="ui-button-icon text-[var(--text-secondary)]" onclick="window.location.hash='#pomodoro'" title="Pomodoro">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="8"/><line x1="12" x2="15" y1="14" y2="11"/></svg>
-                    </button>
-                    <button id="btn-back-landing" type="button" class="ui-button text-xs" title="Về màn hình chờ">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
-                        <span class="hidden sm:inline">Màn hình chờ</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Active View Container (Rendered by Hash Router) -->
             <main id="view-container" class="app-content">
                 <!-- Dynamically rendered -->
             </main>
@@ -456,9 +515,12 @@
     <!-- Scripts in strict dependency order -->
     <script src="js/icons.js"></script>
     <script src="js/japanese-data.js"></script>
+    <script src="js/hiragana-reflex.js"></script>
+    <script src="js/japanese-ui.js"></script>
     <script src="js/store.js"></script>
+    <script src="js/docs-manager.js"></script>
     <script src="js/ai-assistant.js"></script>
-    <script src="js/app.js?v=20261207a"></script>
+    <script src="js/app.js?v=20261207b"></script>
 
 </body>
 </html>
