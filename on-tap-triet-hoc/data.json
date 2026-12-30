@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "theme": "light",
+  "activeTreeId": "t_n_my9z2wc4_7e9i5",
+  "trees": [
+    {
+      "id": "t_n_my9z2wc4_7e9i5",
+      "name": "Câu 1 (6 điểm)",
+      "layout": "horizontal",
+      "updatedAt": 1798626832861,
+      "root": {
+        "id": "n_my9z2wc4_r01ja",
+        "title": "Vấn đề cơ bản của triết học là gì? Phân tích nội dung vấn đề cơ bản của triết học?",
+        "notes": "",
+        "link": "",
+        "tag": "",
+        "color": "blue",
+        "status": "none",
+        "collapsed": false,
+        "children": [
+          {
+            "id": "n_my9z2wc4_kie9l",
+            "title": "Theo Ăngghen: \"Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy với tồn tại\". Như vậy, vấn đề cơ bản của triết học: là mối quan hệ giữa tư duy và tồn tại, vật chất và ý thức hay tự nhiên và tinh thần.",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "green",
+            "status": "none",
+            "collapsed": false,
+            "children": [],
+            "html": "Theo Ăngghen: \"Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy với tồn tại\". <div><br></div><div>Như vậy, vấn đề cơ bản của triết học: là mối quan hệ giữa tư duy và tồn tại, vật chất và ý thức hay tự nhiên và tinh thần.</div>"
+          },
+          {
+            "id": "n_my9z2wc4_3z8gr",
+            "title": "Mối quan hệ giữa vật chất và ý thức là vấn đề cơ bản của triết học vì",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "amber",
+            "status": "none",
+            "collapsed": false,
+            "children": [
+              {
+                "id": "n_my9za7xr_hbbw6",
+                "title": "Đây là mối quan hệ rộng nhất, chung nhất, trả lời cho hai câu hỏi khái quát nhất, định hướng để giải quyết các vấn đề khác.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "amber",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Đây là mối quan hệ rộng nhất, chung nhất, trả lời cho hai câu hỏi khái quát nhất, định hướng để giải quyết các vấn đề khác."
+              },
+              {
+                "id": "n_my9zamft_2qbl9",
+                "title": "Là cơ sở để phân chia các trường phái triết học trong lịch sử: Việc quyết định vấn đề cơ bản của triết học là tính chất khách quan khoa học để xác định lập trường tư tưởng triết học của các nhà triết học trong lịch sử.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "amber",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Là cơ sở để phân chia các trường phái triết học trong lịch sử: Việc quyết định vấn đề cơ bản của triết học là tính chất khách quan khoa học để xác định lập trường tư tưởng triết học của các nhà triết học trong lịch sử."
+              },
+              {
+                "id": "n_my9zbd1x_dzw2k",
+                "title": "Là nền tảng và điểm xuất phát để giải quyết các vấn đề khác của triết học: Việc quyết định mối quan hệ giữa vật chất và ý thức là cơ sở xuất phát cho các quyết định triết học nảy sinh.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "amber",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Là nền tảng và điểm xuất phát để giải quyết các vấn đề khác của triết học: Việc quyết định mối quan hệ giữa vật chất và ý thức là cơ sở xuất phát cho các quyết định triết học nảy sinh."
+              },
+              {
+                "id": "n_my9zbl27_wluj6",
+                "title": "Tất cả các trường phái triết học đều phải giải quyết vấn đề này (trực tiếp hoặc gián tiếp): Các trường phái triết học đều trực tiếp/ gián tiếp đi vào giải thích về mối quan hệ giữa tư duy và tồn tại hay giữa vật chất và ý thức trước khi đi vào quyết định của mình.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "amber",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Tất cả các trường phái triết học đều phải giải quyết vấn đề này (trực tiếp hoặc gián tiếp): Các trường phái triết học đều trực tiếp/ gián tiếp đi vào giải thích về mối quan hệ giữa tư duy và tồn tại hay giữa vật chất và ý thức trước khi đi vào quyết định của mình.\n"
+              }
+            ],
+            "html": "Mối quan hệ giữa vật chất và ý thức là vấn đề cơ bản của triết học vì",
+            "customWidth": 179,
+            "customHeight": 59
+          },
+          {
+            "id": "n_my9zdy78_qho92",
+            "title": "Vấn đề cơ bản của triết học có hai mặt, trả lời cho 2 câu hỏi lớn. Trả lời 2 câu hỏi này xác định lập trường của nhà triết học và hình thành các trường phái triết học.",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "blue",
+            "status": "none",
+            "collapsed": false,
+            "children": [
+              {
+                "id": "n_my9zfgcu_07e23",
+                "title": "Mặt thứ nhất (Bản thể luận) trả lời câu hỏi: Giữa vật chất và ý thức, cái nào có trước, cái nào có sau, cái nào quyết định cái nào?",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "blue",
+                "status": "none",
+                "collapsed": false,
+                "children": [
+                  {
+                    "id": "n_my9ziy26_n7gto",
+                    "title": "Cách giải quyết mặt thứ nhất với câu hỏi: Giữa vật chất và ý thức, cái nào có trước, cái nào có sau, cái nào quyết định cái nào? (mặt bản thể luận)",
+                    "notes": "",
+                    "link": "",
+                    "tag": "",
+                    "color": "blue",
+                    "status": "none",
+                    "collapsed": false,
+                    "children": [
+                      {
+                        "id": "n_my9zkdq3_tmbh2",
+                        "title": "Chủ nghĩa duy vật cho rằng vật chất có trước, sinh ra và quyết định ý thức con người, CNDV xuất hiện dưới các hình thức:",
+                        "notes": "",
+                        "link": "",
+                        "tag": "",
+                        "color": "blue",
+                        "status": "none",
+                        "collapsed": false,
+                        "children": [
+                          {
+                            "id": "n_my9zmdbi_8qx30",
+                            "title": "CNDV chất phác: Là kết quả nhận thức của các nhà triết học duy vật cổ đại, đồng nhất vật chất với một hay một số chất cụ thể của vật chất. Quan niệm về thế giới mang tính trực quan, cảm tính, chất phác nhưng về cơ bản là đúng vì đã lấy bản thân giới tự nhiên để giải thích thế giới, không viện đến thần linh, thượng đế hay các lực lượng siêu nhiên. (Talet (nước), Heraclit (lửa),…)",
+                            "notes": "",
+                            "link": "",
+                            "tag": "",
+                            "color": "blue",
+                            "status": "none",
+                            "collapsed": false,
+                            "children": [],
+                            "html": "<font color=\"#dc2626\">CNDV chất phác:</font> Là kết quả nhận thức của các nhà triết học duy vật cổ đại, đồng nhất vật chất với một hay một số chất cụ thể của vật chất. Quan niệm về thế giới mang tính trực quan, cảm tính, chất phác nhưng về cơ bản là đúng vì đã lấy bản thân giới tự nhiên để giải thích thế giới, không viện đến thần linh, thượng đế hay các lực lượng siêu nhiên. (Talet (nước), Heraclit (lửa),…)"
+                          },
+                          {
+                            "id": "n_my9zn0ql_60nkd",
+                            "title": "CNDV siêu hình: Là hình thức cơ bản thứ hai trong lịch sử của CNDV, thể hiện khá rõ ở các nhà triết học thế kỷ XV đến thế kỷ XVIII (thời kỳ Phục hưng và Cận đại), điển hình ở thế kỷ XVII, XVIII. Đây là thời kỳ mà cơ học cổ điển đạt được những thành tựu rực rỡ, nên CNDV giai đoạn này chịu sự tác động mạnh mẽ của phương pháp tư duy siêu hình - Quan niệm thế giới như một cỗ máy khổng lồ, các bộ phận tồn tại biệt lập, tĩnh tại. Tuy còn hạn chế về phương pháp luận siêu hình, máy móc nhưng đã chống lại quan điểm duy tâm, tôn giáo giải thích về thế giới, đặc biệt là thời kỳ chuyển tiếp từ đêm trường trung cổ sang thời phục hưng. (Newton (cơ học cổ điển),…)",
+                            "notes": "",
+                            "link": "",
+                            "tag": "",
+                            "color": "blue",
+                            "status": "none",
+                            "collapsed": false,
+                            "children": [],
+                            "html": "<font color=\"#dc2626\">CNDV siêu hình:</font> Là hình thức cơ bản thứ hai trong lịch sử của CNDV, thể hiện khá rõ ở các nhà triết học thế kỷ XV đến thế kỷ XVIII (thời kỳ Phục hưng và Cận đại), điển hình ở thế kỷ XVII, XVIII. Đây là thời kỳ mà cơ học cổ điển đạt được những thành tựu rực rỡ, nên CNDV giai đoạn này chịu sự tác động mạnh mẽ của phương pháp tư duy siêu hình - Quan niệm thế giới như một cỗ máy khổng lồ, các bộ phận tồn tại biệt lập, tĩnh tại. Tuy còn hạn chế về phương pháp luận siêu hình, máy móc nhưng đã chống lại quan điểm duy tâm, tôn giáo giải thích về thế giới, đặc biệt là thời kỳ chuyển tiếp từ đêm trường trung cổ sang thời phục hưng. (Newton (cơ học cổ điển),…)"
+                          },
+                          {
+                            "id": "n_my9zn811_3nv4g",
+                            "title": "CNDV biện chứng: Là hình thức thứ ba của CNDV, do Mác-Anghen xây dựng vào những năm 40 thế kỉ XIX và được Lênin phát triển. Với sự kế thừa tinh hoa của các học thuyết triết học trước đó và sử dụng khá triệt để thành tựu của khoa học đương thời, ngay khi mới ra đời, CNDV biện chứng đã khắc phục được hạn chế của CNDV chất phác thời cổ đại, CNDV siêu hình và là đỉnh cao trong sự phát triển của chủ nghĩa duy vật. CNDV biện chứng phản ánh hiện thực đúng như nó tồn tại và trở thành công cụ hữu hiệu để nhận thức và cải tạo thế giới.",
+                            "notes": "",
+                            "link": "",
+                            "tag": "",
+                            "color": "blue",
+                            "status": "none",
+                            "collapsed": false,
+                            "children": [],
+                            "html": "<font color=\"#dc2626\">CNDV biện chứng: </font>Là hình thức thứ ba của CNDV, do Mác-Anghen xây dựng vào những năm 40 thế kỉ XIX và được Lênin phát triển. Với sự kế thừa tinh hoa của các học thuyết triết học trước đó và sử dụng khá triệt để thành tựu của khoa học đương thời, ngay khi mới ra đời, CNDV biện chứng đã khắc phục được hạn chế của CNDV chất phác thời cổ đại, CNDV siêu hình và là đỉnh cao trong sự phát triển của chủ nghĩa duy vật. CNDV biện chứng phản ánh hiện thực đúng như nó tồn tại và trở thành công cụ hữu hiệu để nhận thức và cải tạo thế giới."
+                          }
+                        ],
+                        "html": "Chủ nghĩa duy vật cho rằng vật chất có trước, sinh ra và quyết định ý thức con người, CNDV xuất hiện dưới các hình thức:"
+                      },
+                      {
+                        "id": "n_my9znvz6_f7sxi",
+                        "title": "Chủ nghĩa duy tâm cho rằng ý thức có trước, quyết định vật chất, CNDT xuất hiện dưới các hình thức:",
+                        "notes": "",
+                        "link": "",
+                        "tag": "",
+                        "color": "blue",
+                        "status": "none",
+                        "collapsed": false,
+                        "children": [
+                          {
+                            "id": "n_my9zo1zf_tzpr0",
+                            "title": "CNDT chủ quan: Thừa nhận tính thứ nhất của ý thức con người, phủ nhận sự tồn tại khách quan của hiện thực, CNDT chủ quan khẳng định, mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác. (Kant: “Vẻ đẹp không nằm ở đôi má hồng của người thiếu nữ mà ở trong đôi mắt của kẻ si tình”.)",
+                            "notes": "",
+                            "link": "",
+                            "tag": "",
+                            "color": "blue",
+                            "status": "none",
+                            "collapsed": false,
+                            "children": [],
+                            "html": "<font color=\"#dc2626\">CNDT chủ quan:</font> Thừa nhận tính thứ nhất của ý thức con người, phủ nhận sự tồn tại khách quan của hiện thực, CNDT chủ quan khẳng định, mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác. (Kant: “Vẻ đẹp không nằm ở đôi má hồng của người thiếu nữ mà ở trong đôi mắt của kẻ si tình”.)"
+                          },
+                          {
+                            "id": "n_my9zodrc_83rqh",
+                            "title": "CNDT khách quan: Thừa nhận tính thứ nhất của ý thức con người, coi đó là thứ tinh thần khách quan có trước và tồn tại độc lập với con người. Thực thể tinh thần khách quan này thường được gọi bằng những cái tên khác nhau như ý niệm, tinh thần tuyệt đối, lý tính thế giới,… (Heghen: nhà triết học duy tâm khách quan, đại biểu xuất sắc của triết học cổ điển Đức. Nguyên lý xuất phát và xuyên suốt toàn bộ triết học Heghen là sự đồng nhất giữa tư duy và tồn tại. Toàn bộ thực tại khách quan (tự nhiên và lịch sử thế giới) là biểu hiện của “lý tính thế giới” hay “tinh thần thế giới” mà Heghen gọi là “ý niệm tuyệt đối”). CNDT triết học cho rằng ý thức, tinh thần là cái có trước và sản sinh ra giới tự nhiên. Bằng cách đó, chủ nghĩa duy tâm thừa nhận sự sáng tạo của một lực lượng siêu nhiên nào đó đối với toàn bộ thế giới.",
+                            "notes": "",
+                            "link": "",
+                            "tag": "",
+                            "color": "blue",
+                            "status": "none",
+                            "collapsed": false,
+                            "children": [],
+                            "html": "<font color=\"#dc2626\">CNDT khách quan:</font> Thừa nhận tính thứ nhất của ý thức con người, coi đó là thứ tinh thần khách quan có trước và tồn tại độc lập với con người. Thực thể tinh thần khách quan này thường được gọi bằng những cái tên khác nhau như ý niệm, tinh thần tuyệt đối, lý tính thế giới,… (Heghen: nhà triết học duy tâm khách quan, đại biểu xuất sắc của triết học cổ điển Đức. Nguyên lý xuất phát và xuyên suốt toàn bộ triết học Heghen là sự đồng nhất giữa tư duy và tồn tại. Toàn bộ thực tại khách quan (tự nhiên và lịch sử thế giới) là biểu hiện của “lý tính thế giới” hay “tinh thần thế giới” mà Heghen gọi là “ý niệm tuyệt đối”). CNDT triết học cho rằng ý thức, tinh thần là cái có trước và sản sinh ra giới tự nhiên. Bằng cách đó, chủ nghĩa duy tâm thừa nhận sự sáng tạo của một lực lượng siêu nhiên nào đó đối với toàn bộ thế giới."
+                          }
+                        ],
+                        "html": "Chủ nghĩa duy tâm cho rằng ý thức có trước, quyết định vật chất, CNDT xuất hiện dưới các hình thức:"
+                      }
+                    ],
+                    "html": "Cách giải quyết mặt thứ nhất với câu hỏi: Giữa vật chất và ý thức, cái nào có trước, cái nào có sau, cái nào quyết định cái nào? (mặt bản thể luận)"
+                  }
+                ],
+                "html": "<span style=\"background-color: rgb(254, 240, 138);\">Mặt thứ nhất (Bản thể luận) trả lời câu hỏi</span>: Giữa vật chất và ý thức, cái nào có trước, cái nào có sau, cái nào quyết định cái nào?"
+              },
+              {
+                "id": "n_my9zfv99_y20dp",
+                "title": "Mặt thứ hai (Nhận thức luận) trả lời câu hỏi: Con người có khả năng nhận thức được thế giới hay không?",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "blue",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "<font color=\"#1c1c1e\" style=\"background-color: rgb(254, 240, 138);\">Mặt thứ hai (Nhận thức luận) trả lời câu hỏi: </font>Con người có khả năng nhận thức được thế giới hay không?",
+                "fontSize": 15
+              }
+            ],
+            "html": "Vấn đề cơ bản của triết học có hai mặt, trả lời cho 2 câu hỏi lớn. Trả lời 2 câu hỏi này xác định lập trường của nhà triết học và hình thành các trường phái triết học."
+          },
+          {
+            "id": "n_my9zy0hg_6s5r6",
+            "title": "Học thuyết triết học nào chỉ thừa nhận một trong hai thực thể (vật chất hoặc tinh thần) là bản nguyên (nguồn gốc) của thế giới, quyết định sự vận động của thế giới được gọi là nhất nguyên luận (nhất nguyên luận duy vật hoặc nhất nguyên luận duy tâm).",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "blue",
+            "status": "none",
+            "collapsed": false,
+            "children": [],
+            "html": "Học thuyết triết học nào chỉ thừa nhận một trong hai thực thể (vật chất hoặc tinh thần) là bản nguyên (nguồn gốc) của thế giới, quyết định sự vận động của thế giới được gọi là nhất nguyên luận (nhất nguyên luận duy vật hoặc nhất nguyên luận duy tâm)."
+          },
+          {
+            "id": "n_my9zydpo_mbsvg",
+            "title": "Bên cạnh đó còn có trường phái Nhị nguyên luận: giải thích thế giới bằng cả hai bản nguyên vật chất và tinh thần, xem vật chất và tinh thần là hai bản nguyên có thể cùng quyết định nguồn gốc và sự vận động của thế giới. (Đê-các-tơ). Những người theo thuyết nhị nguyên luận thường là người trong trường hợp giải quyết một vấn đề nào đó, ở vào một thời điểm nhất định, là duy vật, nhưng vào thời điểm khác là người duy tâm. Song, xét cho cùng chủ nghĩa nhị nguyên thuộc chủ nghĩa duy tâm.",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "blue",
+            "status": "none",
+            "collapsed": false,
+            "children": [],
+            "html": "Bên cạnh đó còn có trường phái Nhị nguyên luận: giải thích thế giới bằng cả hai bản nguyên vật chất và tinh thần, xem vật chất và tinh thần là hai bản nguyên có thể cùng quyết định nguồn gốc và sự vận động của thế giới. (Đê-các-tơ). Những người theo thuyết nhị nguyên luận thường là người trong trường hợp giải quyết một vấn đề nào đó, ở vào một thời điểm nhất định, là duy vật, nhưng vào thời điểm khác là người duy tâm. Song, xét cho cùng chủ nghĩa nhị nguyên thuộc chủ nghĩa duy tâm."
+          },
+          {
+            "id": "n_my9zyjr2_s32q3",
+            "title": "Cách giải quyết mặt thứ hai với câu hỏi: Con người có khả năng nhận thức được thế giới hay không? (mặt nhận thức luận)",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "blue",
+            "status": "none",
+            "collapsed": false,
+            "children": [
+              {
+                "id": "n_my9zystp_jjf8m",
+                "title": "Thuyết khả tri (Thuyết có thể biết): Đa số các nhà triết học thừa nhận khả năng nhận thức được thế giới của con người. Về nguyên tắc, con người có thể hiểu được bản chất của sự vật, hiện tượng.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "blue",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Thuyết khả tri (Thuyết có thể biết): Đa số các nhà triết học thừa nhận khả năng nhận thức được thế giới của con người. Về nguyên tắc, con người có thể hiểu được bản chất của sự vật, hiện tượng."
+              },
+              {
+                "id": "n_my9zyy1o_plz53",
+                "title": "Thuyết bất khả tri (Thuyết không thể biết): Phủ nhận khả năng nhận thức của con người. Về nguyên tắc, con người không thể hiểu được bản chất của sự vật, hiện tượng mà chỉ hiểu được những cái thế giới biểu hiện ra: bề ngoài, hạn hẹp, cắt xén về đối tượng, dù có tính xác thực, không cho phép đồng nhất với đối tượng, không phải là cái tuyệt đối tin cậy. (Hume, Kant)",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "blue",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Thuyết bất khả tri (Thuyết không thể biết): Phủ nhận khả năng nhận thức của con người. Về nguyên tắc, con người không thể hiểu được bản chất của sự vật, hiện tượng mà chỉ hiểu được những cái thế giới biểu hiện ra: bề ngoài, hạn hẹp, cắt xén về đối tượng, dù có tính xác thực, không cho phép đồng nhất với đối tượng, không phải là cái tuyệt đối tin cậy. (Hume, Kant)"
+              },
+              {
+                "id": "n_my9zz3wk_4tq9l",
+                "title": "Trào lưu hoài nghi luận: (triết học Hy Lạp cổ đại) nâng sự hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt tới chân lí khách quan.",
+                "notes": "",
+                "link": "",
+                "tag": "",
+                "color": "blue",
+                "status": "none",
+                "collapsed": false,
+                "children": [],
+                "html": "Trào lưu hoài nghi luận: (triết học Hy Lạp cổ đại) nâng sự hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt tới chân lí khách quan."
+              }
+            ],
+            "html": "Cách giải quyết mặt thứ hai với câu hỏi: Con người có khả năng nhận thức được thế giới hay không? (mặt nhận thức luận)"
+          }
+        ],
+        "customWidth": 277,
+        "customHeight": 80
+      }
+    }
+  ]
+}
