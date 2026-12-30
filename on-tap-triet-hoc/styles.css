@@ -960,6 +960,26 @@ body.dark .settings-icons-row .icon-btn:hover {
   user-select: none;
 }
 
+.canvas-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('bg-watermark.jpg') center center / min(78vw, 78vh) no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+body.dark .canvas-container::before {
+  opacity: 0.06;
+  mix-blend-mode: normal;
+}
+
+.canvas-world {
+  z-index: 1;
+}
+
 body.dark .canvas-container {
   background-color: var(--bg-canvas);
 }
