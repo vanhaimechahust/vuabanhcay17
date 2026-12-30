@@ -964,7 +964,7 @@ body.dark .settings-icons-row .icon-btn:hover {
   content: '';
   position: fixed;
   inset: 0;
-  background: url('bg-watermark.jpg') center center / min(78vw, 78vh) no-repeat;
+  background: url('bg-watermark.jpg') center center / min(42vw, 42vh) no-repeat;
   opacity: 0.12;
   pointer-events: none;
   z-index: 0;
