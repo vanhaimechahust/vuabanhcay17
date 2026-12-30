@@ -963,17 +963,21 @@ body.dark .settings-icons-row .icon-btn:hover {
 .canvas-container::before {
   content: '';
   position: fixed;
-  inset: 0;
-  background: url('bg-watermark.jpg') center center / min(42vw, 42vh) no-repeat;
-  opacity: 0.12;
+  right: 18px;
+  bottom: 18px;
+  width: 110px;
+  height: 110px;
+  background: url('bg-watermark.jpg') center center / contain no-repeat;
+  opacity: 1;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
   mix-blend-mode: multiply;
 }
 
 body.dark .canvas-container::before {
-  opacity: 0.06;
+  opacity: 0.9;
   mix-blend-mode: normal;
+  border-radius: 16px;
 }
 
 .canvas-world {
