@@ -2408,7 +2408,15 @@
       applyTheme();
     });
 
-    els.btnExportMenu.addEventListener('click', () => els.exportModal.classList.remove('hidden'));
+    if (IS_READ_ONLY) {
+      els.btnExportMenu.title = 'Tải / In PDF';
+      els.btnExportMenu.addEventListener('click', () => {
+        fitView();
+        setTimeout(() => window.print(), 150);
+      });
+    } else {
+      els.btnExportMenu.addEventListener('click', () => els.exportModal.classList.remove('hidden'));
+    }
     els.btnShortcuts.addEventListener('click', () => els.shortcutsModal.classList.remove('hidden'));
     if (els.btnQuickImportText) {
       els.btnQuickImportText.addEventListener('click', () => els.textImportModal.classList.remove('hidden'));
@@ -2752,4 +2760,21 @@
   bindEvents();
   renderAll();
   requestAnimationFrame(() => requestAnimationFrame(fitView));
+
+  // In online read-only mode, auto-load shared data.json if present
+  if (IS_READ_ONLY) {
+    fetch('data.json?t=' + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((parsed) => {
+        if (!parsed || !Array.isArray(parsed.trees) || parsed.trees.length === 0) return;
+        state.trees = parsed.trees;
+        state.activeTreeId = parsed.activeTreeId && parsed.trees.some((t) => t.id === parsed.activeTreeId)
+          ? parsed.activeTreeId
+          : parsed.trees[0].id;
+        selectedNodeId = getActiveTree().root.id;
+        renderAll();
+        requestAnimationFrame(() => requestAnimationFrame(fitView));
+      })
+      .catch(() => {});
+  }
 })();

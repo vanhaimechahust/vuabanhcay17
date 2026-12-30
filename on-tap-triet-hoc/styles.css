@@ -2252,6 +2252,20 @@ body.dark .apple-ctx-item:hover {
   margin: 4px 6px;
 }
 
-body.dark .apple-ctx-sep {
-  background: rgba(255, 255, 255, 0.12);
+@media print {
+  .settings-dock,
+  .sidebar-dock,
+  .node-resize-handle,
+  .rich-toolbar,
+  .toast,
+  .modal-backdrop {
+    display: none !important;
+  }
+  body, .canvas-container {
+    background: #ffffff !important;
+  }
+  .tree-node {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
 }
