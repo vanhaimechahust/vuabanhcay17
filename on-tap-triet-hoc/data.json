@@ -1,13 +1,53 @@
 {
   "version": 1,
   "theme": "light",
-  "activeTreeId": "t_n_my9z2wc4_7e9i5",
+  "activeTreeId": "t_n_mya1bdo0_ijojj",
   "trees": [
+    {
+      "id": "t_n_mya1bdo0_ijojj",
+      "name": "Cây học tập 2",
+      "layout": "horizontal",
+      "updatedAt": 1798629081840,
+      "root": {
+        "id": "n_mya1bdo0_rf18b",
+        "title": "Cây học tập 2",
+        "notes": "",
+        "link": "",
+        "tag": "",
+        "color": "blue",
+        "status": "none",
+        "collapsed": false,
+        "children": [
+          {
+            "id": "n_mya1bdo0_rihic",
+            "title": "Ý chính 1",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "green",
+            "status": "none",
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "n_mya1bdo0_wt76s",
+            "title": "Ý chính 2",
+            "notes": "",
+            "link": "",
+            "tag": "",
+            "color": "amber",
+            "status": "none",
+            "collapsed": false,
+            "children": []
+          }
+        ]
+      }
+    },
     {
       "id": "t_n_my9z2wc4_7e9i5",
       "name": "Câu 1 (6 điểm)",
       "layout": "horizontal",
-      "updatedAt": 1798626832861,
+      "updatedAt": 1798626822108,
       "root": {
         "id": "n_my9z2wc4_r01ja",
         "title": "Vấn đề cơ bản của triết học là gì? Phân tích nội dung vấn đề cơ bản của triết học?",
@@ -279,27 +319,14 @@
               },
               {
                 "id": "n_my9zyy1o_plz53",
-                "title": "Thuyết bất khả tri (Thuyết không thể biết): Phủ nhận khả năng nhận thức của con người. Về nguyên tắc, con người không thể hiểu được bản chất của sự vật, hiện tượng mà chỉ hiểu được những cái thế giới biểu hiện ra: bề ngoài, hạn hẹp, cắt xén về đối tượng, dù có tính xác thực, không cho phép đồng nhất với đối tượng, không phải là cái tuyệt đối tin cậy. (Hume, Kant)",
+                "title": "Nhánh mới",
                 "notes": "",
                 "link": "",
                 "tag": "",
                 "color": "blue",
                 "status": "none",
                 "collapsed": false,
-                "children": [],
-                "html": "Thuyết bất khả tri (Thuyết không thể biết): Phủ nhận khả năng nhận thức của con người. Về nguyên tắc, con người không thể hiểu được bản chất của sự vật, hiện tượng mà chỉ hiểu được những cái thế giới biểu hiện ra: bề ngoài, hạn hẹp, cắt xén về đối tượng, dù có tính xác thực, không cho phép đồng nhất với đối tượng, không phải là cái tuyệt đối tin cậy. (Hume, Kant)"
-              },
-              {
-                "id": "n_my9zz3wk_4tq9l",
-                "title": "Trào lưu hoài nghi luận: (triết học Hy Lạp cổ đại) nâng sự hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt tới chân lí khách quan.",
-                "notes": "",
-                "link": "",
-                "tag": "",
-                "color": "blue",
-                "status": "none",
-                "collapsed": false,
-                "children": [],
-                "html": "Trào lưu hoài nghi luận: (triết học Hy Lạp cổ đại) nâng sự hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt tới chân lí khách quan."
+                "children": []
               }
             ],
             "html": "Cách giải quyết mặt thứ hai với câu hỏi: Con người có khả năng nhận thức được thế giới hay không? (mặt nhận thức luận)"
